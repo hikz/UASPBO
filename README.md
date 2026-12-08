@@ -1,0 +1,60 @@
+# Rancangan Sistem Informasi Toko Komputer
+
+Dokumen ini berisi rancangan aplikasi desktop **Sistem Informasi Penjualan dan Inventaris Toko Komputer** untuk tugas PBO. Rancangan mengikuti materi Pertemuan 3–15: encapsulation, inheritance, polymorphism, abstract class/interface, exception, collections, relasi object, File I/O, JavaFX, FXML, dan MVC. Dokumen ini **belum berisi kode aplikasi**.
+
+## Mulai membaca
+
+1. [Ruang lingkup dan rancangan layar](docs/ruang-lingkup-dan-layar.md) — fitur, dua scene + tab, dialog, dan pemetaan tuntutan JavaFX.
+2. [Arsitektur dan model domain](docs/arsitektur.md) — hierarki `PergerakanStok`, `TokoModel`, MVC, dependency injection, dan penyimpanan.
+3. [Alur proses](docs/alur-proses.md) — checkout, stok, riwayat, validasi, exception, dan log.
+4. [Rencana pengerjaan](docs/rencana-pengerjaan.md) — urutan implementasi, pemetaan materi, dan checklist tuntutan tugas.
+5. [Analisis materi PBO](docs/analisis-materi.md) — hasil unduhan 14 dokumen Drive dan alasan revisi rancangan.
+6. [Indeks materi](materi/README.md) — daftar berkas teks hasil unduhan dari folder Drive.
+7. [Progres proyek dan checklist](docs/progres-proyek.md) — status terkini, urutan tahap implementasi, serta rencana unit test untuk serah-terima.
+8. [Aturan desain visual](docs/ruang-lingkup-dan-layar.md#aturan-desain-visual) — palet warna dan aturan UI.
+
+## Kerangka aplikasi
+
+Struktur awal Maven/JavaFX sudah dibuat. Jalankan dengan JDK 21 dan Maven:
+
+```bash
+mvn javafx:run
+```
+
+Kerangka ini belum mengimplementasikan aturan bisnis. Versi build sementara mengikuti JDK 21 yang tersedia di lingkungan kerja; dokumen perkuliahan tetap menyebut JDK 26 sebagai alat yang digunakan di kelas. Versi Java/JavaFX dapat dinaikkan bersama saat JDK 26 tersedia.
+
+## Asumsi rancangan
+
+- Aplikasi dipakai oleh satu operator pada satu komputer; tidak ada login, jaringan, database, atau integrasi pembayaran.
+- Antarmuka berupa aplikasi desktop JavaFX dengan FXML dan controller.
+- Alat: NetBeans 31, JDK 26, dan JavaFX SDK 26. Build memakai Maven agar dependensi JavaFX mudah dijalankan; proyek tetap bisa dibuka di NetBeans.
+- Penyimpanan memakai Java File I/O: satu berkas serialisasi untuk data dan satu berkas teks untuk log.
+- Seluruh materi kuliah sudah diunduh dan dibaca. Isi mentahnya ada di [`materi/`](materi/README.md).
+
+## Konstruksi OOP yang dipakai
+
+| Konsep | Penerapan |
+|---|---|
+| Encapsulation | Semua field `private`; getter/setter dengan validasi; daftar read-only. |
+| Inheritance | `PergerakanStok` abstract → `StokAwal`, `StokMasuk`, `PenjualanStok`, `PenyesuaianStok`. |
+| Polymorphism | `List<PergerakanStok>` dan loop `deskripsi()` dengan dynamic binding. |
+| Abstract/interface | `PergerakanStok` abstract; `DapatDihitung` + `DapatDitampilkan`; multiple implements. |
+| Exception | Empat custom exception, `throw`/`throws`, `try-catch-finally`. |
+| Collection | `ArrayList` untuk daftar; `HashMap` untuk indeks SKU dan ID penjualan. |
+| Relasi object | Composition `Penjualan`–`ItemPenjualan`, aggregation `TokoModel`, association saat checkout. |
+| File I/O | Serialization `ObjectOutputStream`/`ObjectInputStream` + log teks `FileWriter`/`Scanner`. |
+| JavaFX | Dua scene, empat layout, FXML, `@FXML`, `initialize()`, event, validasi, Alert/Dialog. |
+| MVC | Paket `model`/`view`/`controller`; model bebas `javafx.*`; controller bebas File I/O; dependency injection. |
+| Kualitas | Unit test model, tabel uji UI, Javadoc, README, dan riwayat Git. |
+
+## Tujuan demonstrasi
+
+Versi awal harus bisa memperagakan:
+
+1. Pengelolaan produk, kategori, dan pemasok dengan validasi.
+2. Checkout tunai yang mengurangi stok dan mencatat pergerakan secara polimorfis.
+3. Riwayat transaksi dengan struk snapshot dan riwayat stok.
+4. Data dan log yang tetap ada setelah aplikasi dijalankan ulang.
+5. Pemisahan model, view, dan controller yang bisa dijelaskan saat presentasi.
+
+Rincian layar ada di [dokumen ruang lingkup](docs/ruang-lingkup-dan-layar.md); struktur class dan penyimpanan ada di [dokumen arsitektur](docs/arsitektur.md).

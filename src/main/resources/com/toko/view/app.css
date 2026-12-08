@@ -1,0 +1,34 @@
+.root {
+    -ink: #001524;
+    -teal: #15616D;
+    -paper: #FFECD1;
+    -accent: #FF7D00;
+    -brandy: #78290F;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: -paper;
+}
+
+.page {
+    -fx-padding: 24;
+    -fx-spacing: 12;
+    -fx-background-color: -paper;
+}
+
+.app-title {
+    -fx-padding: 18 24;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -paper;
+    -fx-background-color: -ink;
+}
+
+.primary-button {
+    -fx-background-color: -accent;
+    -fx-text-fill: -ink;
+    -fx-font-weight: bold;
+}
+
+.secondary-button {
+    -fx-background-color: -teal;
+    -fx-text-fill: -paper;
+}

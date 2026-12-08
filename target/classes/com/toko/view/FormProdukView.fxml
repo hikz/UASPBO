@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.toko.controller.FormProdukController"
+      spacing="12" styleClass="page" stylesheets="@app.css">
+    <Label text="Form Produk" styleClass="app-title" />
+    <GridPane hgap="10" vgap="10">
+        <Label text="SKU" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField promptText="Contoh: KB-001" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+        <Label text="Nama" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField promptText="Nama produk" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+        <Label text="Harga jual" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField promptText="Rupiah" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+    </GridPane>
+    <HBox spacing="8">
+        <Button text="Simpan" styleClass="primary-button" />
+        <Button text="Batal" styleClass="secondary-button" />
+    </HBox>
+</VBox>

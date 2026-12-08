@@ -1,0 +1,194 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+
+
+Pertemuan 6
+Polymorphism, Compile-time dan Runtime Polymorphism, Dynamic Binding
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+Pada minggu sebelumnya, kita telah mempelajari Inheritance (pewarisan) untuk membangun hierarki class yang terstruktur. Pada pertemuan minggu ke-6 ini, kita akan mempelajari pilar penting OOP lainnya yang secara langsung bergantung pada konsep pewarisan, yaitu Polymorphism (Polimorfisme). 
+Modul ini akan mengupas tuntas bagaimana sebuah instruksi atau referensi yang sama dapat dieksekusi dengan cara yang berbeda, tergantung pada wujud asli objek yang sedang dituju. Mahasiswa akan mempelajari perbedaan mendasar antara Compile-time Polymorphism dan Runtime Polymorphism, serta bagaimana mekanisme Dynamic Binding bekerja di balik layar untuk secara otomatis memanggil perilaku (method) yang paling tepat dari subclass (class anak) yang relevan. 
+
+
+Capaian Pembelajaran
+1. Menerapkan konsep polymorphism dalam penyelesaian permasalahan pemrograman berbasis objek.
+2. Menjelaskan dan mengimplementasikan polymorphism melalui overriding, penggunaan object reference, dan mekanisme dynamic binding.
+3. Membedakan serta memberikan contoh implementasi compile-time polymorphism dan runtime polymorphism.
+    Materi Praktikum
+1. Polymorphism (Polimorfisme)
+
+Secara etimologi, Polymorphism berasal dari bahasa Yunani: poly yang berarti "banyak", dan morph yang berarti "bentuk". Dalam Pemrograman Berorientasi Objek, Polymorphism adalah kemampuan di mana satu entitas (seperti sebuah variabel referensi, method, atau operator) dapat memiliki berbagai macam bentuk, dan merespons suatu perintah dengan cara yang berbeda-beda.
+
+Polimorfisme memungkinkan kita merancang sistem yang sangat dinamis, karena kita dapat menulis kode yang bersifat umum (general), namun sistem tetap mampu mengeksekusi perilaku yang sangat spesifik tergantung objek nyata yang diserahkan kepadanya. 
+
+Bayangkan Anda adalah seorang konduktor orkestra. Anda memberikan aba-aba yang sama, yaitu "Mainkan instrumen!". Meskipun perintah yang Anda (sebagai Program/Method) berikan sama, hasilnya akan berbeda tergantung siapa yang menerimanya: 
+   * Jika pemain Biola yang menerima aba-aba, dia akan menggesek biolanya. 
+   * Jika pemain Piano yang menerima aba-aba, dia akan menekan tuts pianonya. 
+   * Jika pemain Drum yang menerima aba-aba, dia akan memukul drumnya. 
+Kemampuan satu instruksi "Mainkan!" untuk berubah menjadi berbagai macam cara bermain inilah yang disebut Polimorfisme. 
+Di dalam Java, Polymorphism dibagi menjadi dua jenis utama: Compile-Time Polymorphism dan Runtime Polymorphism. 
+   2. Compile-Time Polymorphism (Static Binding) 
+
+Compile-Time Polymorphism terjadi dan diputuskan oleh komputer (kompiler) pada saat program belum dijalankan (masih dalam tahap pengecekan/kompilasi). Java sudah tahu pasti method mana yang akan dipanggil sejak awal karena perbedaan "bentuknya" sudah sangat jelas. 
+Compile-time Polymorphism selalu dicapai melalui teknik Method Overloading (yang sudah kita pelajari di Minggu ke-4). Ingat kembali, Method Overloading adalah membuat beberapa method dengan nama yang sama, tetapi parameternya berbeda (beda tipe atau beda jumlah). 
+Kapan ini terjadi? Ini terjadi ketika Anda memiliki kelas seperti Kalkulator. Saat Anda mengetik kalkulator.tambah(5, 10);, Java langsung tahu (saat itu juga/saat di-compile) bahwa Anda ingin memanggil method tambah versi Integer. 
+public class Kalkulator {
+   // Bentuk Pertama: Menambah 2 angka integer
+   public int tambah(int a, int b) {
+       return a + b;
+   }
+
+   // Bentuk Kedua: POLYMORPHISM - Nama method sama persis (tambah), tapi parameternya beda
+   public double tambah(double a, double b) {
+       return a + b;
+   }
+
+   // Bentuk Ketiga: POLYMORPHISM - Nama sama, beda jumlah parameter
+   public int tambah(int a, int b, int c) {
+       return a + b + c;
+   }
+}
+	
+
+      3. Runtime Polymorphism (Dynamic Binding) 
+
+
+Ini adalah bentuk Polimorfisme yang sesungguhnya di dalam OOP. Runtime Polymorphism terjadi dan diputuskan oleh program hanya pada saat program tersebut sedang berjalan (Runtime). Pada saat kompilasi, Java mungkin tidak tahu objek nyata apa yang akan diberikan kepadanya. 
+Runtime Polymorphism selalu dicapai melalui teknik Method Overriding (memodifikasi method induk di class anak) dan penggunaan Referensi Superclass untuk menyimpan Objek Subclass. 
+
+
+Analogi "Referensi Superclass": Bayangkan sebuah kotak penyimpanan (variabel) berlabel "Hewan" (Superclass). Karena labelnya umum, Anda sah-sah saja memasukkan seekor "Kucing" (Subclass) atau seekor "Anjing" (Subclass) ke dalam kotak tersebut. Ini disebut: Upcasting. 
+Hewan peliharaan = new Kucing(); // Tipe referensi Superclass, tipe objek sebenarnya adalah Subclass
+	Kapan Runtime Polymorphism & Dynamic Binding terjadi? Keduanya bekerja berdampingan. Mari lihat contoh kodenya: 
+// SUPERCLASS (Induk)
+public class Hewan {
+   public void bersuara() {
+       System.out.println("Hewan ini membuat suara...");
+   }
+}
+
+// SUBCLASS 1
+public class Kucing extends Hewan {
+   @Override
+   public void bersuara() { // Method Overriding
+       System.out.println("Meong! Meong!");
+   }
+}
+
+// SUBCLASS 2
+public class Anjing extends Hewan {
+   @Override
+   public void bersuara() { // Method Overriding
+       System.out.println("Guk! Guk!");
+   }
+}
+	Sekarang, perhatikan keajaiban Polimorfisme pada program utamanya: 
+public class Main {
+   public static void main(String[] args) {
+       // 1. Kita buat array tipe HEWAN (Induk). 
+       // Array ini bisa menampung bentuk apa saja yang merupakan keturunan Hewan.
+       Hewan[] daftarHewan = new Hewan[3];
+       
+       daftarHewan[0] = new Hewan();   // Objek asli Hewan
+       daftarHewan[1] = new Kucing();  // POLYMORPHISM: Objek asli Kucing disimpan di referensi Hewan
+       daftarHewan[2] = new Anjing();  // POLYMORPHISM: Objek asli Anjing disimpan di referensi Hewan
+
+       // 2. Kita lakukan perulangan. Program HANYA melihat ini sebagai "Hewan"
+       for (int i = 0; i < 3; i++) {
+           // DYNAMIC BINDING TERJADI DI SINI!
+           // Secara sintaks, yang dipanggil adalah method 'bersuara()' milik class Induk (Hewan).
+           // TAPI, saat program BERJALAN (Runtime), Java secara cerdas akan mengecek WUJUD ASLI objek tersebut di memori.
+           daftarHewan[i].bersuara(); 
+       }
+   }
+}
+	________________
+Langkah dan Penjelasan Praktikum
+      1. Buat File Class baru Majalah.java sebagai subclass Koleksi
+  
+
+      2. Isi File Class mirip seperti subclass Koleksi lain
+  
+
+      3. COMPILE-TIME POLYMORPHISM (Static Binding)
+Diputuskan oleh kompiler sebelum program berjalan berdasarkan tipe parameter (String vs Integer) 
+  
+
+      4. RUNTIME POLYMORPHISM & DYNAMIC BINDING melalui method simulasiPinjam
+Parameter mengizinkan wadah Induk (Koleksi) untuk menerima bentuk Anak yang mana saja.
+Sistem tidak mempedulikan apakah item itu BukuCetak, EBook, atau Majalah.
+Saat program berjalan (Runtime), Java secara cerdas akan mengecek wujud aslinya dan memanggil method yang tepat. 
+  
+
+      5. Wadah Array bertipe Superclass yang bisa diisi banyak bentuk (Polymorphism) 
+  
+
+      6. Tambahkan Opsi untuk membuat majalah
+  
+
+      7. Polymorphism objek di simpan di satu referensi dari superclass
+  
+
+      8. Dynamic Casting & Upcasting
+Dynamic Binding beraksi: Array Koleksi bisa memanggil fungsi spesifik dari masing-masing anak 
+Upcasting parameter: penggunaan method simulasi pinjam.
+  
+
+      9. Pemanggilan Overloading (Compile-time Polymorphism) 
+  
+
+________________
+
+
+Tugas
+      1. Ikutilah langkah praktikum yang telah dijelaskan lewat modul dan penjelasan asisten pada Pertemuan 6 
+      2. Lanjutkan dan kembangkan projek individu masing-masing yang telah dibuat pada tugas sebelumnya. Pada tugas kali ini, kalian wajib menerapkan konsep Polymorphism (Compile-Time & Runtime Polymorphism) dan Dynamic Binding ke dalam sistem projek tersebut.
+      3. Praktikan wajib mengimplementasikan Polymorphism dan Reference Management, yang meliputi : 
+      1. Penambahan Subclass Baru: Tambahkan minimal satu Subclass baru turunan dari Superclass utama (sehingga kini memiliki minimal 3 variasi subclass/bentuk objek yang berbeda).
+      2. Superclass Reference & Upcasting: Wadah penyimpanan data (Array) wajib dideklarasikan bertipe Superclass, sehingga dapat menampung berbagai variasi objek dari seluruh Subclass turunannya secara polimorfis.  
+      3. Runtime Polymorphism & Dynamic Binding:
+      1. Menerapkan pemanggilan method overriding saat looping array bertipe superclass, di mana Java secara dinamis mengeksekusi perilaku spesifik sesuai wujud asli masing-masing objek saat program berjalan (runtime).
+      2. Membuat sebuah method terpisah (misalnya method proses/simulasi/transaksi) yang menerima parameter bertipe Superclass, sehingga method tersebut dapat menerima objek dari Subclass manapun (upcasting pada parameter).
+      4. Compile-Time Polymorphism (Static Binding), Menerapkan atau memperbarui fitur dengan Method Overloading (nama method sama, tipe/jumlah parameter berbeda) yang ditentukan langsung oleh kompiler saat tahap kompilasi.
+      4. Praktikan wajib membuat dan menampilkan minimal 3–5 data objek di dalam program dengan komposisi yang mencakup seluruh variasi Subclass yang telah dirancang
+      5. Tampilan antarmuka berbasis teks (CLI) tetap dibuat rapi dan interaktif:
+      1. Menu input diperbarui agar pengguna dapat memilih variasi subclass baru yang ditambahkan.
+      2. Menyediakan menu atau fitur simulasi aksi/proses khusus yang memanggil method berparameter Superclass guna mendemonstrasikan berjalannya mekanisme dynamic binding.
+      3. Format cetak data tetap rapi dan terstruktur menggunakan System.out.printf() atau System.out.println().
+      6. Screenshot Hasil Running (full screen beserta potongan kodenya yang menunjukkan implementasi Array Superclass, Method Overloading, dan Dynamic Binding) dan Kumpulkan Link Repository, kemudian Push ke GitHub dengan pesan komit “Tugas Praktikum Modul 6” 
+      7. Dikumpulkan di vclass, dan tenggat waktu:Selasa, 6 Oktober 01:00

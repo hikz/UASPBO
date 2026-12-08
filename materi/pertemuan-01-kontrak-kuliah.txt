@@ -1,0 +1,87 @@
+﻿Modul Pemrograman Berorientasi Objek
+Ilmu Komputer
+
+
+
+
+
+
+
+
+
+
+Pertemuan 1
+Kontrak Kuliah
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Nata                2417051035
+Gambaran Umum
+Pada materi ini, mahasiswa akan mempelajari dasar-dasar paradigma pemrograman, khususnya perbedaan antara pemrograman prosedural dan Object-Oriented Programming (OOP). Pembahasan akan dimulai dari pengertian dan karakteristik masing-masing paradigma, cara kerja, serta contoh penerapannya dalam pemrograman.
+Selanjutnya, mahasiswa akan memahami konsep dasar OOP, seperti class, object, atribut, dan method, serta bagaimana OOP digunakan untuk membuat program yang lebih terstruktur dan mudah dikembangkan. Materi juga akan membantu mahasiswa memahami kapan pendekatan prosedural atau OOP lebih sesuai digunakan.
+Selain materi teknis, perkuliahan juga mencakup pemahaman kontrak perkuliahan, seperti aturan perkuliahan, sistem penilaian, kehadiran, tugas, dan ketentuan lain yang berlaku selama proses pembelajaran.
+
+
+Capaian Pembelajaran
+1. Mahasiswa mampu menjelaskan pengertian dan perbedaan paradigma pemrograman prosedural dan OOP.
+2. Mahasiswa mampu memahami konsep dasar Object-Oriented Programming (OOP), seperti class, object, atribut, dan method. 
+3. Mahasiswa mampu menentukan pendekatan pemrograman yang sesuai berdasarkan kebutuhan suatu program. 
+4. Mahasiswa mampu memahami dan mengikuti ketentuan serta kontrak perkuliahan yang telah ditetapkan. 
+
+
+________________
+Materi Praktikum
+Pembobotan Nilai 
+1. Pretest/Postest                 15%
+2. Tugas                         30%
+3. Kuis                                 15%
+4. UTP                                20%
+5. UAP                                 20%
+
+
+Peraturan Perkuliahan 
+1. Kehadiran wajib 100% sebagai syarat mengikuti UTP dan UAP. Jika tidak hadir, praktikan wajib membuat video pengganti pertemuan yang tidak dihadiri.
+2. Toleransi keterlambatan yang dilakukan oleh praktikan maksimal 15 menit. Jika keterlambatan lebih dari 15 menit maka presensi dianggap tidak hadir dan wajib membuat video pengganti sesuai dengan pertemuan yang tidak dihadiri. Akan tetapi, praktikan akan tetap diperbolehkan untuk masuk mengikuti pembelajaran.
+3. Jika praktikan tidak dapat mengikuti perkuliahan maka dapat menghubungi asisten dosen kelas masing-masing dengan maksimal 60 menit sebelum kelas dimulai.
+4. Apabila praktikan tidak hadir tanpa keterangan, dan pada pertemuan tersebut terdapat penilaian(post/pre dll), maka praktikan tidak dapat meminta susulan.
+5. Wajib mengenakan pakaian yang sopan(berkerah) dan berperilaku sopan serta tidak ribut selama sesi pembelajaran berlangsung.
+6. Keterlambatan pengumpulan tugas akan dikurangi 10 poin per hari dengan maksimal 3 hari.
+7. Apabila terdeteksi melakukan kecurangan maupun plagiarisme akan mendapatkan sanksi berupa nilai yang diterima hanya 25% dari nilai aslinya.
+Rencana Materi 
+1. Pengenalan OOP dan Java 
+2. Collection Framework 
+3. Class dan Object 
+4. Encapsulation 
+5. Inheritance 
+6. Polymorphism 
+7. Abstract Class dan Interface 
+8. Exception Handling 
+9. JavaFX 
+10. MVC pada JavaFX 
+Tools Pembelajaran 
+1. Netbeans 31 dan JDK 26
+Netbeans + JDK

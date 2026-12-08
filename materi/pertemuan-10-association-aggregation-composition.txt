@@ -1,0 +1,283 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+
+
+Pertemuan 10
+Association, Aggregation, Composition, dan Relasi Antar-Object 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+
+
+Pada minggu-minggu sebelumnya, kita telah mempelajari bagaimana menciptakan objek tunggal dan memanipulasinya secara dinamis. Namun, di dunia nyata, sebuah objek jarang berdiri sendiri; mereka saling berinteraksi dan bergantung satu sama lain.
+Pada pertemuan minggu ke-10 ini, kita akan mempelajari Relasi Antar-Object. Kita akan menganalisis bagaimana kelas-kelas dalam Java (misalnya Anggota, Buku, dan Perpustakaan) dapat dihubungkan menggunakan konsep Association (Asosiasi), Aggregation (Agregasi), dan Composition (Komposisi). Pemahaman tentang tingkat keterikatan antar-objek ini sangat krusial untuk membangun arsitektur perangkat lunak yang kokoh, di mana penghapusan satu objek tidak serta-merta merusak objek lain secara tidak logis.
+
+
+Capaian Pembelajaran
+
+
+1. Menganalisis permasalahan dan kebutuhan perangkat lunak serta memodelkannya menggunakan konsep relasi antar-objek dan class.
+2. Merancang dan mengimplementasikan program menggunakan konsep composition.
+3. Membedakan dan mengimplementasikan relasi association, aggregation, dan composition pada class Java dalam perancangan aplikasi berbasis OOP.
+    Materi Praktikum
+1. Association (Asosiasi) 
+
+Association adalah bentuk relasi antar-objek yang paling longgar (lemah). Ini menggambarkan hubungan di mana dua objek saling berinteraksi (menggunakan layanan satu sama lain), tetapi masing-masing objek memiliki siklus hidup yang sepenuhnya mandiri dan tidak saling memiliki. 
+
+Hubungan antara "Dosen" dan "Mahasiswa". Seorang Dosen mengajar Mahasiswa. Jika mahasiswa tersebut lulus (dihapus dari sistem), Dosen tetap ada. Sebaliknya, jika Dosen tersebut pensiun, Mahasiswa tetap ada. Mereka hanya berinteraksi (berasosiasi) sementara waktu. 
+// Class Mahasiswa mandiri
+public class Mahasiswa {
+   String nama;
+   public Mahasiswa(String nama) { this.nama = nama; }
+}
+
+// Class Dosen mandiri
+public class Dosen {
+   String nama;
+   public Dosen(String nama) { this.nama = nama; }
+
+   // ASOSIASI: Dosen berinteraksi dengan objek Mahasiswa hanya lewat method
+   public void mengajar(Mahasiswa mhs) {
+       System.out.println(this.nama + " sedang mengajar " + mhs.nama);
+   }
+}
+	
+
+
+
+   2. Aggregation (Agregasi) 
+Aggregation adalah bentuk relasi khusus dari asosiasi yang sifatnya lebih kuat, sering disebut relasi "Has-A" (Memiliki sebuah...). Dalam agregasi, sebuah objek (Induk) berisi kumpulan objek lain (Anak). Namun, ikatan ini tidak mutlak—jika objek Induk dihancurkan, objek Anak-anaknya masih bisa hidup dan berdiri sendiri secara logis. 
+Hubungan antara "Perpustakaan" dan "Anggota Perpustakaan". Perpustakaan (Induk) memiliki kumpulan Anggota (Anak). Jika bangunan Perpustakaan digusur atau bangkrut (Induk dihancurkan), orang-orang yang menjadi anggotanya tetap hidup dan eksis di dunia nyata. 
+import java.util.ArrayList;
+
+public class Anggota {
+   String nama;
+   public Anggota(String nama) { this.nama = nama; }
+}
+
+public class Perpustakaan {
+   // AGREGASI: Perpustakaan menampung objek Anggota
+   ArrayList<Anggota> daftarAnggota;
+
+   public Perpustakaan(ArrayList<Anggota> anggota) {
+       // Objek anggota dibuat di LUAR Perpustakaan, lalu dimasukkan (disuntikkan) ke dalam.
+       // Ini berarti anggota tidak bergantung hidup-mati pada perpustakaan.
+       this.daftarAnggota = anggota; 
+   }
+}
+	
+
+   3. Composition (Komposisi) 
+Composition adalah bentuk relasi yang paling kuat dan kaku. Ini adalah hubungan "Has-A" dengan ikatan hidup-mati (saling bergantung mutlak). Dalam komposisi, objek Anak tidak bisa ada secara logis tanpa keberadaan objek Induk. Jika objek Induk dihancurkan, maka objek Anak PASTI ikut hancur. 
+Hubungan antara "Rumah" dan "Kamar Tidur". Rumah (Induk) memiliki Kamar (Anak). Kamar tidur tidak mungkin ada di awang-awang tanpa adanya rumah. Jika rumah tersebut dihancurkan oleh mesin pemecah, maka seluruh kamar di dalamnya otomatis ikut hancur. Kamar sepenuhnya bergantung pada keberadaan rumah. 
+public class Kamar {
+   String tipe;
+   public Kamar(String tipe) { this.tipe = tipe; }
+}
+
+public class Rumah {
+   // KOMPOSISI: Rumah sepenuhnya memiliki dan mengontrol objek Kamar
+   Kamar kamarUtama;
+   Kamar kamarMandi;
+
+   public Rumah() {
+       // Objek kamar diciptakan secara INTERNAL di dalam Rumah.
+       // Jika objek Rumah dihapus, objek Kamar ini tidak akan bisa diakses dan ikut musnah.
+       this.kamarUtama = new Kamar("Tidur");
+       this.kamarMandi = new Kamar("Mandi");
+   }
+}
+	
+
+Perbedaan Mendasar Agregasi dan Komposisi dalam Sintaks 
+Pada Aggregation: Objek anak diciptakan (new) di class utama (Main), lalu dilemparkan/disuntikkan ke dalam class Induk sebagai parameter. (Anak mandiri). 
+Pada Composition: Objek anak diciptakan (new) secara tertutup (internal) di dalam tubuh (Constructor) dari class Induk. Class utama (Main) tidak pernah tahu atau peduli tentang pembuatan objek anak tersebut. (Anak bergantung mutlak).  
+Langkah dan Penjelasan Praktikum
+
+
+   1. Membuat Class baru yaitu Anggota, Perpustakaan, Ruang Baca dan juga TransaksiPeminjaman
+  
+
+________________
+
+
+   2. Class Anggota digunakan untuk menyimpan data anggota berupa NPM dan nama. Constructor menginisialisasi data, sedangkan getter digunakan untuk mengambil nilainya 
+  
+
+
+
+   3. Class RuangBaca digunakan untuk menyimpan nama ruangan dan kapasitas kursi. Method bukaRuangan() digunakan untuk menampilkan informasi ruang baca. 
+  
+
+________________
+
+
+   4. Class TransaksiPeminjaman menangani proses peminjaman dengan menerima objek anggota dan koleksi sebagai parameter serta memeriksa jenis koleksi yang dapat dipinjam. 
+  
+
+________________
+
+
+   5. Class Perpustakaan memiliki atribut nama perpustakaan, ruang baca, daftar koleksi, dan data anggota untuk mengelola sistem perpustakaan. 
+  
+________________
+
+   6. Ditambahkan method untuk membuka perpustakaan, menambah koleksi, menambah anggota, dan menampilkan seluruh koleksi. 
+  
+________________
+
+
+      7. Menambahkan method pencarian pada class Perpustakaan, yaitu cariKoleksi() yang menerapkan custom exception (KoleksiTidakDitemukanException), cariAnggota(), lihatSemuaAnggota(), serta beberapa getter untuk mengakses data anggota dan koleksi. 
+  
+
+      8. getAnggota(String npm): Method ini mengambil dan mengembalikan objek Anggota dengan mencarinya di dalam struktur data HashMap (bernama dataAnggota) menggunakan npm sebagai kunci (key).
+getKoleksiInt(int index): Method ini mengambil dan mengembalikan objek Koleksi spesifik dari dalam struktur data ArrayList (bernama daftarKoleksi) berdasarkan nomor posisi atau urutannya (index).
+getJumlahKoleksi(): Method ini mengembalikan nilai berupa total jumlah koleksi yang tersimpan saat ini dengan menghitung ukuran (size) dari ArrayList daftarKoleksi.
+  
+
+
+
+      9. Memodifikasi import di file SmartLibrary
+  
+
+↓ 
+  
+________________
+
+
+      10. Menghapus method cariKoleksi dari class SmartLibrary. 
+  
+
+↓ 
+  
+________________
+
+
+      11. Pada langkah ini, deklarasi variabel ArrayList dan HashMap yang ada di class SmartLibrary dihapus. Sebagai gantinya, program menginstansiasi objek baru bernama perpusUnila dari class Perpustakaan beserta pemanggilan method bukaPerpustakaan(). Perubahan ini dilakukan karena tanggung jawab untuk menyimpan dan mengelola data koleksi maupun anggota sudah didelegasikan sepenuhnya ke dalam class Perpustakaan. 
+  
+
+↓ 
+  
+________________
+
+
+      12. Menambah pilihan di menu utama
+  
+
+↓ 
+  
+________________
+
+
+      13. Menyederhanakan penamaan variabel, nama variabel yang sebelumnya menggunakan akhiran 'Baru' seperti judulBaru, pengarangBaru, dan tahunBaru, diubah agar lebih singkat dan bersih menjadi judul, pengarang, dan tahun. 
+  
+
+↓ 
+  
+
+________________
+      14. penambahan data koleksi diubah menjadi langsung memanggil method perpusUnila.tambahKoleksi() alih-alih menyimpannya di list lokal. Selain itu, kodenya disederhanakan dengan memasukkan input pengguna (scanner) langsung ke dalam parameter pembuatan objek sehingga tidak perlu lagi membuat variabel sementara. 
+  
+↓ 
+  
+________________
+         15. kode untuk menampilkan daftar koleksi pada case 2 disederhanakan. Blok pengecekan kondisi dan perulangan secara manual dihapus, lalu diganti cukup dengan memanggil method perpusUnila.lihatSemuaKoleksi(). 
+  
+
+↓ 
+  
+________________
+         16. pemanggilan fungsi pencarian pada case 3 dimodifikasi. Pemanggilan method lokal cariKoleksi dihapus dan diganti dengan memanggil method dari objek perpustakaan, yaitu perpusUnila.cariKoleksi(kataKunci). Selain itu, blok finally yang sebelumnya ada juga dihilangkan untuk menyederhanakan kode. 
+  
+
+↓ 
+  
+________________
+
+
+         17. teks tampilan submenu pada case 4 (Kelola Anggota) disederhanakan agar lebih ringkas, seperti menghapus tulisan "(HashMap)" dan "via NPM". Selain itu, nama variabel untuk menampung pilihan input pengguna juga diubah dari menuAnggota menjadi menuA 
+  
+
+↓ 
+  
+
+________________
+         18. Manipulasi data secara langsung ke dalam HashMap lokal yang sebelumnya ada di class SmartLibrary telah dihapus. Sebagai gantinya, proses tersebut didelegasikan kepada class Perpustakaan dengan memanggil method perpusUnila.tambahAnggota(), perpusUnila.cariAnggota(), dan perpusUnila.lihatSemuaAnggota(). 
+  
+↓ 
+  
+________________
+
+
+            19. Pada pilihan keluar diubah menjadi case 6, lalu pada case 5 yang tadinya kosong diisi dengan logika baru untuk menjalankan Sistem Peminjaman. Program akan mencari objek Anggota berdasarkan input NPM, memvalidasi datanya, dan menampilkan daftar koleksi jika anggota tersebut terdaftar. Setelah pengguna memilih nomor koleksi, program mengambil objek koleksinya dan mendemonstrasikan relasi Asosiasi dengan meneruskan objek anggota (peminjam) dan objek koleksi (itemPinjam) ke dalam method TransaksiPeminjaman.prosesPinjam(). 
+  
+
+↓ 
+  
+↓ 
+  
+________________
+
+
+Tugas
+
+
+            1. Ikutilah langkah praktikum yang telah dijelaskan pada modul dan oleh asisten di Pertemuan 10.
+            2. Lanjutkan dan kembangkan projek individu masing-masing dari tugas sebelumnya dengan menerapkan materi Relasi Antar-Object (Association, Aggregation, dan Composition).
+            3. Ketentuan implementasi kode:
+            1. Composition (Komposisi):
+            1. Buat minimal 1 class komponen internal (misalnya ruangan, fasilitas, atau bagian inti sistem) dan 1 class induk pengelola sistem (misalnya Perpustakaan, Toko, atau Rental sesuai tema projek).
+            2. Instansiasi objek komponen tersebut secara langsung (menggunakan keyword new) di dalam constructor class induk.
+            2. Aggregation (Agregasi):
+            1. Buat class entitas pendukung yang mandiri (misalnya Anggota, Pelanggan, atau Pengguna).
+            2. Pindahkan pengelolaan ArrayList (daftar objek utama) dan HashMap (data entitas pendukung) ke dalam class induk pengelola sistem, di mana objek dibuat di luar lalu dimasukkan ke dalam class induk melalui method (tambah data, cari data, dan lihat semua data).
+            3. Association (Asosiasi):
+            1. Buat minimal 1 class transaksi atau layanan (misalnya TransaksiPeminjaman atau ProsesTransaksi) yang memiliki method dengan parameter berupa objek entitas pendukung dan objek utama untuk mendemonstrasikan interaksi antar-objek.
+            4. Buat dan tampilkan minimal 3–5 data objek utama serta minimal 2–3 data entitas pendukung, lalu jalankan simulasi transaksi antar-objek di dalam program.
+            5. Tampilan Program (CLI):
+            1. Menu program tetap rapi, interaktif, dan memiliki opsi menu baru untuk menjalankan proses transaksi/interaksi antar-objek (Association).
+            2. Pastikan informasi komponen Composition, daftar data Aggregation, dan status transaksi Association tercetak jelas ke layar (menggunakan System.out.println) saat diuji di terminal.
+            6. Ketentuan Pengumpulan:
+            1. Kumpulkan dokumen laporan yang berisi:
+            1. Screenshot Hasil Running (Full Screen): Bukti program berjalan lancar saat menampilkan informasi komponen Composition, mengelola data Aggregation, serta menjalankan menu transaksi Association.
+            2. Potongan Kode Penting:
+            1. Kode class induk beserta constructor yang menerapkan Composition.
+            2. Kode penyimpanan dan method pada class induk yang menerapkan Aggregation.
+            3. Kode class transaksi/layanan yang menerapkan Association.
+            4. Kode pada main method yang memanggil relasi tersebut.
+            3. Link Repositori GitHub: Lakukan commit dan push dengan pesan: “Tugas Praktikum Modul 10”.
+            7. Dikumpulkan di VClass dan batas waktu: Senin, 9 November 2026 pukul 23:59 WIB.

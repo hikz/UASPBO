@@ -1,0 +1,307 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+Pertemuan 13
+Pengenalan JavaFX, Stage, Scene, Layout, Controls, dan Event Dasar
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom., M.Kom.
+Penyusun
+* M. Faris Adithya (2417051046)
+* Maulana Ramadhan (2417051065)
+* Herdi Irawan (2417051040)
+* Wisnu Wira Winata (2417051035)
+Gambaran Umum
+Pada pertemuan-pertemuan sebelumnya, interaksi antara pengguna dan aplikasi masih terbatas pada antarmuka baris perintah (Command Line Interface / CLI) yang berjalan secara sekuensial (dari atas ke bawah). Pada minggu ke-13 ini, fokus pembelajaran beralih ke pengembangan antarmuka grafis (Graphical User Interface / GUI) menggunakan JavaFX.
+Modul ini membahas fondasi arsitektur JavaFX serta bagaimana paradigma Pemrograman Berorientasi Objek (OOP) diterapkan secara langsung dalam membangun elemen visual. Mahasiswa akan mempelajari hierarki tampilan (Stage dan Scene), manajemen tata letak (Layout), komponen antarmuka (Controls), serta mekanisme interaksi berbasis kejadian (Event-Driven Programming). Seluruh implementasi akan dipraktikkan melalui dua pendekatan standar industri: pendekatan terprogram menggunakan kode Java murni (programmatic) dan pendekatan deklaratif menggunakan bahasa markah FXML (declarative).
+Capaian Pembelajaran
+1. Menerapkan prinsip perancangan dan pengembangan kode yang terstruktur, reusable, dan maintainable dalam membangun antarmuka aplikasi berbasis objek.
+2. Memahami struktur dasar arsitektur JavaFX dan merancang antarmuka pengguna (GUI) sederhana.
+3. Membuat aplikasi JavaFX menggunakan komponen Stage, Scene, Layout, dan Controls dasar beserta penanganan event dasar pengguna.
+Materi Praktikum
+1. Pengenalan JavaFX, FXML, dan Hubungannya dengan OOP
+Apa itu JavaFX?
+JavaFX adalah kerangka kerja (framework) GUI modern standar untuk bahasa pemrograman Java yang dirancang untuk membangun aplikasi desktop (Rich Client Applications). JavaFX menggantikan pustaka grafis lama seperti AWT dan Swing dengan menawarkan dukungan akselerasi perangkat keras (hardware-accelerated graphics), pemisahan desain menggunakan CSS, serta arsitektur komponen yang lebih bersih.
+Bahasa Markah (FXML)
+Dalam pengembangan JavaFX modern, desain antarmuka umumnya tidak ditulis seluruhnya di dalam kode Java, melainkan menggunakan FXML (FX Markup Language). FXML adalah bahasa markah berbasis XML (secara konsep mirip dengan HTML pada pengembangan web) yang bersifat deklaratif—artinya kita cukup mendeskripsikan struktur apa yang ingin ditampilkan pada layar, bukan bagaimana langkah-langkah membuatnya di memori.
+Hubungan JavaFX, FXML, dan Paradigma OOP
+Penggunaan JavaFX dan FXML merupakan penerapan nyata dari seluruh konsep OOP yang telah dipelajari sebelumnya:
+   * Setiap Komponen adalah Object: Tombol (Button), kolom teks (TextField), dan wadah (VBox) bukanlah sekadar gambar, melainkan instansiasi objek (Object Instantiation) dari class bawaan JavaFX. Mengubah teks tombol berarti memanggil method setter pada objek tersebut (misal: tombol.setText("Simpan")).
+   * Inheritance (Pewarisan): Seluruh elemen visual di JavaFX berada dalam satu hierarki pewarisan yang disebut Scene Graph. Hampir semua komponen visual merupakan subclass dari abstract class bernama Node.
+   * Composition (Komposisi): Sebuah wadah tata letak (Layout) memiliki dan menampung kumpulan objek Node di dalamnya.
+   * Peran FXML terhadap Kode Java: FXML tidak menggantikan OOP. Saat aplikasi dijalankan, sebuah class bernama FXMLLoader akan membaca tag-tag XML di dalam file .fxml, lalu secara otomatis menerjemahkannya menjadi proses pembuatan objek (new) di memori Java dan menghubungkannya ke class logika Java (Controller).
+Struktur Dasar Main Class JavaFX:
+Aplikasi JavaFX tidak mengeksekusi logika utama di dalam main(), melainkan wajib mewarisi (extends) Application dan menimpa (override) method start().
+import javafx.application.Application;
+import javafx.stage.Stage;
+
+
+// Class utama WAJIB mewarisi class Application dari pustaka JavaFX
+public class MainApp extends Application {
+
+
+    // Titik awal eksekusi antarmuka grafis (GUI)
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        // Konfigurasi Stage (Window) dan Scene (Halaman) diletakkan di sini
+    }
+
+
+    public static void main(String[] args) {
+        // Method launch() bertugas menginisialisasi sistem JavaFX dan memanggil start()
+        launch(args);
+    }
+}
+2. Stage dan Scene
+Dalam struktur aplikasi desktop nyata, tampilan dibagi menjadi dua tingkat utama:
+* Stage (Window / Jendela Aplikasi): Stage adalah representasi langsung dari jendela (window) pada sistem operasi (Windows, macOS, atau Linux). Objek ini mencakup bingkai luar aplikasi, bilah judul (title bar), serta tombol standar sistem (minimize, maximize, dan close).
+* Scene (Page / Halaman Antarmuka): Scene adalah representasi dari halaman (page) atau seluruh konten visual yang sedang aktif di dalam window tersebut. Satu Stage hanya dapat menampilkan satu Scene pada satu waktu. Namun, sebuah aplikasi dapat berpindah tampilan (misalnya dari Halaman Login menuju Halaman Dashboard) cukup dengan mengganti objek Scene di dalam Stage yang sama tanpa perlu menutup jendela aplikasinya.
+Implementasi dengan Kode Java (Programmatic):
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+
+@Override
+public void start(Stage primaryStage) {
+    // Membuat root layout (wadah utama halaman)
+    VBox root = new VBox();
+
+
+    // Membuat halaman (Scene) dengan dimensi lebar 400px dan tinggi 300px
+    Scene halamanUtama = new Scene(root, 400, 300);
+
+
+    // Mengatur properti jendela (Stage) dan memasang halaman ke dalamnya
+    primaryStage.setTitle("Aplikasi Smart Library");
+    primaryStage.setScene(halamanUtama);
+    primaryStage.show(); // Menampilkan jendela ke layar OS
+}
+Implementasi dengan FXML (Declarative):
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+
+@Override
+public void start(Stage primaryStage) throws Exception {
+    // FXMLLoader membaca file Tampilan.fxml dan mengubahnya menjadi hierarki objek Node
+    Parent root = FXMLLoader.load(getClass().getResource("Tampilan.fxml"));
+
+
+    // Memasukkan hasil pembacaan FXML ke dalam Scene
+    Scene halamanUtama = new Scene(root);
+
+
+    primaryStage.setTitle("Aplikasi Smart Library - FXML");
+    primaryStage.setScene(halamanUtama);
+    primaryStage.show();
+}
+3. Layout (Manajemen Tata Letak)
+Konsep dan Fungsi:
+Dalam rekayasa antarmuka perangkat lunak, menempatkan komponen menggunakan koordinat piksel tetap (absolute positioning, misal x=100, y=50) adalah praktik yang buruk karena tampilan akan berantakan ketika pengguna mengubah ukuran jendela (resize) atau membukanya di layar dengan resolusi berbeda. Layout (turunan dari class Pane) berfungsi sebagai wadah pengatur yang secara otomatis menghitung posisi, jarak (spacing), dan penyelarasan (alignment) komponen di dalamnya agar antarmuka tetap rapi dan responsif.
+Jenis-Jenis Layout Utama dan Penerapan Aslinya:
+* VBox (Vertical Box): Menyusun seluruh komponen anak secara berurutan dari atas ke bawah dalam satu kolom vertikal. Konsep Penerapan: Mirip dengan daftar menu vertikal (sidebar menu), formulir isian satu kolom, atau linimasa (feed) aplikasi media sosial.
+* HBox (Horizontal Box): Menyusun seluruh komponen anak secara berurutan dari kiri ke kanan dalam satu baris horizontal. Konsep Penerapan: Mirip dengan bilah navigasi atas (navbar), toolbar ikon pada aplikasi pengolah kata, atau deretan tombol aksi (Simpan, Batal) di bagian bawah kotak dialog.
+* GridPane: Menyusun komponen ke dalam struktur matriks baris dan kolom yang fleksibel. Konsep Penerapan: Mirip dengan lembar kerja spreadsheet (Excel) atau formulir pendaftaran terstruktur, di mana kolom pertama berisi keterangan (Label) dan kolom kedua berisi kotak isian (TextField) yang sejajar rapi.
+* BorderPane: Membagi area halaman menjadi lima zona tetap: Top (atas), Bottom (bawah), Left (kiri), Right (kanan), dan Center (tengah). Konsep Penerapan: Mirip dengan kerangka dasar aplikasi desktop profesional seperti IDE (NetBeans/VS Code) atau File Explorer—menu berada di atas (Top), navigasi folder di kiri (Left), area kerja utama di tengah (Center), dan bilah status di bawah (Bottom).
+Implementasi dengan Kode Java (VBox):
+import javafx.geometry.Insets;
+import javafx.scene.layout.VBox;
+
+
+// Membuat VBox dengan jarak (spacing) 10 pixel antar komponen
+VBox layoutUtama = new VBox(10);
+
+
+// Memberikan jarak tepi dalam (padding) sebesar 15 pixel di semua sisi
+layoutUtama.setPadding(new Insets(15));
+
+
+// Menambahkan komponen ke dalam daftar anak (children) milik layout
+layoutUtama.getChildren().addAll(labelJudul, fieldJudul, tombolSimpan);
+Implementasi dengan FXML (VBox):
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+
+<!-- fx:controller menunjuk class Java yang akan menangani logika halaman ini -->
+<VBox spacing="10" xmlns="http://javafx.com/javafx/19"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="AppController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+
+    <!-- Komponen (Controls) diletakkan di dalam tag VBox ini -->
+</VBox>
+4. Controls (Komponen Antarmuka)
+Konsep dan Fungsi:
+Controls adalah elemen visual yang berfungsi sebagai media interaksi langsung antara pengguna dan sistem (baik untuk menampilkan informasi maupun menerima masukan). Secara OOP, seluruh komponen kontrol mewarisi class javafx.scene.control.Control, yang memungkinkan setiap komponen memiliki properti gaya (styling), ukuran, dan kemampuan merespons interaksi.
+Jenis-Jenis Controls Dasar dan Penerapan Aslinya:
+* Label: Komponen penampil teks atau ikon yang bersifat read-only (tidak dapat disunting langsung oleh pengguna). Penerapan Asli: Digunakan untuk judul halaman, penanda keterangan di samping kotak isian, atau teks informasi status sistem.
+* TextField: Komponen kotak isian untuk menerima masukan teks satu baris (single-line input). Penerapan Asli: Digunakan untuk kolom pencarian (search bar), isian nama pengguna (username), atau input judul data.
+* PasswordField: Turunan dari TextField yang secara otomatis menyamarkan karakter yang diketik menjadi simbol titik atau bintang demi keamanan visual. Penerapan Asli: Digunakan khusus pada kolom kata sandi (password) atau PIN.
+* Button: Komponen tombol yang dapat ditekan untuk memicu eksekusi suatu perintah atau proses bisnis. Penerapan Asli: Digunakan untuk tombol Login, Simpan, Hapus, atau Cetak Laporan.
+Implementasi dengan Kode Java:
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+
+Label labelJudul = new Label("Judul Buku:");
+TextField fieldJudul = new TextField();
+fieldJudul.setPromptText("Masukkan judul buku..."); // Teks petunjuk (placeholder)
+Button tombolSimpan = new Button("Simpan Data");
+Implementasi dengan FXML:
+<Label text="Judul Buku:"/>
+<!-- Atribut fx:id berfungsi sebagai nama variabel agar dapat diakses oleh Controller Java -->
+<TextField fx:id="fieldJudul" promptText="Masukkan judul buku..."/>
+<Button fx:id="tombolSimpan" text="Simpan Data"/>
+5. Event Dasar (Event-Driven Programming)
+Konsep dan Fungsi:
+Berbeda dengan program CLI yang alurnya dikendalikan sepenuhnya oleh urutan kode (sequential), aplikasi GUI bekerja menggunakan paradigma Event-Driven Programming (pemrograman berbasis kejadian). Setelah antarmuka ditampilkan, aplikasi berada dalam status siaga (idle) menunggu stimulus atau kejadian (Event) dari pengguna. Ketika sebuah Event terjadi pada suatu komponen, JavaFX akan mengirimkan objek Event tersebut ke blok kode penangan yang disebut Event Handler untuk dieksekusi.
+Jenis-Jenis Event Dasar dan Penerapan Aslinya:
+* ActionEvent: Kejadian tingkat tinggi yang merepresentasikan eksekusi aksi utama dari sebuah kontrol. Penerapan Asli: Terpicu saat pengguna mengklik Button atau menekan tombol Enter di dalam TextField untuk mengirimkan data formulir.
+* MouseEvent: Kejadian yang menangkap seluruh aktivitas perangkat penunjuk (mouse). Penerapan Asli: Digunakan untuk efek perubahan warna saat kursor melintas (hover), mendeteksi klik ganda (double-click) pada baris tabel, atau fitur drag-and-drop.
+* KeyEvent: Kejadian yang menangkap penekanan atau pelepasan tombol pada papan ketik (keyboard). Penerapan Asli: Digunakan untuk fitur pencarian langsung (live search) setiap kali huruf diketik, pintasan (shortcut) seperti Ctrl+S, atau membatasi input agar hanya menerima angka.
+Implementasi dengan Kode Java (Menggunakan Lambda Expression):
+
+
+// Mendaftarkan Event Handler untuk ActionEvent pada tombolSimpan
+tombolSimpan.setOnAction(event -> {
+    // Blok kode ini hanya dieksekusi saat tombol diklik
+    String judul = fieldJudul.getText();
+    System.out.println("Menyimpan buku: " + judul);
+});
+Implementasi dengan FXML (Melalui Class Controller):
+Pada pendekatan FXML, kita mengaitkan event langsung pada tag komponen menggunakan atribut seperti onAction yang diawali tanda pagar (#) diikuti nama method di dalam Controller.
+File Tampilan.fxml:
+<Button text="Simpan Data" onAction="#handleSimpan"/>
+File AppController.java:
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
+
+
+public class AppController {
+    // Menghubungkan variabel Java ini dengan TextField ber-fx:id "fieldJudul" di FXML
+    @FXML
+    private TextField fieldJudul;
+
+
+    // Method ini dipanggil otomatis oleh JavaFX saat tombol pada FXML diklik
+    @FXML
+    private void handleSimpan(ActionEvent event) {
+        String judul = fieldJudul.getText();
+        System.out.println("Menyimpan buku via FXML: " + judul);
+    }
+}
+6. Penjelasan Tambahan (Glossary)
+* Scene Graph & Node: Struktur data berbentuk pohon (tree) yang digunakan JavaFX untuk mengelola seluruh elemen visual di dalam sebuah Scene. Setiap elemen di dalam pohon tersebut—baik itu Layout maupun Controls—merupakan turunan dari class Node.
+* extends Application & JavaFX Application Thread: Mewarisi class Application memungkinkan program Java berjalan di atas jalur eksekusi khusus bernama JavaFX Application Thread, yang bertanggung jawab penuh menggambar ulang layar (rendering) dan mendengarkan event pengguna secara terus-menerus tanpa membekukan program.
+* FXMLLoader: Class utilitas bawaan JavaFX yang bertugas mem-parsing (membaca dan menerjemahkan) berkas .fxml menjadi objek-objek Java nyata di memori saat program dijalankan (runtime).
+* fx:id dan Anotasi @FXML: Mekanisme pengikatan (binding) antara file desain (FXML) dan file logika (Java Controller). fx:id memberikan identitas unik pada komponen di file FXML, sedangkan @FXML memberi izin kepada FXMLLoader untuk menyuntikkan (inject) referensi objek komponen tersebut ke dalam variabel private di file Controller.
+* Lambda Expression (event -> { ... }): Sintaks ringkas dalam Java (diperkenalkan sejak Java 8) untuk mengimplementasikan Functional Interface (seperti EventHandler) tanpa perlu menuliskan deklarasi anonymous inner class yang panjang.
+Langkah dan Penjelasan Praktikum
+Transisi Smart Library dari aplikasi berbasis konsol (CLI) menuju aplikasi antarmuka grafis (JavaFX) tetap mempertahankan seluruh class logika dan File I/O dari tahap sebelumnya (Anggota, Koleksi, BukuCetak, EBook, Majalah, RuangBaca, TransaksiPeminjaman, Perpustakaan, beserta interface dan custom exception-nya) 
+Tahap ini menggunakan pendekatan Java Programmatic agar seluruh konsep Stage, Multi-Scene, empat jenis Layout, Controls, dan variasi Event Dasar terlihat utuh dalam satu alur eksekusi sebelum nantinya dipecah ke arsitektur MVC + FXML pada pertemuan berikutnya 
+0. Buat File Launcer
+  
+   
+1. Persiapan Proyek Maven (pom.xml & module-info.java) 
+Tambahkan dependency JavaFX dan plugin eksekusi berikut ke dalam pom.xml proyek Anda (dan juga ganti main class jadi com.mycompany.smartlibrary.Launcher): 
+    
+  
+Jika proyek Anda memiliki file module-info.java, perbarui isinya agar JavaFX diizinkan berjalan: 
+  
+2. Pembaruan Ringan pada Model (Koleksi & Perpustakaan) 
+Karena tampilan kini pindah dari System.out.println ke komponen GUI (TextArea), tambahkan method pengembali String agar data dari backend bisa langsung ditampilkan ke layar. 
+
+A. Tambahkan getInfoTeks() di Koleksi.java dan Subclass-nya 
+  
+Override getInfoTeks() di masing-masing subclass: 
+  
+  
+  
+B. Tambahkan Method Helper GUI di Perpustakaan.java 
+Tambahkan method-method berikut di dalam Perpustakaan.java tanpa menghapus method lama: 
+  
+  
+  
+3. Pembaruan Utama: SmartLibrary.java (GUI JavaFX) 
+File SmartLibrary.java kini mewarisi Application dan menjadi pusat antarmuka grafis yang terhubung langsung ke objek Perpustakaan. 
+  
+  
+  
+Scene 1: Halaman Login
+  
+  
+  
+  
+  
+SCENE 2: DASHBOARD UTAMA
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+Ringkasan Pemenuhan Komponen Modul Pertemuan 13 
+
+Kebutuhan Update
+	Implementasi pada Smart Library
+	Pengaturan Stage
+	setTitle() dinamis per halaman, setResizable() (false di Login, true di Dashboard), setMinWidth(), setMinHeight(), centerOnScreen(), serta setOnCloseRequest() untuk auto-save data biner.
+	Lebih dari Satu Scene
+	sceneLogin (Halaman Login Petugas) dan sceneDashboard (Halaman Utama Perpustakaan) yang saling bergantian di dalam satu Stage melalui tombol Masuk dan Logout.
+	4 Jenis Layout
+	VBox (root Login & sidebar Dashboard), GridPane (form Login & form Tambah Koleksi), HBox (baris tombol, navbar atas, bar pencarian, status bar), dan BorderPane (kerangka utama Dashboard dengan zona Top, Left, Center, Bottom).
+	4+ Komponen Controls
+	Label, TextField, PasswordField, Button, ditambah ComboBox (pemilih jenis koleksi) dan TextArea (penampil daftar koleksi).
+	Variasi Event Dasar
+	   8. ActionEvent (klik tombol, tekan Enter di PasswordField, pilihan ComboBox), MouseEvent (efek hover setOnMouseEntered/Exited pada tombol & double-click getClickCount() == 2 pada daftar koleksi), serta KeyEvent (live search via setOnKeyReleased & shortcut KeyCode.ESCAPE via setOnKeyPressed).
+	Tugas
+   1. Ikutilah langkah praktikum yang telah dijelaskan pada modul dan oleh asisten di Pertemuan 13.
+   2. Lanjutkan dan kembangkan projek individu masing-masing dari tugas sebelumnya dengan membuat antarmuka grafis (GUI) menggunakan JavaFX (Stage, Scene, Layout, Controls, dan Event Dasar).
+   3. Ketentuan implementasi kode:
+   1. Stage & Multi-Scene:
+   1. Atur properti Stage (seperti judul jendela dengan setTitle(), ukuran minimum jendela, dan posisi di layar).
+   2. Buat minimal 2 Scene yang berbeda dalam 1 Stage yang dapat berpindah tampilan (misalnya Halaman Login/Awal menuju Halaman Dashboard Utama).
+   2. Layout (Tata Letak):
+   1. Gunakan minimal 3–4 jenis Layout JavaFX (seperti VBox, HBox, GridPane, atau BorderPane) untuk menyusun komponen antarmuka secara rapi.
+   3. Controls (Komponen Antarmuka):
+   1. Gunakan minimal 4 komponen Controls yang berbeda (seperti Label, TextField, PasswordField, Button, ComboBox, atau TextArea) untuk menerima input dan menampilkan data.
+   4. Event Dasar (Event-Driven Programming):
+   1. Terapkan minimal 2–3 jenis Event dasar (ActionEvent, MouseEvent, atau KeyEvent) untuk menangani interaksi pengguna (misalnya klik tombol, efek hover/double-click, atau pencarian/shortcut keyboard).
+   4. Hubungkan antarmuka GUI JavaFX tersebut dengan class model, logika, serta penyimpanan data dari projek individu sebelumnya, lalu tampilkan minimal 3–5 data objek pada layar GUI.
+   5. Tampilan Program (GUI):
+   1. Tata letak antarmuka dibuat rapi, jelas, dan komponen tidak saling bertumpuk.
+   2. Pastikan setiap aksi tombol, input form, dan event yang dijalankan menghasilkan respons atau perubahan tampilan yang jelas di layar GUI.
+   6. Ketentuan Pengumpulan:
+   1. Kumpulkan dokumen laporan yang berisi:
+   1. Screenshot Hasil Running (Full Screen): Bukti jendela aplikasi JavaFX berjalan lancar saat menampilkan setiap Scene, data objek, serta hasil eksekusi event.
+   2. Potongan Kode Penting:
+   1. Kode pengaturan Stage dan perpindahan antar-Scene.
+   2. Kode penyusunan Layout dan komponen Controls.
+   3. Kode penanganan Event (ActionEvent, MouseEvent, dan/atau KeyEvent).
+   4. Kode integrasi GUI dengan class model/data projek sebelumnya.
+   3. Link Repositori GitHub: Lakukan commit dan push dengan pesan: “Tugas Praktikum Modul 13”.
+   7. Dikumpulkan di VClass dan batas waktu: Senin, 7 Desember 2026 pukul 23:59 WIB.
+
+
+
+________________

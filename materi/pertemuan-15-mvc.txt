@@ -1,0 +1,848 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+Pertemuan 15
+Separation of Concerns, Konsep MVC pada JavaFX, serta Evaluasi dan Peningkatan Kualitas Kode
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom., M.Kom.
+Penyusun
+* M. Faris Adithya (2417051046)
+* Maulana Ramadhan (2417051065)
+* Herdi Irawan (2417051040)
+* Wisnu Wira Winata (2417051035)
+Gambaran Umum
+Pada dua pertemuan sebelumnya, mahasiswa telah membangun aplikasi desktop berbasis JavaFX lengkap dengan formulir masukan, penanganan event, validasi input, dan dialog umpan balik. Namun, apabila seluruh kode—mulai dari struktur data, aturan bisnis, penyimpanan file, penyusunan komponen visual, hingga penanganan klik tombol—ditulis di dalam satu class yang sama, program akan berkembang menjadi kode monolitik (spaghetti code) yang sulit dibaca, rawan bug, dan mustahil dikembangkan dalam skala tim.
+Pada pertemuan minggu ke-15 ini, pembelajaran berfokus pada rekayasa arsitektur perangkat lunak menggunakan prinsip Separation of Concerns (SoC) dan pola arsitektur Model-View-Controller (MVC) pada JavaFX. Mahasiswa akan mempelajari pemisahan tanggung jawab komponen (Model, View, Controller) dengan File I/O sebagai media penyimpanan data, alur eksekusi MVC secara utuh, serta evaluasi dan peningkatan kualitas kode melalui penerapan Code Quality, identifikasi Code Smell, teknik Refactoring, pelaksanaan Code Review, metode Debugging, strategi Testing, dan penyusunan Dokumentasi perangkat lunak secara komprehensif.
+Capaian Pembelajaran
+1. Menganalisis permasalahan dan kebutuhan perangkat lunak serta memodelkannya secara terstruktur menggunakan konsep objek dan class (CPMK-2).
+2. Menerapkan prinsip perancangan dan pengembangan kode yang terstruktur, reusable, maintainable, serta memperhatikan aspek keamanan dan integritas data (CPMK-5).
+3. Menerapkan prinsip separation of concerns dan arsitektur MVC untuk memisahkan data, tampilan, dan logika interaksi aplikasi.
+4. Mengidentifikasi tanggung jawab komponen Model, View, dan Controller serta mengimplementasikan pola arsitektur MVC secara komprehensif pada aplikasi GUI JavaFX.
+5. Mengevaluasi dan meningkatkan kualitas kode perangkat lunak melalui identifikasi code smell, teknik refactoring, code review, debugging, testing, dan pembuatan dokumentasi yang terstandar.
+Materi Praktikum
+1. Separation of Concerns (SoC)
+Pengertian dan Asal-Usul
+Separation of Concerns (SoC) adalah prinsip fundamental dalam rekayasa perangkat lunak yang menyatakan bahwa sebuah sistem kompleks harus dipecah menjadi bagian-bagian (modul) yang terpisah, di mana setiap bagian hanya bertanggung jawab menangani satu fokus permasalahan (concern yang spesifik) tanpa mencampuri urusan bagian lain.
+Prinsip ini pertama kali diperkenalkan secara formal oleh ilmuwan komputer Edsger W. Dijkstra pada tahun 1974. Prinsip ini lahir sebagai respons terhadap krisis perangkat lunak (software crisis) ketika ukuran aplikasi mulai membesar hingga ribuan dan jutaan baris kode. Pada pendekatan lama yang monolitik, kode untuk menghitung data, membaca penyimpanan, dan menggambar tampilan ditulis bercampur aduk dalam satu berkas (God Class atau Spaghetti Code). Akibatnya, perbaikan kecil pada tampilan sering kali memicu kerusakan tak terduga pada logika perhitungan (ripple effect).
+Mengapa Konsep Ini Penting?
+Kapasitas kognitif manusia (cognitive load) terbatas; seorang pengembang tidak mungkin memikirkan detail tata letak piksel, validasi aturan bisnis, dan format penyimpanan biner secara bersamaan dalam satu blok kode tanpa membuat kesalahan. Tanpa SoC, ketergantungan antar-bagian kode menjadi sangat ketat (tight coupling), sehingga aplikasi menjadi rapuh, sulit diuji, dan mahal biaya pemeliharaannya seiring bertambahnya fitur.
+Manfaat Utama Separation of Concerns
+* Maintainability (Kemudahan Pemeliharaan): Jika terjadi bug pada perhitungan denda perpustakaan, pengembang cukup membuka berkas logika bisnis tanpa perlu membaca ratusan baris kode tampilan. Perubahan desain antarmuka tidak akan merusak logika data.
+* Reusability (Penggunaan Ulang Kode): Logika inti yang terpisah dari antarmuka dapat digunakan ulang di berbagai platform. Sebagai contoh, class Perpustakaan dan Buku yang dibangun di minggu ke-11 (berbasis terminal/CLI) dapat langsung digunakan ulang di minggu ke-14 (berbasis JavaFX GUI) tanpa menulis ulang logika bisnisnya.
+* Kolaborasi Tim Paralel: Pengembang antarmuka (UI/UX Designer) dapat merancang tata letak FXML, sementara pengembang logika (Backend/Logic Developer) mengerjakan penyimpanan data dan aturan bisnis pada waktu yang bersamaan tanpa saling menimpa kode (merge conflict).
+* Testability (Kemudahan Pengujian): Setiap modul dapat diuji secara terisolasi. Logika penyimpanan dan validasi data dapat diuji secara otomatis (unit testing) tanpa harus menjalankan jendela GUI JavaFX terlebih dahulu.
+* Scalability (Skalabilitas): Penambahan fitur baru cukup dilakukan dengan menambah modul baru yang terstruktur, bukan memperpanjang satu berkas kode hingga tak terkendali.
+Mengapa SoC Dipakai di Hampir Seluruh Arsitektur Modern?
+Karena sifatnya yang tidak terikat pada satu bahasa pemrograman (language-agnostic), SoC menjadi prinsip induk bagi hampir seluruh teknologi dan arsitektur modern:
+* Pengembangan Web: Pemisahan HTML (struktur dokumen), CSS (gaya visual), dan JavaScript (interaktivitas), serta pemisahan Frontend dan Backend API.
+* Arsitektur Aplikasi: Pola MVC (Model-View-Controller), MVVM (Model-View-ViewModel), MVP (Model-View-Presenter), hingga Clean Architecture dan Microservices seluruhnya adalah turunan dari SoC.
+* Jaringan Komputer: Model OSI 7 Layer memisahkan urusan kabel fisik, perutean paket IP, hingga protokol aplikasi agar tiap lapisan dapat berevolusi secara mandiri.
+2. Konsep Arsitektur MVC (Model-View-Controller)
+Definisi Tegas MVC
+Model-View-Controller (MVC) adalah pola arsitektur perangkat lunak (architectural design pattern) yang menerapkan prinsip Separation of Concerns dengan membagi aplikasi interaktif ke dalam tiga komponen dengan batas tanggung jawab yang tegas:
+1. Model: Mengelola data, status aplikasi (state), aturan bisnis (business rules), dan penyimpanan permanen (persistence).
+2. View: Mengelola presentasi visual (apa yang dilihat pengguna) dan penangkapan interaksi mentah (klik, ketikan).
+3. Controller: Bertindak sebagai koordinator (mediator) yang menerjemahkan interaksi dari View menjadi perintah ke Model, lalu mengambil hasil pemrosesan dari Model untuk memperbarui View.
+Analogi Presisi: Sistem Layanan Loket Bank
+Untuk menghindari kerancuan alur komunikasi, bayangkan mekanisme transaksi penarikan uang di sebuah Bank:
+* View (Layar Monitor Antrean & Formulir Slip di Loket): Wujud visual yang berhadapan langsung dengan nasabah (user). Formulir slip hanya berfungsi menangkap tulisan permintaan nasabah, dan layar/bukti cetak hanya menampilkan angka saldo. Slip kertas tidak punya hak maupun kemampuan untuk masuk ke ruang brankas atau menghitung bunga.
+* Controller (Petugas Teller): Pihak perantara yang berjaga di loket. Ketika nasabah menyerahkan slip (user event), Teller memeriksa apakah format tulisan pada slip sudah lengkap (validasi input awal), lalu meneruskan instruksi transaksi tersebut ke sistem aturan dan ruang brankas (Model). Setelah transaksi disetujui dan diproses, Teller mengambil hasil terbarunya untuk ditampilkan kembali ke nasabah melalui struk cetak (update View).
+* Model (Ruang Brankas, Sistem Pembukuan, & Aturan Perbankan): Inti sistem yang menyimpan data saldo sebenarnya, menegakkan aturan bisnis mutlak (misal: "saldo minimal tersisa harus Rp50.000"), dan menyimpan catatan transaksi secara permanen ke arsip bank. Nasabah (View) tidak pernah diizinkan masuk langsung ke ruang brankas (Model), dan brankas (Model) tidak peduli apakah nasabah dilayani lewat loket bank, mesin ATM, atau aplikasi mobile (independen terhadap View).
+Cara Kerja MVC Secara Umum (Lintas Bahasa & Framework)
+Baik pada aplikasi Desktop (JavaFX), Web (Spring Boot, Laravel, Django, ASP.NET), maupun Mobile, siklus kerja umum MVC selalu mengikuti alur deterministik berikut:
+
+
+[ Pengguna / User ]
+     │         ▲
+(1) Aksi       │ (6) Melihat Tampilan Terbaru
+     ▼         │
++-------------------------+
+|          VIEW           |  (Tampilan Visual: FXML / HTML / UI)
++-------------------------+
+     │         ▲
+(2) Event      │ (5) Perbarui Data Tampilan
+     ▼         │
++-------------------------+
+|       CONTROLLER        |  (Mediator / Penangan Event)
++-------------------------+
+     │         ▲
+(3) Perintah   │ (4) Kembalikan Status / Data / Exception
+     ▼         │
++-------------------------+
+|          MODEL          |  (Objek Domain, Logika Bisnis & Penyimpanan)
++-------------------------+
+1. Interaksi Pengguna: Pengguna melakukan aksi pada antarmuka (misal: mengisi formulir dan menekan tombol "Simpan").
+2. Penerusan Event:View menangkap sinyal interaksi tersebut dan meneruskannya ke Controller tanpa memproses logika apa pun.
+3. Koordinasi Controller:Controller mengekstrak data masukan dari View, melakukan validasi format awal, lalu memanggil method yang sesuai pada Model.
+4. Pemrosesan di Model:Model menjalankan aturan bisnis, memperbarui data di memori, dan menyimpannya ke media penyimpanan permanen (database atau file). Jika aturan bisnis dilanggar, Model melempar Exception.
+5. Pembaruan Tampilan:Controller menerima data terbaru (atau menangkap Exception) dari Model, lalu memerintahkan View untuk memperbarui daftar tampilan atau menampilkan pesan umpan balik (Alert).
+6. Umpan Balik Pengguna: Pengguna melihat tampilan antarmuka yang telah mencerminkan status data terbaru.
+3. Lapisan Model
+Apa itu Model dan Mengapa Harus Ada?
+Model adalah representasi perangkat lunak dari entitas dunia nyata beserta seluruh aturan dan data yang melekat padanya. Model harus ada agar "sumber kebenaran tunggal" (Single Source of Truth) terisolasi dengan aman. Tanpa Model yang terpisah, aturan bisnis akan tersebar di berbagai tombol antarmuka sehingga menimbulkan inkonsistensi data.
+Kegunaan Model Secara Umum
+* Merepresentasikan struktur data domain (Entity Classes, seperti Buku, Anggota, Transaksi).
+* Menegakkan aturan bisnis (business logic), seperti menghitung denda keterlambatan, menolak tahun terbit negatif, atau mencegah duplikasi ID.
+* Mengelola penyimpanan data jangka panjang (data persistence) agar data tidak hilang saat aplikasi ditutup.
+* Aturan Emas Model: Kelas di dalam paket model dilarang keras mengimpor pustaka antarmuka grafis (javafx.scene.*, javafx.fxml.*, Alert, TextField). Model harus 100% murni kode Java OOP.
+Peran Model dalam Proyek Java + FXML (File I/O sebagai Pengganti Database)
+Catatan Penting Arsitektur Mata Kuliah: Pada sistem berskala industri, lapisan Model umumnya terhubung ke sistem manajemen basis data (Database / DBMS seperti MySQL atau PostgreSQL) melalui JDBC/ORM. Namun, karena ruang lingkup mata kuliah Pemrograman Berorientasi Objek ini tidak terhubung ke database, kita memperlakukan File I/O (khususnya Object Serialization ke berkas .dat dan pencatatan berkas teks .txt yang dipelajari di Pertemuan 11) sebagai pengganti database (file-based persistence).
+Dengan demikian, di dalam proyek Java + FXML ini, lapisan Model terbagi menjadi dua peran utama:
+1. Entity Class (Objek Data): Kelas yang merepresentasikan satu satuan data (misal: Buku.java) yang mengimplementasikan Serializable.
+2. Manager / Repository Model: Kelas pengelola koleksi objek (misal: PerpustakaanModel.java) yang menyimpan ArrayList/HashMap di memori sekaligus menangani operasi baca-tulis berkas (Serialization & Deserialization) layaknya sebuah database.
+Contoh Implementasi Model (com/perpus/model/Buku.java):
+
+
+
+
+package com.perpus.model;
+
+
+import java.io.Serializable;
+
+
+// ENTITY MODEL: Murni data & aturan objek, wajib Serializable untuk disimpan ke file (.dat)
+public class Buku implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+
+    private String isbn;
+    private String judul;
+    private int tahunTerbit;
+
+
+    public Buku(String isbn, String judul, int tahunTerbit) {
+        if (isbn == null || isbn.isBlank()) {
+            throw new IllegalArgumentException("ISBN tidak boleh kosong.");
+        }
+        if (tahunTerbit < 1900 || tahunTerbit > 2026) {
+            throw new IllegalArgumentException("Tahun terbit harus antara 1900 hingga 2026.");
+        }
+        this.isbn = isbn.trim();
+        this.judul = judul.trim();
+        this.tahunTerbit = tahunTerbit;
+    }
+
+
+    public String getIsbn() { return isbn; }
+    public String getJudul() { return judul; }
+    public int getTahunTerbit() { return tahunTerbit; }
+
+
+    @Override
+    public String toString() {
+        return "[" + isbn + "] " + judul + " (" + tahunTerbit + ")";
+    }
+}
+Contoh Implementasi Model Pengelola & File I/O (com/perpus/model/PerpustakaanModel.java):
+
+
+
+
+package com.perpus.model;
+
+
+import java.io.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+
+// REPOSITORY / MANAGER MODEL: Menangani koleksi data, aturan bisnis, dan File I/O sebagai "Database"
+public class PerpustakaanModel {
+    private static final String FILE_DATABASE = "data_buku.dat";
+    private ArrayList<Buku> daftarBuku = new ArrayList<>();
+
+
+    // Aturan Bisnis: Menambah buku dengan pencegahan duplikasi ISBN
+    public void tambahBuku(Buku bukuBaru) throws Exception {
+        for (Buku b : daftarBuku) {
+            if (b.getIsbn().equalsIgnoreCase(bukuBaru.getIsbn())) {
+                throw new Exception("ISBN " + bukuBaru.getIsbn() + " sudah terdaftar di sistem!");
+            }
+        }
+        daftarBuku.add(bukuBaru);
+        simpanKeFile(); // Langsung sinkronisasi ke "database" file
+    }
+
+
+    public void hapusBuku(int index) throws IOException {
+        if (index >= 0 && index < daftarBuku.size()) {
+            daftarBuku.remove(index);
+            simpanKeFile();
+        }
+    }
+
+
+    public List<Buku> getDaftarBuku() {
+        // Mengembalikan salinan read-only agar enkapsulasi list terjaga
+        return Collections.unmodifiableList(daftarBuku);
+    }
+
+
+    // PERSISTENCE (WRITE): Menyimpan objek koleksi ke file .dat (pengganti INSERT/UPDATE DB)
+    public void simpanKeFile() throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_DATABASE))) {
+            oos.writeObject(daftarBuku);
+        }
+    }
+
+
+    // PERSISTENCE (READ): Memuat objek koleksi dari file .dat (pengganti SELECT DB)
+    @SuppressWarnings("unchecked")
+    public void muatDariFile() throws IOException, ClassNotFoundException {
+        File file = new File(FILE_DATABASE);
+        if (!file.exists()) {
+            return; // Belum ada file database awal, mulai dari list kosong
+        }
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            daftarBuku = (ArrayList<Buku>) ois.readObject();
+        }
+    }
+}
+4. Lapisan View
+Apa itu View dan Mengapa Harus Ada?
+View adalah lapisan antarmuka pengguna (presentation layer) yang bertanggung jawab penuh atas tampilan visual aplikasi. View harus ada secara terpisah agar perubahan estetika—seperti mengganti warna tema, mengubah tata letak dari VBox menjadi GridPane, atau memindahkan posisi tombol—dapat dilakukan tanpa menyentuh maupun mengambil risiko merusak satu baris pun logika bisnis.
+Kegunaan View Secara Umum
+* Menyusun hierarki komponen visual (tata letak, tipografi, warna, ukuran jendela).
+* Menyajikan data yang dikirimkan oleh Controller dalam format yang mudah dibaca manusia (tabel, daftar, label status).
+* Menyediakan titik masuk interaksi (input controls dan tombol) lalu meneruskan event ke Controller.
+* Aturan Emas View: View bersifat pasif (dumb view). Ia tidak boleh mengandung logika bisnis (if-else perhitungan denda), operasi penyimpanan berkas (FileWriter/ObjectOutputStream), maupun manipulasi langsung terhadap Model.
+Peran View dalam Proyek Java + FXML
+Pada proyek JavaFX berbasis FXML, peran View diwujudkan oleh berkas .fxml (ditempatkan di folder src/main/resources/...) dan opsional berkas .css untuk gaya visual. Di dalam proyek ini, View melakukan tiga hal spesifik:
+1. Mendefinisikan struktur Scene Graph secara deklaratif: Menuliskan Layout (BorderPane, VBox, GridPane) dan Controls (TextField, Button, ListView).
+2. Mendaftar identitas komponen (fx:id): Memberikan nama unik pada setiap komponen yang perlu dibaca inputnya atau diperbarui tampilannya oleh Controller.
+3. Mengikat Controller dan Event: Menunjuk kelas pengendalinya lewat atribut fx:controller dan memetakan aksi pengguna lewat atribut seperti onAction="#handleTambahBuku".
+Contoh Implementasi View (src/main/resources/com/perpus/view/PerpustakaanView.fxml):
+
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<!-- VIEW: Murni struktur visual. Terhubung ke Controller melalui atribut fx:controller -->
+<BorderPane prefWidth="650" prefHeight="420"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.perpus.controller.PerpustakaanController">
+
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #1f3a5f;">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label text="SMART LIBRARY — ARSITEKTUR MVC"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+
+    <left>
+        <VBox spacing="10" prefWidth="260" style="-fx-background-color: #f4f6f9;">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <Label text="Form Tambah Buku" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+
+            <Label text="ISBN:"/>
+            <TextField fx:id="tfIsbn" promptText="Contoh: 978-602-01"/>
+
+
+            <Label text="Judul Buku:"/>
+            <TextField fx:id="tfJudul" promptText="Masukkan judul buku"/>
+
+
+            <Label text="Tahun Terbit:"/>
+            <TextField fx:id="tfTahun" promptText="Contoh: 2025"/>
+
+
+            <HBox spacing="8">
+                <!-- Event dikirim ke Controller, bukan diproses di View -->
+                <Button text="Simpan Buku" onAction="#handleTambahBuku"
+                        style="-fx-background-color: #16a34a; -fx-text-fill: white;"/>
+                <Button text="Reset" onAction="#handleResetForm"/>
+            </HBox>
+        </VBox>
+    </left>
+
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <Label text="Daftar Koleksi Tersimpan" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <!-- Komponen penampil data yang akan diisi oleh Controller -->
+            <ListView fx:id="lvDaftarBuku" VBox.vgrow="ALWAYS"/>
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Label fx:id="lblTotalBuku" text="Total Buku: 0"/>
+                <Button text="Hapus Terpilih" onAction="#handleHapusBuku"
+                        style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
+5. Lapisan Controller
+Apa itu Controller dan Mengapa Harus Ada?
+Controller adalah kelas pengatur alur interaksi (orchestrator) yang menjembatani View dan Model. Controller harus ada untuk memutus ketergantungan langsung antara View dan Model. Jika View langsung memanggil Model, maka setiap perubahan kecil pada struktur Model akan memaksa perombakan pada antarmuka, dan sebaliknya. Controller menyerap perubahan tersebut sehingga View dan Model tetap saling bebas (loose coupling).
+Kegunaan Controller Secara Umum
+* Menerima dan menangani event yang berasal dari interaksi pengguna di View.
+* Mengekstrak data mentah dari komponen antarmuka (misal: String dari TextField), melakukan validasi format awal, serta mengonversi tipe data (seperti Integer.parseInt()).
+* Memanggil method bisnis yang relevan pada Model dan menangkap Exception apabila aturan bisnis gagal dipenuhi.
+* Memperbarui tampilan View berdasarkan status data terbaru dari Model serta menampilkan dialog umpan balik (Alert).
+Peran Controller dan Interaksinya dengan View dalam Proyek Java + FXML
+Di dalam proyek Java + FXML ini, Controller adalah sebuah kelas Java biasa (misal: PerpustakaanController.java) yang diinstansiasi secara otomatis oleh FXMLLoader. Secara spesifik, berikut tugas yang dijalankan Controller terhadap View dan Model:
+1. Mengikat Referensi View: Menerima injeksi objek komponen dari file .fxml menggunakan anotasi @FXML.
+2. Menerima Injeksi Model: Menyimpan referensi objek PerpustakaanModel (diberikan dari MainApp) agar seluruh halaman/controller berbagi sumber data yang sama.
+3. Mengeksekusi Handler @FXML: Merespons klik tombol yang didaftarkan pada atribut onAction di berkas FXML.
+4. Memerintahkan View untuk Berubah: Mengosongkan kotak teks (.clear()), mengisi ulang daftar (lvDaftarBuku.getItems().setAll(...)), memperbarui teks label (lblTotalBuku.setText(...)), dan memunculkan Alert ketika terjadi kesalahan validasi atau exception dari Model.
+Contoh Implementasi Controller (com/perpus/controller/PerpustakaanController.java):
+
+
+
+
+package com.perpus.controller;
+
+
+import com.perpus.model.Buku;
+import com.perpus.model.PerpustakaanModel;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+
+
+// CONTROLLER: Jembatan penghubung antara PerpustakaanView.fxml dan PerpustakaanModel
+public class PerpustakaanController {
+
+
+    // 1. Referensi komponen VIEW yang disuntikkan otomatis oleh FXMLLoader
+    @FXML private TextField tfIsbn;
+    @FXML private TextField tfJudul;
+    @FXML private TextField tfTahun;
+    @FXML private ListView<Buku> lvDaftarBuku;
+    @FXML private Label lblTotalBuku;
+
+
+    // 2. Referensi MODEL yang akan disuntikkan dari MainApp
+    private PerpustakaanModel model;
+
+
+    // Dipanggil oleh MainApp setelah FXMLLoader selesai memuat View & Controller
+    public void setModel(PerpustakaanModel model) {
+        this.model = model;
+        perbaruiView(); // Sinkronisasi tampilan awal dengan data dari file (.dat)
+    }
+
+
+    // 3. Menangani Event dari View -> Validasi -> Kirim ke Model -> Update View
+    @FXML
+    private void handleTambahBuku() {
+        String isbn = tfIsbn.getText().trim();
+        String judul = tfJudul.getText().trim();
+        String teksTahun = tfTahun.getText().trim();
+
+
+        // Validasi input antarmuka (tugas Controller)
+        if (isbn.isEmpty() || judul.isEmpty() || teksTahun.isEmpty()) {
+            tampilkanAlert(AlertType.WARNING, "Input Tidak Lengkap", "Semua kolom wajib diisi.");
+            return;
+        }
+
+
+        try {
+            // Konversi tipe data & delegasi pembuatan objek + aturan bisnis ke MODEL
+            int tahun = Integer.parseInt(teksTahun);
+            Buku bukuBaru = new Buku(isbn, judul, tahun);
+            model.tambahBuku(bukuBaru);
+
+
+            // Perbarui VIEW setelah Model sukses menyimpan data
+            handleResetForm();
+            perbaruiView();
+            tampilkanAlert(AlertType.INFORMATION, "Sukses", "Buku berhasil disimpan ke data_buku.dat.");
+
+
+        } catch (NumberFormatException e) {
+            tampilkanAlert(AlertType.ERROR, "Format Salah", "Tahun terbit harus berupa angka bulat.");
+        } catch (Exception e) {
+            // Menangkap pelanggaran aturan bisnis / IOException yang dilempar oleh MODEL
+            tampilkanAlert(AlertType.ERROR, "Gagal Menyimpan", e.getMessage());
+        }
+    }
+
+
+    @FXML
+    private void handleHapusBuku() {
+        int indeksTerpilih = lvDaftarBuku.getSelectionModel().getSelectedIndex();
+        if (indeksTerpilih < 0) {
+            tampilkanAlert(AlertType.WARNING, "Belum Dipilih", "Pilih buku pada daftar terlebih dahulu.");
+            return;
+        }
+
+
+        try {
+            model.hapusBuku(indeksTerpilih);
+            perbaruiView();
+        } catch (Exception e) {
+            tampilkanAlert(AlertType.ERROR, "Gagal Menghapus", e.getMessage());
+        }
+    }
+
+
+    @FXML
+    private void handleResetForm() {
+        tfIsbn.clear();
+        tfJudul.clear();
+        tfTahun.clear();
+    }
+
+
+    // 4. Method khusus untuk menyinkronkan ulang komponen VIEW berdasarkan state MODEL
+    private void perbaruiView() {
+        lvDaftarBuku.getItems().setAll(model.getDaftarBuku());
+        lblTotalBuku.setText("Total Buku: " + model.getDaftarBuku().size());
+    }
+
+
+    private void tampilkanAlert(AlertType tipe, String judul, String pesan) {
+        Alert alert = new Alert(tipe);
+        alert.setTitle(judul);
+        alert.setHeaderText(null);
+        alert.setContentText(pesan);
+        alert.showAndWait();
+    }
+}
+6. Implementasi MVC pada JavaFX: Struktur dan Alur Komprehensif
+Struktur Direktori Standar Proyek Maven + JavaFX MVC
+Pemisahan tanggung jawab harus tercermin secara fisik pada struktur paket (package) proyek agar mudah dinavigasi:
+
+
+
+
+src/
+└── main/
+    ├── java/
+    │   └── com/perpus/
+    │       ├── MainApp.java                         <-- Bootstrapper (Titik Awal & Wiring)
+    │       ├── model/
+    │       │   ├── Buku.java                        <-- Entity Model (Serializable)
+    │       │   └── PerpustakaanModel.java           <-- Manager Model + File I/O ("Database")
+    │       └── controller/
+    │           └── PerpustakaanController.java      <-- Controller (Event & Sinkronisasi View)
+    └── resources/
+        └── com/perpus/
+            └── view/
+                └── PerpustakaanView.fxml            <-- View (Tampilan Deklaratif)
+Titik Awal dan Penghubung (com/perpus/MainApp.java)
+Kesalahan umum pemula saat menerapkan MVC di JavaFX adalah menggunakan method statis FXMLLoader.load(...) sehingga tidak bisa menyuntikkan objek Model ke dalam Controller, lalu terpaksa membuat new PerpustakaanModel() di setiap Controller. Akibatnya, jika aplikasi memiliki dua halaman berbeda, data di kedua halaman tersebut tidak saling terhubung.
+
+
+
+
+package com.perpus;
+
+
+import com.perpus.controller.PerpustakaanController;
+import com.perpus.model.PerpustakaanModel;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+
+public class MainApp extends Application {
+
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        // TAHAP 1: Inisialisasi Model & muat data persisten dari file (.dat)
+        PerpustakaanModel model = new PerpustakaanModel();
+        try {
+            model.muatDariFile();
+        } catch (Exception e) {
+            System.out.println("Peringatan: Gagal memuat data awal (" + e.getMessage() + ")");
+        }
+
+
+        // TAHAP 2: Siapkan FXMLLoader untuk membaca berkas View (.fxml)
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/com/perpus/view/PerpustakaanView.fxml")
+        );
+
+
+        // TAHAP 3: Parsing FXML -> Menciptakan objek UI (View) & objek Controller secara otomatis
+        Parent root = loader.load();
+
+
+        // TAHAP 4: Ambil referensi Controller dari loader, lalu suntikkan Model (Wiring)
+        PerpustakaanController controller = loader.getController();
+        controller.setModel(model);
+
+
+        // TAHAP 5: Pasang View ke dalam Scene dan tampilkan Stage
+        Scene scene = new Scene(root);
+        primaryStage.setTitle("Smart Library — JavaFX MVC");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+Alur Eksekusi Komprehensif (End-to-End Lifecycle)
+Secara kronologis, berikut adalah urutan kerja internal JVM dan JavaFX sejak program dijalankan hingga pengguna menyelesaikan transaksi:
+1. Bootstrapping (MainApp.main -> start): JVM menjalankan launch(args), menyalakan JavaFX Application Thread, lalu mengeksekusi start(Stage).
+2. Pemuatan Data Persisten (Deserialization):MainApp menciptakan instansiasi PerpustakaanModel dan memanggil model.muatDariFile(). Jika berkas data_buku.dat tersedia di penyimpanan lokal, seluruh objek Buku dihidupkan kembali ke dalam ArrayList.
+3. Parsing View & Instansiasi Controller (loader.load()):
+   1. FXMLLoader membaca berkas PerpustakaanView.fxml baris demi baris dan mengubah tag XML (BorderPane, TextField, ListView, Button) menjadi objek Java nyata di memori.
+   2. Saat membaca atribut fx:controller="com.perpus.controller.PerpustakaanController", FXMLLoader secara otomatis membuat objek Controller tersebut.
+   3. FXMLLoader mencocokkan setiap fx:id di berkas FXML dengan variabel beranotasi @FXML pada Controller lalu menyuntikkan referensi objek visualnya.
+   4. FXMLLoader mendaftarkan setiap atribut onAction="#namaMethod" sebagai Event Handler menuju method terkait di Controller.
+4. Penghubungan Model (Dependency Injection):MainApp memanggil controller.setModel(model). Controller segera menarik daftar buku dari Model dan mengisi ListView serta Label total buku pada View.
+5. Penampilan Jendela (primaryStage.show()): Jendela aplikasi tampil di layar dengan data yang sudah tersinkronisasi, lalu aplikasi masuk ke fase siaga (event loop).
+6. Siklus Interaksi Runtime:
+   1. Pengguna mengisi ISBN, Judul, Tahun di View, lalu mengklik tombol Simpan Buku.
+   2. JavaFX memicu handleTambahBuku() pada PerpustakaanController.
+   3. Controller memvalidasi apakah input kosong atau bukan angka. Jika valid, Controller membuat objek Buku dan memanggil model.tambahBuku(bukuBaru).
+   4. PerpustakaanModel memeriksa keunikan ISBN. Jika unik, buku dimasukkan ke ArrayList dan langsung diserialisasi ke berkas data_buku.dat melalui simpanKeFile().
+   5. Eksekusi kembali ke Controller. Controller memanggil perbaruiView() untuk menyegarkan ListView dan menampilkan AlertType.INFORMATION. Jika terjadi pelanggaran di Model, blok catch pada Controller menangkapnya dan menampilkan AlertType.ERROR di View.
+(Catatan Konfigurasi Sistem Modul: Apabila proyek menggunakan module-info.java, pastikan paket controller dibuka izin refleksinya menggunakan opens com.perpus.controller to javafx.fxml; agar FXMLLoader diizinkan menyuntikkan field @FXML.)
+7. Code Quality dan Code Smell
+Pengertian Code Quality (Kualitas Kode)
+Code Quality adalah ukuran seberapa baik kode sumber dirancang, ditulis, dan dipelihara sehingga memenuhi standar teknis maupun kebutuhan fungsional. Kode yang berfungsi menghasilkan keluaran benar belum tentu memiliki kualitas yang baik. Dalam rekayasa perangkat lunak profesional, kualitas kode diukur melalui lima indikator utama:
+* Readability (Keterbacaan): Kode mudah dibaca dan dipahami maksudnya oleh pengembang lain tanpa memerlukan penjelasan lisan.
+* Maintainability (Keterpeliharaan): Kode mudah dimodifikasi ketika ada perubahan aturan bisnis tanpa memicu efek domino kerusakan di bagian lain.
+* Reliability (Keandalan): Kode mampu menangani kondisi ekstrem dan masukan tidak valid dengan aman tanpa crash.
+* Reusability (Keterpakaian Ulang): Komponen kode bersifat modular sehingga dapat digunakan kembali pada bagian atau proyek lain.
+* Testability (Keterujian): Setiap unit logika terisolasi dengan baik sehingga mudah diuji kebenarannya.
+Pengertian Code Smell
+Code Smell adalah gejala atau indikasi permukaan di dalam struktur kode sumber yang menandakan adanya kelemahan desain yang lebih dalam. Code smell bukanlah syntax error maupun bug—program tetap dapat dikompilasi dan dijalankan—namun keberadaan code smell memperlambat pengembangan di masa depan dan meningkatkan risiko munculnya bug baru saat kode dimodifikasi.
+Jenis-Jenis Code Smell yang Umum Ditemukan pada Proyek JavaFX MVC
+* Bloated Controller (Melanggar Separation of Concerns): Class Controller menampung ribuan baris kode yang mencampurkan urusan validasi tampilan, perhitungan aturan bisnis, dan operasi tulis-baca berkas (ObjectOutputStream).
+* Long Method: Sebuah method terlalu panjang (misalnya lebih dari 30–40 baris) dan menangani terlalu banyak tanggung jawab sekaligus dalam satu blok.
+* Duplicated Code (Pelanggaran Prinsip DRY): Blok kode yang identik atau hampir sama ditulis berulang-ulang di berbagai tempat (misalnya menulis ulang 6 baris kode pembuatan Alert setiap kali terjadi kesalahan input).
+* Magic Numbers dan Magic Strings: Penggunaan nilai angka atau teks mentah secara langsung di dalam logika program tanpa konstanta yang menjelaskan maknanya (contoh: if (tahun < 1900) atau mengetik "data_buku.dat" berulang kali di berbagai method).
+* Poor / Ambiguous Naming: Penggunaan nama variabel atau method yang terlalu singkat dan tidak mencerminkan perannya, seperti tf1, btn2, data, atau proses().
+Contoh Kode dengan Berbagai Code Smell:
+
+
+
+
+// CONTOH BURUK: Mengandung Duplicated Code, Magic Number/String, dan Long Method
+public class BukuControllerBuruk {
+    @FXML private TextField tf1; // Poor Naming
+    @FXML private TextField tf2;
+
+
+    @FXML
+    private void klik() { // Poor Naming
+        if (tf1.getText().isEmpty()) {
+            // Duplicated Code (pembuatan Alert diulang-ulang)
+            Alert a = new Alert(Alert.AlertType.ERROR);
+            a.setTitle("Error");
+            a.setContentText("Judul kosong");
+            a.showAndWait();
+            return;
+        }
+        int thn = Integer.parseInt(tf2.getText());
+        if (thn < 1900 || thn > 2026) { // Magic Numbers: 1900 dan 2026
+            Alert a = new Alert(Alert.AlertType.ERROR);
+            a.setTitle("Error");
+            a.setContentText("Tahun salah");
+            a.showAndWait();
+            return;
+        }
+        // Pelanggaran MVC: Controller langsung mengakses File I/O (Bloated Controller)
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("data_buku.dat"))) {
+            // ...
+        } catch (Exception e) {}
+    }
+}
+8. Refactoring
+Pengertian dan Prinsip Utama Refactoring
+Refactoring adalah proses restrukturisasi atau perbaikan desain internal kode sumber yang sudah ada tanpa mengubah perilaku eksternal (external behavior) dari aplikasi tersebut. Artinya, bagi pengguna akhir yang menekan tombol di layar JavaFX, tampilan dan hasil fungsional aplikasi tetap sama persis, namun struktur kode di balik layar menjadi jauh lebih bersih, modular, dan mudah dipelihara.
+Analogi: Refactoring ibarat merapikan jalur kabel listrik dan pipa air di balik dinding sebuah bangunan. Bagi penghuni rumah, saklar lampu tetap menyalakan lampu yang sama (perilaku eksternal tetap), tetapi bagi teknisi, jaringan di balik dinding kini tertata rapi, aman dari korsleting, dan mudah diperbaiki di kemudian hari.
+Teknik-Teknik Refactoring yang Sering Digunakan
+* Extract Class / Move Method: Memindahkan tanggung jawab yang salah tempat ke kelas yang tepat. Contoh nyatanya adalah memindahkan logika penyimpanan File I/O dan aturan bisnis dari Controller ke dalam PerpustakaanModel (inti dari penerapan pola MVC).
+* Extract Method: Memecah satu method panjang menjadi beberapa method kecil yang masing-masing hanya mengerjakan satu tugas spesifik (misalnya mengekstrak logika pembuatan Alert menjadi method tampilkanAlert(...)).
+* Introduce Constant: Mengganti magic numbers dan magic strings dengan konstanta private static final yang diberi nama deskriptif.
+* Rename Variable / Method: Mengganti nama identitas yang ambigu (tf1, klik()) menjadi nama yang menjelaskan tujuan bisnisnya (tfJudul, handleTambahBuku()).
+Contoh Hasil Refactoring dari Kode Sebelumnya:
+
+
+
+
+// CONTOH BERSIH: Hasil penerapan Introduce Constant, Rename, dan Extract Method
+public class BukuControllerBersih {
+    // Introduce Constant untuk menggantikan Magic Numbers
+    private static final int TAHUN_TERBIT_MINIMAL = 1900;
+    private static final int TAHUN_TERBIT_MAKSIMAL = 2026;
+
+
+    @FXML private TextField tfJudul;
+    @FXML private TextField tfTahun;
+    private PerpustakaanModel model;
+
+
+    @FXML
+    private void handleTambahBuku() {
+        if (!validasiInputForm()) {
+            return;
+        }
+        // Delegasi penyimpanan ke lapisan Model (Extract Class / MVC)
+        try {
+            int tahun = Integer.parseInt(tfTahun.getText().trim());
+            model.tambahBuku(new Buku("978-602-01", tfJudul.getText().trim(), tahun));
+            tampilkanAlert(Alert.AlertType.INFORMATION, "Sukses", "Data buku berhasil disimpan.");
+        } catch (Exception e) {
+            tampilkanAlert(Alert.AlertType.ERROR, "Kesalahan Sistem", e.getMessage());
+        }
+    }
+
+
+    // Extract Method 1: Khusus menangani validasi form
+    private boolean validasiInputForm() {
+        if (tfJudul.getText().trim().isEmpty()) {
+            tampilkanAlert(Alert.AlertType.WARNING, "Validasi Gagal", "Judul buku wajib diisi.");
+            return false;
+        }
+        try {
+            int tahun = Integer.parseInt(tfTahun.getText().trim());
+            if (tahun < TAHUN_TERBIT_MINIMAL || tahun > TAHUN_TERBIT_MAKSIMAL) {
+                tampilkanAlert(Alert.AlertType.WARNING, "Validasi Gagal",
+                        "Tahun terbit harus antara " + TAHUN_TERBIT_MINIMAL + " dan " + TAHUN_TERBIT_MAKSIMAL + ".");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            tampilkanAlert(Alert.AlertType.ERROR, "Format Salah", "Tahun terbit harus berupa angka.");
+            return false;
+        }
+        return true;
+    }
+
+
+    // Extract Method 2: Menghilangkan duplikasi pembuatan Alert
+    private void tampilkanAlert(Alert.AlertType tipe, String judul, String pesan) {
+        Alert alert = new Alert(tipe);
+        alert.setTitle(judul);
+        alert.setHeaderText(null);
+        alert.setContentText(pesan);
+        alert.showAndWait();
+    }
+}
+9. Code Review
+Pengertian dan Tujuan Code Review
+Code Review adalah proses pemeriksaan sistematis terhadap kode sumber yang ditulis oleh seorang pengembang, dilakukan oleh rekan pengembang lain (peer review) sebelum kode tersebut digabungkan ke cabang utama repositori (main branch) atau dikumpulkan sebagai rilis akhir.
+Tujuan utama code review bukanlah mencari kesalahan individu, melainkan:
+* Menemukan bug logika dan code smell yang terlewat oleh penulis kode asli.
+* Memastikan kepatuhan terhadap arsitektur proyek (misalnya arsitektur MVC) dan konvensi penamaan tim.
+* Meningkatkan kualitas desain kode melalui masukan konstruktif serta menyebarkan pemahaman kode ke seluruh anggota tim.
+Daftar Periksa (Checklist) Code Review untuk Proyek JavaFX MVC
+Saat melakukan peer review antar-kelompok pada proyek akhir, gunakan parameter evaluasi berikut:
+1. Pemisahan Lapisan MVC: Apakah seluruh class di dalam paket model sepenuhnya bebas dari perintah import javafx.*? Apakah Controller sudah bebas dari akses langsung ke FileOutputStream / FileWriter?
+2. Enkapsulasi Data: Apakah seluruh field pada class entitas (Buku, Anggota) berstatus private? Apakah koleksi yang dikembalikan Model sudah dilindungi dengan Collections.unmodifiableList(...)?
+3. Ketahanan Error Handling: Apakah seluruh operasi konversi tipe data (Integer.parseInt) dan pembacaan/penulisan berkas (IOException, ClassNotFoundException) sudah dibungkus blok try-catch dengan pesan Alert yang jelas bagi pengguna?
+4. Kesesuaian Identitas FXML: Apakah setiap fx:id dan onAction di berkas .fxml memiliki pasangan anotasi @FXML yang sesuai tipe dan namanya di Controller?
+5. Konvensi Penamaan Java: Apakah nama Class menggunakan PascalCase (PerpustakaanModel), nama variabel dan method menggunakan camelCase (daftarBuku, handleHapusBuku), serta konstanta menggunakan UPPER_SNAKE_CASE (FILE_DATABASE)?
+10. Debugging
+Pengertian dan Klasifikasi Kesalahan Program
+Debugging adalah proses sistematis untuk melacak, menganalisis, dan memperbaiki akar penyebab cacat (bug) pada perangkat lunak. Dalam pemrograman Java, kesalahan terbagi menjadi tiga jenis:
+* Syntax / Compile-Time Error: Kesalahan tata bahasa Java (misalnya lupa titik koma, salah tipe data, atau lupa mewarisi abstract method). Terdeteksi langsung oleh kompiler IDE dengan garis bawah merah sebelum program dijalankan.
+* Runtime Error (Exception): Kesalahan yang muncul saat program sedang dieksekusi (seperti NullPointerException, NumberFormatException, atau javafx.fxml.LoadException).
+* Logical Error: Kesalahan paling halus karena program dapat dikompilasi dan berjalan tanpa error merah, namun menghasilkan keluaran yang salah (misalnya total buku tidak berkurang setelah dihapus, atau tombol "Simpan" justru menimpa data lama).
+Teknik Debugging Sistematis pada JavaFX
+1. Membaca Stack Trace Secara Akurat: Ketika terjadi exception di JavaFX, terminal IDE akan mencetak rangkaian pesan panjang (Stack Trace). Cara membacanya bukan dari baris paling atas (yang biasanya berisi kode internal JavaFX), melainkan mencari bagian Caused by: di bagian bawah, lalu menemukan nama paket dan nomor baris milik kelas Anda sendiri (contoh: at com.perpus.controller.PerpustakaanController.handleTambahBuku(PerpustakaanController.java:45)).
+2. Menggunakan Interactive Debugger pada IDE (NetBeans / VS Code / IntelliJ IDEA): Alih-alih memenuhi kode dengan System.out.println("tes 1") yang mengotori kode, gunakan fitur Debugger bawaan IDE:
+   * Breakpoint: Klik pada margin kiri nomor baris kode hingga muncul tanda titik merah. Saat dijalankan dalam mode Debug Project, eksekusi program akan berhenti sementara tepat pada baris tersebut.
+   * Variables / Watch Window: Memeriksa nilai aktual setiap variabel di memori saat program berhenti (misalnya mengecek apakah variabel model bernilai null atau berisi objek).
+   * Step Over (F8): Menjalankan baris kode saat ini dan berpindah ke baris berikutnya di dalam method yang sama.
+   * Step Into (F7): Masuk ke dalam definisi method yang sedang dipanggil (misalnya masuk dari Controller ke dalam model.tambahBuku(...)) untuk melacak aliran data.
+Studi Kasus Debugging Khas JavaFX + FXML:
+* Gejala: Muncul NullPointerException: Cannot invoke "javafx.scene.control.TextField.getText()" because "this.tfJudul" is null.
+* Analisis & Perbaikan: Variabel tfJudul di Controller gagal disuntikkan oleh FXMLLoader. Periksa berkas .fxml dan pastikan atribut fx:id="tfJudul" sudah ditulis dengan ejaan dan huruf kapital yang identik dengan nama variabel @FXML private TextField tfJudul;.
+11. Testing (Pengujian Perangkat Lunak)
+Pengertian dan Urgensi Testing
+Testing adalah proses verifikasi dan validasi untuk memastikan bahwa perangkat lunak bekerja sesuai dengan spesifikasi kebutuhan dan bebas dari cacat sebelum diserahkan kepada pengguna. Dalam pengujian, setiap fitur wajib diuji menggunakan dua pendekatan:
+* Positive Test Case: Menguji program menggunakan masukan yang valid dan sesuai harapan (misal: memasukkan ISBN unik, judul valid, dan tahun 2025).
+* Negative Test Case: Menguji ketahanan program menggunakan masukan yang salah, kosong, duplikat, atau melampaui batas (misal: kolom kosong, tahun "dua ribu", atau ISBN yang sudah terdaftar).
+Tingkatan Pengujian pada Aplikasi JavaFX MVC
+1. Unit Testing (Pengujian Lapisan Model): Keuntungan terbesar arsitektur MVC adalah lapisan Model (Buku dan PerpustakaanModel) dapat diuji secara otomatis tanpa perlu membuka jendela GUI JavaFX. Pengujian ini memverifikasi bahwa aturan bisnis dan penyimpanan berkas bekerja dengan benar.
+2. Integration Testing (Pengujian Alur Data): Memastikan bahwa data yang disimpan oleh PerpustakaanModel ke dalam berkas data_buku.dat benar-benar dapat dibaca kembali (deserialization) ketika instansiasi PerpustakaanModel baru dibuat.
+3. System / UI Testing (Pengujian Antarmuka Black-Box): Menguji aplikasi secara menyeluruh dari sudut pandang pengguna akhir melalui layar JavaFX berdasarkan tabel skenario pengujian (Test Case Matrix).
+Contoh Unit & Integration Test Mandiri untuk Lapisan Model (com/perpus/test/ModelTest.java):
+
+
+
+
+package com.perpus.test;
+
+
+import com.perpus.model.Buku;
+import com.perpus.model.PerpustakaanModel;
+
+
+public class ModelTest {
+    public static void main(String[] args) {
+        System.out.println("=== MENJALANKAN PENGUJIAN UNIT & INTEGRASI MODEL ===");
+
+
+        // Test Case 1 (Positive): Pembuatan objek Buku valid
+        try {
+            Buku b1 = new Buku("978-602-01", "Pemrograman Berorientasi Objek", 2025);
+            assert b1.getJudul().equals("Pemrograman Berorientasi Objek") : "Judul tidak sesuai";
+            System.out.println("[PASS] TC-01: Pembuatan objek Buku valid.");
+        } catch (Exception e) {
+            System.out.println("[FAIL] TC-01: " + e.getMessage());
+        }
+
+
+        // Test Case 2 (Negative): Menolak tahun terbit di luar rentang valid
+        try {
+            new Buku("978-602-02", "Buku Masa Depan", 2099);
+            System.out.println("[FAIL] TC-02: Seharusnya melempar IllegalArgumentException.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("[PASS] TC-02: Validasi tahun terbit berhasil menolak input tidak valid.");
+        }
+
+
+        // Test Case 3 (Integration): Uji simpan ke file (.dat) dan muat kembali
+        try {
+            PerpustakaanModel modelSimpan = new PerpustakaanModel();
+            modelSimpan.tambahBuku(new Buku("978-602-99", "Uji Persistensi File", 2024));
+
+
+            // Buat instansiasi model baru untuk mensimulasikan aplikasi dibuka ulang
+            PerpustakaanModel modelMuat = new PerpustakaanModel();
+            modelMuat.muatDariFile();
+
+
+            boolean ditemukan = modelMuat.getDaftarBuku().stream()
+                    .anyMatch(b -> b.getIsbn().equals("978-602-99"));
+            assert ditemukan : "Data tidak ditemukan setelah dimuat dari file.";
+            System.out.println("[PASS] TC-03: Integrasi File I/O (Simpan & Muat) berhasil.");
+        } catch (Exception e) {
+            System.out.println("[FAIL] TC-03: " + e.getMessage());
+        }
+    }
+}
+Contoh Tabel Skenario UI Testing (Black-Box Testing pada JavaFX):
+
+
+
+
+ID Uji
+	Skenario Pengujian
+	Jenis Uji
+	Data Masukan
+	Hasil yang Diharapkan
+	Status
+	UI-01
+	Tambah buku dengan data lengkap dan valid
+	Positive
+	ISBN: 978-01, Judul: Clean Code, Tahun: 2020
+	Muncul Alert informasi sukses, form bersih, buku tampil di ListView, dan total bertambah.
+	Pass
+	UI-02
+	Tambah buku dengan kolom kosong
+	Negative
+	ISBN: "", Judul: Clean Code, Tahun: 2020
+	Muncul Alert peringatan input tidak lengkap, data tidak disimpan.
+	Pass
+	UI-03
+	Tambah buku dengan tahun berupa huruf
+	Negative
+	ISBN: 978-02, Judul: JavaFX, Tahun: dua ribu
+	NumberFormatException tertangkap, muncul Alert error format salah, aplikasi tidak crash.
+	Pass
+	UI-04
+	Persistensi data setelah aplikasi ditutup
+	Integration
+	Tutup aplikasi, lalu jalankan ulang MainApp
+	Data Clean Code otomatis dimuat dari data_buku.dat dan langsung tampil di ListView.
+	Pass
+	12. Dokumentasi
+Pengertian dan Pentingnya Dokumentasi
+Dokumentasi adalah artefak tertulis yang menyertai perangkat lunak untuk menjelaskan arsitektur sistem, tujuan rancangan kode, cara instalasi/konfigurasi, serta panduan penggunaan aplikasi. Dalam rekayasa perangkat lunak, kode yang baik menjelaskan bagaimana (how) instruksi dijalankan, sedangkan dokumentasi menjelaskan mengapa (why) keputusan desain diambil dan apa (what) kontrak penggunaan setiap komponen. Tanpa dokumentasi, tim pengembang baru akan kesulitan memahami alur proyek yang sudah berjalan.
+Dua Jenis Dokumentasi Standar pada Proyek Java
+* Dokumentasi Kode Sumber (Javadoc): Java memiliki standar dokumentasi resmi bernama Javadoc, yang ditulis menggunakan blok komentar khusus /** ... */ tepat di atas deklarasi class, interface, dan method publik. Komentar ini menggunakan tag terstruktur (@param, @return, @throws) yang dapat dikompilasi oleh alat javadoc menjadi halaman dokumentasi API HTML resmi.
+* Dokumentasi Repositori Proyek (README.md): Berkas berformat Markdown yang diletakkan di direktori utama (root) proyek (misalnya pada repositori GitHub). Berkas ini berfungsi sebagai halaman muka dokumentasi yang menjelaskan gambaran aplikasi, struktur paket arsitektur MVC, prasyarat lingkungan (versi JDK & JavaFX), serta langkah-langkah menjalankan aplikasi.
+Contoh Penulisan Dokumentasi Javadoc pada PerpustakaanModel.java:
+
+
+package com.perpus.model;
+
+
+import java.io.IOException;
+
+
+/**
+ * Mengelola koleksi entitas {@link Buku}, menegakkan aturan validasi bisnis,
+ * serta menangani penyimpanan data persisten berbasis File I/O.
+ *
+ * @author Tim Penyusun PBO
+ * @version 1.0
+ */
+public class PerpustakaanModel {
+
+
+    /**
+     * Menambahkan objek buku baru ke dalam koleksi perpustakaan setelah memverifikasi
+     * keunikan nomor ISBN, kemudian menyimpannya secara otomatis ke berkas persisten.
+     *
+     * @param bukuBaru objek {@link Buku} yang akan didaftarkan ke sistem
+     * @throws IOException jika terjadi kegagalan saat menulis data ke berkas penyimpanan
+     * @throws Exception   jika nomor ISBN buku sudah terdaftar sebelumnya
+     */
+    public void tambahBuku(Buku bukuBaru) throws Exception {
+        // Implementasi logika bisnis...
+    }
+}
+Contoh Penulisan Dokumentasi README.md Repositori Proyek:
+
+
+
+
+# Smart Library — Aplikasi Manajemen Perpustakaan (JavaFX MVC)
+
+
+Aplikasi desktop berbasis JavaFX untuk mengelola koleksi buku perpustakaan dengan penerapan arsitektur Model-View-Controller (MVC) dan penyimpanan data persisten menggunakan Object Serialization (File I/O).
+
+
+## Arsitektur Sistem
+- com.perpus.model: Berisi entitas domain (Buku) dan pengelola data/File I/O (PerpustakaanModel).
+- com.perpus.view: Berisi antarmuka deklaratif berbasis FXML (PerpustakaanView.fxml).
+- com.perpus.controller: Berisi pengendali interaksi pengguna dan validasi form (PerpustakaanController).
+
+
+## Prasyarat Sistem
+- Java Development Kit (JDK) 21 atau lebih baru
+- JavaFX SDK 21
+- Apache Maven / IDE (NetBeans / VS Code / IntelliJ IDEA)
+
+
+## Cara Menjalankan Aplikasi
+1. Lakukan clone repositori ini ke komputer lokal.
+2. Jalankan perintah kompilasi dan eksekusi melalui terminal Maven:
+   mvn clean javafx:run
+Glosarium
+* Tight Coupling vs. Loose Coupling: Tight coupling (ketergantungan ketat) terjadi ketika dua kelas saling bergantung pada detail internal satu sama lain sehingga mengubah satu kelas memaksa perubahan pada kelas lainnya. Loose coupling (ketergantungan longgar) adalah tujuan utama SoC dan MVC, di mana tiap komponen berkomunikasi melalui antarmuka atau method publik yang minimal sehingga mudah dimodifikasi secara terpisah.
+* Persistence Layer (Lapisan Persistensi): Bagian dari lapisan Model yang bertanggung jawab menyimpan data secara permanen ke media penyimpanan non-volatil (seperti database atau berkas File I/O di harddisk/SSD) agar data tetap bertahan meskipun aplikasi ditutup.
+* Dependency Injection (Injeksi Dependensi): Teknik perancangan OOP di mana suatu objek tidak menciptakan sendiri objek yang dibutuhkannya (new), melainkan "disuntikkan" dari luar melalui constructor atau method setter (seperti controller.setModel(model)). Hal ini memastikan beberapa Controller dapat berbagi satu objek Model yang sama.
+* Collections.unmodifiableList(...): Method utilitas bawaan Java yang membungkus sebuah List agar bersifat read-only. Digunakan pada Model agar Controller atau View hanya dapat membaca daftar buku, tetapi tidak dapat memodifikasi isi ArrayList secara sembarangan tanpa melewati aturan bisnis di Model (menjaga prinsip Encapsulation).
+* FXMLLoader.getController(): Method pada instansiasi objek FXMLLoader yang mengembalikan referensi objek Controller yang baru saja diciptakan selama proses loader.load(). Method ini hanya dapat dipanggil setelah loader.load() dieksekusi.
+* Prinsip DRY (Don't Repeat Yourself): Prinsip dasar pengembangan perangkat lunak yang menyatakan bahwa setiap potongan pengetahuan atau logika bisnis hanya boleh memiliki satu representasi tunggal yang jelas di dalam sistem, guna menghindari duplikasi kode yang sulit dipelihara.
+* Stack Trace: Laporan jejak tumpukan pemanggilan method yang aktif di memori JVM pada saat sebuah Exception terjadi. Sangat berguna saat debugging untuk melacak urutan pemanggilan dari titik awal (main) hingga baris kode spesifik yang memicu kesalahan.
+* Breakpoint: Penanda khusus pada baris kode di dalam IDE yang menginstruksikan Debugger untuk menjeda eksekusi program sementara waktu sehingga pengembang dapat memeriksa nilai variabel dan alur logika secara bertahap.
+* assert (Keyword Assert): Kata kunci bawaan Java yang digunakan selama tahap pengujian (testing) untuk memverifikasi asumsi kondisi logika (assert kondisi : "pesan error";). Apabila kondisi bernilai false (saat opsi VM -ea / enable assertions aktif), Java akan melempar AssertionError.
+* Javadoc Tags (@param, @return, @throws): Penanda standar dalam komentar dokumentasi Java (/** ... */) untuk mendeskripsikan parameter masukan sebuah method (@param), nilai kembalian (@return), serta jenis pengecualian yang berpotensi dilemparkan (@throws).

@@ -1,0 +1,236 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+
+
+Pertemuan 7
+Abstract Class, Abstract Method, Interface, Implements, dan Perbedaan Abstract Class dan Interface 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+
+
+Pada minggu-minggu sebelumnya, kita telah mempelajari Inheritance (Pewarisan) untuk membagikan data dari class induk ke anak, serta Polymorphism (Polimorfisme) untuk membedakan bentuk respons masing-masing anak. Pada pertemuan minggu ke-7 ini, kita akan mempelajari tingkat rancangan kode yang lebih tinggi, yaitu Abstraction (Abstraksi). 
+Abstraksi berfokus pada "apa yang harus dilakukan" tanpa mempedulikan "bagaimana cara melakukannya". Praktikan akan belajar mendefinisikan sebuah "kontrak kerja" atau aturan baku menggunakan Abstract Class dan Interface. Mahasiswa juga akan mempraktikkan bagaimana class-class diwajibkan untuk mengimplementasikan (implements) aturan tersebut. Pemahaman ini sangat krusial dalam perancangan aplikasi skala besar, di mana arsitek perangkat lunak hanya membuat aturan dasar, dan programmer lain yang bertugas mengisi detail kodenya. 
+
+
+Capaian Pembelajaran
+
+
+1. Merancang dan mengimplementasikan program menggunakan konsep abstraction serta interface 
+2. Menerapkan abstraction menggunakan abstract class dan interface dalam perancangan program berbasis objek.
+3. Membuat abstract class, abstract method, interface, serta membedakan dan mengimplementasikan interface pada class.
+    Materi Praktikum
+1. Abstract Class (Kelas Abstrak) 
+
+Abstract Class adalah sebuah class yang masih berwujud konsep (abstrak) atau belum spesifik. Karena masih abstrak, Abstract Class tidak bisa dibuat wujud objek aslinya menggunakan keyword new (tidak bisa di-instansiasi). Abstract class hanya berfungsi sebagai kerangka dasar (Superclass) yang harus diwariskan kepada subclass (anak) agar bisa digunakan. 
+
+Bayangkan sebuah sketsa atau konsep "Kendaraan". Jika seseorang meminta Anda untuk "Berikan saya satu buah Kendaraan", Anda pasti kebingungan, kendaraan apa? Mobil, motor, atau becak? Konsep "Kendaraan" masih sangat abstrak dan tidak bisa diwujudkan langsung. Agar bisa diwujudkan, sketsa "Kendaraan" (Abstract class) tersebut harus diturunkan menjadi cetak biru yang spesifik seperti "Mobil" (Subclass), barulah ia bisa diproduksi menjadi objek nyata. 
+
+
+// Menggunakan kata kunci 'abstract' sebelum kata 'class'
+public abstract class Kendaraan {
+   String merk;
+   
+   // Abstract class BISA memiliki method biasa yang ada isinya (logika)
+   public void hidupkanMesin() {
+       System.out.println("Mesin dihidupkan.");
+   }
+}
+	
+
+   2. Abstract Method (Method Tanpa Tubuh) 
+
+Abstract Method adalah method yang hanya dideklarasikan namanya saja tanpa memiliki isi/blok kode logika (tanpa kurung kurawal {}). Method ini berfungsi sebagai aturan wajib atau pemaksaan yang harus diisi (di-override) oleh Subclass yang mewarisinya. 
+Abstract method hanya boleh berada di dalam Abstract class. 
+Sama halnya dengan sketsa "Kendaraan". Semua kendaraan pasti punya fungsi "cara bergerak()", tetapi karena konsep kendaraannya masih abstrak, cara bergeraknya belum bisa dijelaskan. Baru ketika sketsa itu diturunkan menjadi "Mobil" (Subclass), cara bergeraknya dijabarkan secara jelas: "Bergerak maju menggunakan 4 roda di aspal". 
+
+
+public abstract class Kendaraan {
+   // Abstract method: Tidak ada kurung kurawal {}, diakhiri dengan titik koma ;
+   public abstract void caraBergerak(); 
+}
+
+// Subclass WAJIB mengisi (override) logika dari abstract method induknya
+public class Mobil extends Kendaraan {
+   @Override
+   public void caraBergerak() {
+       System.out.println("Mobil bergerak maju menggunakan 4 roda di aspal.");
+   }
+}
+	      3. Interface (Antarmuka) 
+
+
+Jika Abstract class masih bisa memiliki variabel dan method biasa, maka Interface adalah cetak biru yang "100% murni abstrak" (aturan ketat). Interface bukanlah sebuah class, melainkan sebuah kontrak perilaku. Di dalam sebuah interface, semua method secara default adalah abstract (tanpa isi). 
+Berbeda dengan inheritance yang mengikat garis keturunan secara vertikal (induk-anak), interface memungkinkan objek apa pun dari keturunan mana pun untuk disatukan, asalkan mereka menyetujui kontrak tersebut. 
+Bayangkan sebuah kontrak "SIM (Surat Izin Mengemudi)". Kontrak ini berbunyi: "Siapa pun yang memegang kontrak ini, wajib bisa membaca rambu lalu lintas". Kontrak ini bisa disetujui (diimplementasikan) oleh seorang Mahasiswa, seorang Koki, atau seorang Pilot. Mereka tidak berasal dari satu induk yang sama, tetapi mereka disatukan oleh satu kontrak kemampuan yang sama. 
+
+
+
+
+// Membuat sebuah interface (Bukan class)
+public interface DapatTerbang {
+    // Secara default, method di dalam interface otomatis bersifat public abstract
+    void terbang(); 
+}
+
+
+// Interface kedua
+public interface DapatMenyelam {
+    void menyelam();
+}
+	
+
+
+
+
+
+
+
+
+
+      4. Implements (Penerapan Interface) 
+
+Jika Inheritance menggunakan keyword extends, maka untuk menyetujui kontrak dari Interface, sebuah class harus menggunakan keyword implements. Kekuatan utama interface adalah: sebuah class hanya boleh melakukan extends pada 1 induk (Single Inheritance), tetapi ia boleh melakukan implements pada banyak interface sekaligus (Multiple Interfaces). 
+
+
+// Class Amfibi menerapkan (implements) DUA interface sekaligus!
+public class KendaraanAmfibi implements DapatTerbang, DapatMenyelam {
+    
+    // Wajib memberikan isi logika untuk kontrak DapatTerbang
+    @Override
+    public void terbang() {
+        System.out.println("Balik sayap diaktifkan, amfibi mulai terbang di udara.");
+    }
+
+
+    // Wajib memberikan isi logika untuk kontrak DapatMenyelam
+    @Override
+    public void menyelam() {
+        System.out.println("Mode kapal selam diaktifkan, amfibi mulai menyelam di air.");
+    }
+}
+	
+
+
+
+
+
+
+
+         5. Perbedaan Utama: Abstract Class vs Interface 
+
+Berikut adalah perbedaan mendasar agar Anda tidak salah memilih kapan menggunakan Abstract Class dan kapan menggunakan Interface: 
+
+
+Fitur
+	Abstract Class
+	Interface
+	Isi Method
+	Bisa berisi method dengan kode logika (method biasa) dan juga method kosong (abstract).
+	Sebelum Java 8: Hanya boleh berisi method kosong (abstract). (Sekarang bisa ada default method, tapi secara umum digunakan untuk kontrak murni).
+	Deklarasi Variabel
+	Bisa mendeklarasikan variabel biasa yang bisa diubah nilainya (misal: String nama;).
+	Hanya bisa mendeklarasikan konstanta (Nilai mutlak yang tidak bisa diubah). Variabel otomatis bersifat public static final*.
+	Pewarisan
+	Sebuah class hanya bisa mewarisi SATU Abstract Class (extends).
+	Sebuah class bisa menerapkan BANYAK Interface sekaligus (implements Int1, Int2).
+	Tujuan Analogi
+	Menjawab: "Benda ini APA keturunannya?" (Mobil adalah keturunan dari Kendaraan).
+	Menjawab: "Benda ini BISA APA?" (KendaraanAmfibi dan Helikopter sama-sama BISA Terbang).
+	Terdapat istilah yang mungkin belum dijelaskan secara mendetail sebelumnya pada tabel perbedaan di atas:
+            * public static final: Ini adalah sifat bawaan mutlak untuk setiap variabel (field) yang dideklarasikan di dalam sebuah Interface.
+            * public: Artinya bisa diakses dari mana saja.
+            * static: Artinya variabel ini menempel pada Interface itu sendiri, bukan pada objek.
+            * final: Artinya nilainya sudah final/permanen, tidak bisa diubah-ubah lagi (menjadi konstanta). Contoh: Jika di dalam Interface kita menulis double PI = 3.14;, maka nilai PI selamanya tidak bisa diganti di bagian program mana pun.
+
+
+
+
+________________
+
+
+Langkah dan Penjelasan Praktikum
+            1. Buat File Java Interface
+  
+            2. Lakukan dua kali untuk buat DapatDinilai.java dan DapatDipinjam.java
+  
+
+
+               3. Buat Abstract Method di dalam file DapatDinilai.java dengan prosesPinjamFisik() dan DapatDipinjam.java dengan beriRating()  
+          
+
+
+                  4. Tambahkan keyword abstract sebelum keyword class di superclass Koleksi, dan tambahkan method abstract hitungDendaKeterlambatan()
+  
+
+
+                     5. Ubah tiga subclasses agar menggunakan keyword implements dan mengimplements interface yang dibutuhkan
+Majalah: DapatDipinjam
+BukuCetak: DapatDipinjam dan DapatDinilai
+EBook: DapatDinilai
+serta Overriding method-method abstract dari interface di setiap subclass      
+                     6. ubah case 2 di main method project untuk dapat memanggil fungsi abstract yang sudah di overridden dengan melakukan pengecekan instanceof agar dapat memanggil method yang benar dan sesuai
+  
+________________
+
+
+TUGAS
+                        1. Ikutilah langkah praktikum yang telah dijelaskan pada modul dan oleh asisten di Pertemuan 7.
+                        2. Lanjutkan dan kembangkan projek individu masing-masing dari tugas sebelumnya dengan menerapkan materi Abstract Class, Abstract Method, Interface, dan instanceof.
+                        3. Ketentuan implementasi kode:
+                        1. Abstract Class & Abstract Method:
+                        1. Ubah Superclass utama menjadi abstract class.
+                        2. Buat minimal 1 abstract method di Superclass, lalu wajib di-override dan diberi isi kode di semua Subclass.
+                        2. Interface & Implements:
+                        1. Buat minimal 2 file Interface baru.
+                        2. Terapkan ke Subclass menggunakan kata kunci implements. Minimal ada 1 Subclass yang mengimplementasikan 2 interface sekaligus (multiple implements).
+                        3. Pengecekan instanceof:
+                        1. Saat memproses atau memanggil method milik interface, gunakan pengecekan instanceof terlebih dahulu agar pemanggilan method aman.
+                        4. Buat dan tampilkan minimal 3–5 data objek di dalam program yang mencakup semua variasi Subclass yang ada.
+                        5. Tampilan Program (CLI):
+                        1. Menu program tetap rapi dan interaktif.
+                        2. Pastikan setiap method (baik abstract method maupun interface) mencetak teks keterangan ke layar (menggunakan System.out.println) saat dipanggil, agar hasilnya terlihat jelas di terminal.
+                        6. Ketentuan Pengumpulan:
+                        1. Kumpulkan dokumen laporan yang berisi:
+                        1. Screenshot Hasil Running (Full Screen): Bukti program berjalan lancar saat menampilkan menu dan menjalankan aksi dari abstract method maupun interface.
+                        2. Potongan Kode Penting:
+                        1. Kode Superclass (abstract class & abstract method).
+                        2. Kode file Interface.
+                        3. Kode Subclass yang menerapkan multiple implements.
+                        4. Kode logika pemanggilan method yang memakai pengecekan instanceof.
+                        3. Link Repositori GitHub: Lakukan commit dan push dengan pesan: “Tugas Praktikum Modul 7”.
+                        7. Dikumpulkan di VClass dan batas waktu: senin,  19 Oktober 2026 pukul 23:59 WIB.

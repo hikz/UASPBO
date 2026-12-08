@@ -1,0 +1,160 @@
+﻿Modul Pemrograman Berorientasi Objek
+S1 Ilmu Komputer
+
+
+
+
+
+
+
+
+
+
+Pertemuan 4
+ Encapsulation, Access Modifier, Getter/Setter, Static, Method Overloading, dan This
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+Pada minggu sebelumnya, kita telah belajar cara membuat objek secara bebas. Namun, di dunia nyata, memberikan akses sebebas-bebasnya kepada siapa saja untuk mengubah data adalah praktik yang sangat berbahaya. Pada pertemuan minggu ke-4 ini, kita akan mempelajari bagaimana cara melindungi dan membungkus data tersebut melalui konsep Encapsulation (Enkapsulasi).
+Mahasiswa akan mempraktikkan penggunaan Access Modifier untuk mengatur hak akses, serta membuat Getter dan Setter sebagai "pintu masuk" resmi untuk mengelola data. Selain itu, modul ini juga membahas penggunaan keyword this untuk memperjelas referensi variabel, Method Overloading untuk membuat fungsi bernama sama namun dengan parameter berbeda, serta Static untuk membedakan antara atribut milik class dan atribut milik object. 
+ 
+
+
+Capaian Pembelajaran
+1. Merancang dan mengimplementasikan program berbasis objek dengan menggunakan konsep encapsulation.  
+2. Menerapkan access modifier, metode getter/setter, dan kata kunci this secara tepat dalam perancangan sebuah class untuk melindungi integritas data.
+3. Memahami dan mengimplementasikan static member (variabel atau method tingkat class) serta method overloading pada penyelesaian studi kasus pemrograma.
+________________
+    Materi Praktikum
+   1. Encapsulation (Enkapsulasi) dan Access Modifier
+Encapsulation adalah konsep membungkus (menyembunyikan) data (atribut/field) beserta fungsi-fungsinya ke dalam satu kesatuan (class), agar data tersebut tidak bisa diakses atau diubah sembarangan dari luar class.
+Analogi: Bayangkan sebuah kapsul obat. Bubuk obat (data) di dalamnya dibungkus rapat oleh cangkang kapsul (enkapsulasi). Anda tidak bisa menyentuh bubuknya secara langsung demi alasan keamanan. 
+
+Untuk menerapkan enkapsulasi, Java menggunakan Access Modifier (hak akses). Ada 4 jenis access modifier, namun yang paling utama untuk dipahami saat ini adalah:
+      * public: Variabel/method bisa diakses dari mana saja (kelas mana saja)
+      * private: Variabel/method hanya bisa diakses dari dalam class itu sendiri. Inilah kunci utama dari enkapsulasi.
+
+
+public class Buku {
+   // Data di-private agar tidak bisa diubah langsung dari file/class lain
+   private String judul;
+   private int tahunTerbit;
+}
+	
+
+      2. Getter dan Setter
+Jika data di-private, bagaimana cara kita membaca atau mengubahnya dari class utama (Main)? Jawabannya adalah dengan membuatkan "pintu masuk resmi" yang disebut Getter dan Setter. 
+      * Getter: Method public yang berfungsi untuk membaca (mengambil) nilai dari field private. Biasanya diawali dengan kata get. 
+      * Setter: Method public yang berfungsi untuk menulis (mengubah) nilai dari field private. Biasanya diawali dengan kata set. Di dalam setter, kita bisa menambahkan logika validasi, misalnya tahun terbit tidak boleh negatif. 
+
+
+      3. Keyword this
+Dalam pembuatan Setter atau Constructor, terkadang nama parameter yang dimasukkan sama persis dengan nama field (atribut) di dalam class. Untuk mengatasi kebingungan komputer (konflik nama), kita menggunakan keyword this. Keyword this merujuk pada objek itu sendiri. 
+Contoh Implementasi Access Modifier, Getter/Setter, dan this: 
+public class Buku {
+   private String judul; // Private field
+
+   // Setter menggunakan this
+   public void setJudul(String judul) {
+       // 'this.judul' merujuk ke atribut class, 'judul' merujuk ke parameter input
+       this.judul = judul; 
+   }
+
+   // Getter
+   public String getJudul() {
+       return this.judul;
+   }
+}
+	
+
+      4. Method Overloading
+Method Overloading adalah kemampuan untuk membuat beberapa method dengan nama yang sama persis di dalam sebuah class, asalkan mereka memiliki parameter yang berbeda (beda jumlah atau beda tipe data). 
+Analogi: Seperti instruksi "Makan". Jika inputnya adalah "nasi", Anda memakannya dengan sendok. Jika inputnya adalah "apel", Anda memakannya langsung dengan tangan. Namanya sama-sama "makan", tapi perlakuannya beda tergantung inputnya. 
+public class Pencarian {
+   // Method 1: Mencari berdasarkan Teks (Judul)
+   public void cariBuku(String judul) {
+       System.out.println("Mencari buku dengan judul: " + judul);
+   }
+
+   // Method 2: OVERLOADING - Nama method sama (cariBuku), tapi parameternya Angka (ID/ISBN)
+   public void cariBuku(int isbn) {
+       System.out.println("Mencari buku dengan ISBN: " + isbn);
+   }
+}
+	
+
+      5. Keyword static
+Secara umum, field dan method terikat pada object (harus di-instansiasi dengan new baru bisa digunakan). Namun, jika Anda menambahkan keyword static, maka field atau method tersebut menjadi milik Class itu sendiri, bukan milik objek individual. 
+Variabel static akan berbagi satu memori (saling terhubung) untuk semua objek yang diciptakan dari class tersebut. 
+Analogi: Variabel non-static adalah "botol minum pribadi" (tiap siswa punya sendiri), sedangkan variabel static adalah "galon air kelas" (dimiliki bersama dan jumlah airnya memengaruhi semua orang di kelas). 
+Contoh Kasus: Kita ingin menghitung berapa total buku yang sudah didaftarkan ke perpustakaan. 
+public class Buku {
+   private String judul;
+   
+   // Variabel static (milik bersama)
+   public static int totalBukuBerhasilDibuat = 0;
+
+   public Buku(String judul) {
+       this.judul = judul;
+       // Setiap objek baru dibuat, nilai galon bersama (static) ditambah 1
+       totalBukuBerhasilDibuat++; 
+   }
+}
+	
+Langkah Praktikum : 
+      1. perbarui field/attribut pada class Buku  
+________________
+      2. buat variable static pada class Buku  
+
+
+________________
+
+
+
+
+         3. Perbarui Constructor Buku  
+________________
+         4. Buat mehtod setter dan getter pada setiap attribut/field  
+________________
+
+
+            5. tambahkan 2 method cariBuku pada class main yang berbeda parameter  
+________________
+            6. tambahkan pilihan ketiga untuk mencari buku  
+________________
+            7. perbarui case 2 untuk menampilkan  berada buku yang sudah terdaftar  
+________________
+            8. buat case ketiga untuk menampilkan  buku dan penggunaan overloading

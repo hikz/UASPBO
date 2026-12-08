@@ -1,0 +1,254 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+
+
+Pertemuan 5
+Inheritance, Superclass, Subclass, Extends, Super, dan Method Overriding
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+Pada minggu sebelumnya, kita telah belajar cara membungkus dan mengamankan data dalam satu class menggunakan Encapsulation. Pada pertemuan minggu ke-5 ini, kita akan melangkah lebih jauh untuk mempelajari bagaimana membuat struktur kode yang terorganisir, rapi, dan dapat digunakan ulang (reusable) melalui konsep Inheritance (Pewarisan).
+Dalam dunia nyata, seorang anak mewarisi ciri fisik dan sifat dari orang tuanya. Konsep yang sama berlaku di Java; sebuah class baru dapat mewarisi atribut (field) dan tingkah laku (method) dari class yang sudah ada. Mahasiswa akan mempraktikkan bagaimana membangun hierarki class menggunakan Superclass dan Subclass, serta menerapkan kata kunci extends dan super. Selain itu, kita juga akan belajar bagaimana subclass dapat memodifikasi perilaku bawaan dari induknya menggunakan teknik Method Overriding. Pemahaman materi ini sangat penting untuk mengurangi penulisan kode yang berulang-ulang (code duplication) dan meningkatkan usabilitas kode (reusability).
+ 
+
+
+Capaian Pembelajaran
+1. Merancang dan mengimplementasikan program menggunakan konsep inheritance.
+2. Menerapkan inheritance dan method overriding untuk membangun hierarki class yang terstruktur dan meminimalkan duplikasi kode.
+3. Membuat superclass dan subclass serta menerapkan keyword extends dan super secara tepat dalam penyelesaian kasus.
+    Materi Praktikum
+1. Inheritance (Pewarisan)
+
+Pewarisan (Inheritance) adalah salah satu pilar utama Pemrograman Berorientasi Objek (OOP) di mana sebuah class baru dapat mewarisi data (field/atribut) dan tingkah laku (method) dari class lain yang sudah ada sebelumnya. Ini membuat kita tidak perlu menulis ulang kode yang sama berkali-kali (menerapkan prinsip DRY - Don't Repeat Yourself). 
+
+Bayangkan proses genetika. Seorang anak otomatis mewarisi ciri fisik (warna mata, bentuk rambut) dan sifat dari orang tuanya. Sang anak tidak perlu "dibuat dari nol", ia tinggal menggunakan apa yang diwariskan, lalu menambahkan kemampuannya sendiri.
+
+(contoh kode Akan diimplementasikan langsung bersamaan dengan keyword extends di bawah.)
+
+2. Superclass dan Subclass
+
+Dalam konsep pewarisan, class yang mewariskan datanya disebut Superclass (atau Parent Class / Induk), sedangkan class baru yang menerima warisan tersebut disebut Subclass (atau Child Class / Anak). Subclass akan otomatis memiliki semua method dan field milik Superclass (selama tidak bersifat private), dan Subclass bebas memiliki data atau perilakunya sendiri secara eksklusif. 
+        
+        Analogi:
+   * Superclass: "Kendaraan Umum".
+   * Subclass: "Bus" dan "Kereta".
+Baik Bus maupun Kereta mewarisi sifat "Kendaraan Umum" (punya kursi, bisa mengangkut penumpang). Namun, "Bus" memiliki sifat eksklusif yang tidak dimiliki "Kereta" (misal: berjalan di atas aspal dengan ban karet). 
+// Ini adalah Superclass (Induk)
+public class Koleksi {
+   String judul;
+   String penerbit;
+}
+
+// Ini adalah Subclass (Anak). Class ini bisa memiliki sifat khususnya sendiri
+public class BukuCetak extends Koleksi {
+   int jumlahHalaman; 
+}
+	
+
+   3. Keyword extends 
+Untuk menjadikan sebuah class sebagai anak (Subclass) dari class lain (Superclass), kita harus menggunakan kata kunci extends di sebelah nama class anak tersebut. 
+extends adalah jembatan atau "garis silsilah keturunan". Ketika program melihat kode A extends B, program langsung tahu bahwa "Oh, si A adalah keturunan/anak dari B" 
+public class Koleksi {
+   public void tampilkanTipe() {
+       System.out.println("Ini adalah koleksi perpustakaan.");
+   }
+}
+
+// Subclass EBook menggunakan 'extends' untuk mewarisi class Koleksi
+public class EBook extends Koleksi {
+   int ukuranFileMB;
+   
+   // Walaupun kosong, EBook kini punya method tampilkanTipe() hasil warisan!
+}
+	
+
+   4. Keyword super 
+Keyword super digunakan di dalam sebuah Subclass untuk merujuk atau memanggil secara spesifik field, method, atau Constructor milik Superclass-nya (induknya). 
+Misalnya, saat sang anak (Buku) dan sang induk (Koleksi) sama-sama memerlukan inisialisasi awal (Constructor), sang anak menggunakan super untuk menyerahkan urusan data bawaan lahir kepada orang tuanya terlebih dahulu. 
+public class Koleksi {
+   String judul;
+
+   // Constructor Induk
+   public Koleksi(String judul) {
+       this.judul = judul;
+   }
+}
+
+public class Majalah extends Koleksi {
+   int nomorEdisi;
+
+   // Constructor Anak
+   public Majalah(String judul, int nomorEdisi) {
+       // Keyword super() ini memanggil Constructor milik Superclass (Koleksi)
+       super(judul); 
+       this.nomorEdisi = nomorEdisi; // Inisialisasi sifat eksklusif sang anak
+   }
+}
+	
+
+   5. Method Overriding
+Method Overriding adalah kemampuan di mana sebuah Subclass dapat mendeklarasikan ulang (memodifikasi) method yang sudah diwariskan dari Superclass. Tujuannya agar method tersebut bekerja sesuai dengan kebutuhan spesifik dari class anak tersebut. Syaratnya: Nama method, tipe kembalian, dan parameter harus sama persis dengan method milik induk. 
+Sang Ayah (Superclass) mewariskan keahlian berjalan() kepada sang Anak (Subclass). Sang anak mewarisi kemampuan tersebut, tetapi ia mengubah gayanya menjadi "berjalan sambil berlenggok". Nama aktivitasnya sama-sama berjalan(), tapi hasil eksekusinya (implementasinya) dimodifikasi oleh sang anak.  
+public class Koleksi {
+   // Method dasar milik Induk
+   public void caraPinjam() {
+       System.out.println("Barang dipinjam secara fisik ke meja administrasi.");
+   }
+}
+
+public class EBook extends Koleksi {
+   
+   // Method Overriding: Anak menimpa method induknya dengan cara yang baru
+   @Override // Anotasi (opsional) sebagai penanda bahwa ini adalah Overriding
+   public void caraPinjam() {
+       System.println("E-Book dipinjam dengan cara di-download melalui aplikasi.");
+   }
+}
+	Langkah Praktikum
+   1. Buat Tiga File Class
+Buat tiga file class baru, yaitu Koleksi.java, BukuCetak.java, dan EBook.java. Class Koleksi akan digunakan sebagai superclass (class induk), sedangkan BukuCetak dan EBook akan digunakan sebagai subclass (class anak) yang mewarisi sifat dan perilaku dari class Koleksi. 
+
+
+  
+
+   2. Mengisi class Koleksi.java
+Buat class Koleksi.java sebagai superclass yang akan menyimpan data dan method yang digunakan bersama oleh subclass. Masukkan field di class Buku pada pertemuan sebelumnya ke dalam class Koleksi, sehingga data tersebut nantinya dapat diwariskan kepada BukuCetak dan EBook. 
+
+
+  
+________________
+
+   3. Menambahkan method caraPinjam()
+Tambahkan method caraPinjam() pada class Koleksi.java. Method ini digunakan sebagai perilaku dasar yang nantinya akan diwariskan oleh subclass. Method tersebut akan menjadi method yang dapat di-override oleh BukuCetak dan EBook. 
+
+
+  
+________________
+
+   4. Extends class BukuCetak dan EBook dengan Koleksi sebagai superclass
+Ubah class BukuCetak dan EBook agar menggunakan keyword extends dengan Koleksi sebagai superclass. Dengan menggunakan extends, kedua subclass tersebut dapat mewarisi field dan method yang berasal dari class Koleksi. 
+
+
+  
+  
+________________
+
+   5. Membuat field/property private di kedua class
+Tambahkan field atau property yang bersifat private pada class BukuCetak dan EBook. Field tersebut digunakan untuk menyimpan data khusus yang hanya berkaitan dengan masing-masing jenis buku. 
+
+
+  
+  
+
+________________
+
+
+   6. Membuat Constructor dan Menggunakan Super
+Buat constructor pada class BukuCetak dan EBook. Gunakan keyword super di dalam constructor untuk memanggil constructor milik superclass Koleksi dan menginisialisasi field yang diwariskan dari superclass. Setelah itu, inisialisasi field khusus yang dimiliki oleh masing-masing subclass. 
+
+
+  
+  
+________________
+
+   7. Menambahkan Method Overriding
+Tambahkan method overriding pada kedua subclass untuk menimpa method yang berasal dari superclass. Gunakan anotasi @Override sebagai penanda bahwa method tersebut merupakan method yang diwariskan dan implementasinya diubah sesuai kebutuhan subclass. 
+
+
+  
+  
+________________
+
+   8. Melakukan Replace Nama/Class yang Diperlukan
+Tekan Ctrl + H untuk membuka menu Replace. Lakukan proses replace sebanyak tiga kali sesuai nama atau kata yang perlu diperbarui agar kode program menggunakan nama class, method, atau variabel yang sesuai dengan struktur program terbaru. 
+      
+________________
+
+
+
+
+   9. Memperbarui Method yang Digunakan
+Perbarui method yang digunakan pada program sebelumnya agar sesuai dengan kode program yang sekarang. Ubah nama method yang dipanggil menjadi tampilkanInfo sehingga pemanggilan method sesuai dengan struktur class yang telah dibuat.    
+________________
+   10. Memastikan Nama Variabel Sesuai
+Periksa kembali seluruh nama variable yang digunakan dalam program. Pastikan nama variable sudah sesuai dengan ketentuan pada modul agar tidak terjadi kesalahan saat melakukan pemanggilan atau pengolahan data.   
+________________
+
+
+   11. Menambahkan Pilihan Jenis Buku pada case 1
+Tambahkan pilihan baru pada case 1 untuk memungkinkan pengguna memilih jenis buku yang ingin ditambahkan. Pilihan tersebut digunakan untuk menentukan apakah pengguna ingin menambahkan objek BukuCetak atau EBook.      
+________________
+
+
+   12. Memperbarui Pemanggilan Method pada case 2
+Perbarui kode pada case 2 agar memanggil method hasil overriding dari masing-masing subclass. Sesuaikan juga nama field yang digunakan dengan struktur class terbaru. Dengan demikian, ketika objek BukuCetak atau EBook dipanggil, program akan menjalankan implementasi method yang sesuai dengan subclass tersebut.   
+   13. Jalankan Program
+________________
+
+
+Tugas
+   1. Ikutilah langkah praktikum yang telah dijelaskan lewat modul maupun praktikum di kelas dari pertemuan 2 hingga pertemuan 5. 
+
+
+   2. Modifikasi sistem program sesuai ide projek individu masing-masing (project tidak boleh sama), Pada tugas ini kalian harus mengintegrasikan seluruh materi yang telah dipelajari pada Modul 2, 3, 4, dan 5.    
+
+
+   3. Praktikan wajib merancang arsitektur class berbasis OOP dan hierarki inheritance yang rapi:
+   1. Pembuatan minimal 1 Superclass (induk) dan minimal 2 Subclass (anak) menggunakan kata kunci extends.
+   2. Penerapan Encapsulation: seluruh atribut/field wajib menggunakan access modifier private dan disediakan method getter serta setter dengan validasi data yang relevan.
+   3. Penggunaan kata kunci this pada constructor atau method setter, serta kata kunci super (pada constructor maupun method subclass).
+   4. Penerapan minimal satu variabel atau method berstatus static (misalnya untuk pencatat counter total objek yang berhasil dibuat).
+   5. Penerapan Method Overloading (method dengan nama sama namun beda parameter) dan Method Overriding (menggunakan anotasi @Override pada subclass).
+
+
+   4. Praktikan wajib mengimplementasikan dasar pemrograman Java dan struktur kontrol data, meliput:
+   1. Menggunakan Scanner untuk membaca masukan interaktif dari pengguna (console-based).
+   2. Menggunakan struktur Perulangan (while atau do-while) untuk menjalankan program secara dinamis hingga pengguna memilih opsi keluar.
+   3. Menggunakan struktur Percabangan (switch-case dan if-else) untuk mengelola menu navigasi dan alur logika validasi.
+   4. Menyimpan objek-objek yang diinput ke dalam struktur Array atau wadah data sejenis.
+   5. Praktikan wajib membuat dan menampilkan minimal 3–5 data objek lengkap dengan atribut spesifiknya pada console.
+
+
+   5. Tampilan antarmuka berbasis teks (CLI) dibuat serapi mungkin dengan memperhatikan format penyajian:
+   1. Menggunakan teknik pemformatan teks System.out.printf() atau System.out.println() yang rapi dan terstruktur saat mencetak daftar data.  
+   2. Menu interaktif minimal memuat fitur: Tambah Data Baru (dengan pemilihan tipe subclass), Tampilkan Seluruh Data (memanggil method hasil overriding), Pencarian/Aksi Khusus (menerapkan method overloading), dan Keluar.
+
+
+   6. Screenshot Hasil Running (full screen beserta potongan kodenya yang menunjukkan implementasi modul 2–5) dan Kumpulkan Link Repository, kemudian Push ke GitHub dengan pesan komit “Tugas Gabungan LKP 2-5”.
+
+
+   7. Dikumpulkan di vclass, dan tenggat waktu : Senin, 5 Oktober 01:00 AM

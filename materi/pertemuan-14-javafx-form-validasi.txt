@@ -1,0 +1,593 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+Pertemuan 14
+GUI JavaFX, Form Input, Event Handling, Validasi Input, Error Handling, dan Alert/Dialog 
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom., M.Kom.
+Penyusun
+* M. Faris Adithya (2417051046)
+* Maulana Ramadhan (2417051065)
+* Herdi Irawan (2417051040)
+* Wisnu Wira Winata (2417051035)
+Gambaran Umum
+Pada pertemuan sebelumnya, mahasiswa telah mempelajari fondasi arsitektur JavaFX untuk menampilkan jendela (Stage), halaman (Scene), tata letak (Layout), dan komponen dasar (Controls). Namun, aplikasi perangkat lunak yang fungsional tidak sekadar menampilkan elemen visual, melainkan harus mampu menerima masukan data secara terstruktur, memproses interaksi pengguna secara dinamis, menjaga integritas data yang masuk, serta menangani potensi kegagalan eksekusi tanpa menghentikan aplikasi secara paksa.
+Pada pertemuan minggu ke-13 ini, pembelajaran berfokus pada pengembangan antarmuka grafis (GUI) JavaFX yang interaktif dan tangguh. Mahasiswa akan mendalami perancangan Form Input menggunakan pendekatan Java murni maupun FXML beserta mekanisme penghubungnya, penanganan interaksi mendalam melalui Event Handling beserta pemanfaatan objek parameternya, penerapan berbagai strategi Validasi Input, manajemen Error Handling khusus pada lingkungan GUI, serta penyampaian umpan balik visual kepada pengguna menggunakan Alert dan Dialog.
+Capaian Pembelajaran
+1. Menerapkan prinsip perancangan dan pengembangan kode yang terstruktur, reusable, maintainable, serta memperhatikan aspek keamanan dan integritas data pada aplikasi berbasis objek.
+2. Mengembangkan antarmuka grafis (GUI) JavaFX yang interaktif dan menerapkan mekanisme validasi input pengguna secara sistematis.
+3. Merancang formulir masukan (form input), menangani berbagai jenis event beserta parameternya, menerapkan validasi dan penanganan kesalahan (error handling), serta memberikan umpan balik (feedback) visual yang informatif kepada pengguna menggunakan Alert dan Dialog.
+Materi Praktikum
+1. Form Input pada JavaFX
+Pengertian Form Input
+Form Input adalah sekumpulan komponen antarmuka (input controls) yang terorganisasi di dalam satu atau lebih tata letak (layout) dengan tujuan mengumpulkan, menyunting, dan mengirimkan data dari pengguna ke dalam sistem aplikasi. Dalam paradigma OOP, setiap komponen pada formulir merupakan sebuah objek yang menyimpan status (state) input pengguna dan menyediakan method (seperti .getText(), .getValue(), atau .isSelected()) untuk mengekstrak data tersebut ke dalam objek domain (misalnya objek Buku atau Anggota).
+Jenis-Jenis Form Input dan Penerapannya di Dunia Nyata
+Pemilihan komponen formulir harus disesuaikan dengan tipe data yang diharapkan untuk meminimalkan kesalahan pengetikan pengguna:
+* TextField: Menerima masukan teks satu baris (single-line). =>Penerapan Nyata: Input judul buku, nama lengkap, NPM, email, nomor telepon, atau kotak pencarian pada sistem informasi. 
+* PasswordField: Turunan TextField yang menyembunyikan karakter masukan menjadi simbol titik/bintang. => Penerapan Nyata: Kolom kata sandi pada halaman login, registrasi akun, atau input PIN otorisasi transaksi. 
+* TextArea: Menerima masukan teks banyak baris (multi-line) dengan dukungan pengguliran (scrolling).  => Penerapan Nyata: Input alamat lengkap, sinopsis buku, catatan medis pasien, atau kolom ulasan produk. 
+* ComboBox<T>: Daftar pilihan tarik-turun (dropdown) yang membatasi pengguna memilih satu opsi dari daftar yang telah ditentukan. => Penerapan Nyata: Pemilihan kategori buku (Fiksi, Sains, Sejarah), pilihan program studi, atau metode pembayaran. 
+* DatePicker: Komponen pemilih tanggal dengan antarmuka kalender interaktif yang langsung menghasilkan objek LocalDate. =>Penerapan Nyata: Input tanggal lahir, tanggal peminjaman, atau jadwal keberangkatan tiket. 
+* CheckBox dan RadioButton: CheckBox digunakan untuk pilihan biner (ya/tidak) atau pilihan majemuk (bisa memilih lebih dari satu), sedangkan RadioButton (yang dikelompokkan dalam ToggleGroup) digunakan untuk memilih tepat satu opsi eksklusif. =>Penerapan Nyata: CheckBox untuk persetujuan syarat & ketentuan atau filter pencarian; RadioButton untuk pilihan jenis kelamin atau jenis koleksi (Buku Cetak / E-Book). 
+Penggunaan Form Input pada Kode Java Murni (Programmatic)
+
+
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import java.time.LocalDate;
+
+
+GridPane formGrid = new GridPane();
+formGrid.setHgap(10);
+formGrid.setVgap(10);
+
+
+TextField tfJudul = new TextField();
+tfJudul.setPromptText("Contoh: Pemrograman Java");
+
+
+ComboBox<String> cbKategori = new ComboBox<>();
+cbKategori.getItems().addAll("Teknologi", "Sains", "Sastra");
+cbKategori.setPromptText("Pilih Kategori");
+
+
+DatePicker dpTanggalTerbit = new DatePicker();
+CheckBox chkTersedia = new CheckBox("Tersedia untuk dipinjam");
+
+
+// Menempatkan komponen berdasarkan (node, kolom, baris)
+formGrid.add(new Label("Judul Buku:"), 0, 0);
+formGrid.add(tfJudul, 1, 0);
+formGrid.add(new Label("Kategori:"), 0, 1);
+formGrid.add(cbKategori, 1, 1);
+formGrid.add(new Label("Tanggal Terbit:"), 0, 2);
+formGrid.add(dpTanggalTerbit, 1, 2);
+formGrid.add(chkTersedia, 1, 3);
+Penggunaan Form Input pada FXML (Declarative) File FormBuku.fxml:
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<GridPane hgap="10" vgap="10" xmlns="http://javafx.com/javafx/21"
+          xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.perpus.FormBukuController">
+
+
+    <Label text="Judul Buku:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+    <TextField fx:id="tfJudul" promptText="Contoh: Pemrograman Java"
+               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+
+    <Label text="Kategori:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+    <ComboBox fx:id="cbKategori" promptText="Pilih Kategori"
+              GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+
+    <Label text="Tanggal Terbit:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+    <DatePicker fx:id="dpTanggalTerbit" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+
+    <CheckBox fx:id="chkTersedia" text="Tersedia untuk dipinjam"
+              GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+
+    <Button text="Simpan Buku" onAction="#handleSimpan"
+            GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+</GridPane>
+Mekanisme Menghubungkan File FXML dengan Kode Java (Controller) 
+Agar kode Java dapat membaca nilai dari komponen yang dirancang di dalam file .fxml, keduanya dihubungkan melalui empat mekanisme pengikatan (binding) berikut: 
+* Deklarasi fx:controller pada Root Tag FXML: Menentukan nama lengkap (fully qualified name) class Java yang bertindak sebagai pengendali halaman tersebut (contoh: fx:controller="com.perpus.FormBukuController").
+* Pemberian fx:id pada Komponen FXML: Setiap komponen input yang nilainya ingin diakses atau diubah oleh Java wajib diberi identitas unik (contoh: fx:id="tfJudul").
+* Injeksi Variabel dengan Anotasi @FXML di Java: Di dalam class Controller, deklarasikan variabel dengan tipe data dan nama yang sama persis dengan fx:id di FXML, lalu beri anotasi @FXML. Saat FXMLLoader.load() dieksekusi, JavaFX secara otomatis menyuntikkan (inject) instansiasi objek dari FXML ke variabel tersebut.
+* Method initialize() untuk Pengisian Data Awal: Karena komponen seperti ComboBox sering kali memerlukan pengisian daftar pilihan secara dinamis, JavaFX secara otomatis memanggil method initialize() di Controller tepat setelah seluruh komponen @FXML selesai disuntikkan.
+File FormBukuController.java:
+
+
+package com.perpus;
+
+
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import java.time.LocalDate;
+
+
+public class FormBukuController {
+    // Nama variabel WAJIB identik dengan atribut fx:id di FormBuku.fxml
+    @FXML private TextField tfJudul;
+    @FXML private ComboBox<String> cbKategori;
+    @FXML private DatePicker dpTanggalTerbit;
+    @FXML private CheckBox chkTersedia;
+
+
+    // Dipanggil otomatis oleh FXMLLoader setelah injeksi @FXML selesai
+    @FXML
+    public void initialize() {
+        cbKategori.getItems().addAll("Teknologi", "Sains", "Sastra");
+    }
+
+
+    @FXML
+    private void handleSimpan() {
+        String judul = tfJudul.getText();
+        String kategori = cbKategori.getValue();
+        LocalDate tanggal = dpTanggalTerbit.getValue();
+        boolean tersedia = chkTersedia.isSelected();
+
+
+        System.out.println("Data diterima: " + judul + " | " + kategori + " | " + tanggal + " | " + tersedia);
+    }
+}
+2. Event Handling dan Parameter Event 
+Penerapan Event Handling di Dunia Nyata
+Dalam aplikasi desktop modern, Event Handling adalah tulang punggung interaktivitas. Mekanisme ini digunakan pada hampir seluruh alur kerja perangkat lunak: mengirimkan data formulir saat tombol "Daftar" ditekan, memfilter tabel data secara instan setiap kali karakter diketik di kotak pencarian (live search), menampilkan menu konteks saat pengguna melakukan klik kanan, hingga menampilkan konfirmasi penyimpanan ketika pengguna mengklik tombol silang (X) untuk menutup jendela aplikasi. 
+Memahami Parameter pada Event Handler
+Setiap kali terjadi interaksi, JavaFX menciptakan sebuah Objek Event (turunan dari class javafx.event.Event) dan mengirimkannya sebagai parameter ke dalam method penangan (contoh: handleSimpan(ActionEvent event)).
+Parameter event ini sangat penting karena membawa metadata (informasi detail) mengenai kejadian yang baru saja berlangsung, antara lain: 
+* Siapa pemicunya (event.getSource()): Mengembalikan referensi objek komponen yang memicu kejadian tersebut. Berguna apabila satu method handler dipakai bersama oleh beberapa tombol berbeda.
+* Detail spesifik kejadian: Tergantung subkelas event-nya—misalnya tombol keyboard apa yang ditekan (event.getCode()), koordinat piksel kursor (event.getX(), event.getY()), atau berapa kali mouse diklik (event.getClickCount()).
+* Kontrol propagasi (event.consume()): Menghentikan penerusan event ke elemen induknya atau membatalkan perilaku bawaan (seperti mencegah jendela langsung tertutup saat tombol X diklik).
+Jenis-Jenis Event Utama, Parameter, dan Contoh Penerapannya 
+
+
+Jenis Event
+	Objek Parameter
+	Method Penting pada Parameter
+	Penerapan di Dunia Nyata
+	Action Event
+	ActionEvent
+	getSource(), getTarget()
+	Menangani klik Button, pilihan MenuItem, atau tombol Enter di TextField.
+	Key Event
+	KeyEvent
+	getCode() (kode tombol seperti KeyCode.ENTER), getText(), isControlDown()
+	Pintasan keyboard (Ctrl+S), memvalidasi karakter saat diketik, navigasi form dengan Enter.
+	Mouse Event
+	MouseEvent
+	getClickCount(), getButton() (PRIMARY/SECONDARY), getX(), getY()
+	Deteksi klik ganda (double-click) pada baris tabel untuk membuka detail data, klik kanan untuk menu opsi.
+	Window Event
+	WindowEvent
+	consume(), getEventType()
+	Mencegah aplikasi langsung tertutup saat ada perubahan data yang belum disimpan (unsaved changes).
+	
+
+Contoh Pemanfaatan Parameter Event pada Java dan FXML 
+Contoh 1: Menggunakan ActionEvent untuk membedakan sumber tombol (FXML + Java)
+
+
+<!-- Dua tombol berbeda memanggil satu method handler yang sama -->
+<Button fx:id="btnTambah" text="Tambah" onAction="#handleOperasi"/>
+<Button fx:id="btnReset" text="Reset" onAction="#handleOperasi"/>
+
+@FXML
+private void handleOperasi(ActionEvent event) {
+    // Memanfaatkan parameter 'event' untuk mengetahui tombol mana yang diklik
+    Button sumberTombol = (Button) event.getSource();
+    
+    if (sumberTombol.getId().equals("btnTambah")) {
+        System.out.println("Menjalankan logika tambah data.");
+    } else if (sumberTombol.getId().equals("btnReset")) {
+        tfJudul.clear();
+    }
+}
+Contoh 2: Menggunakan KeyEvent untuk memproses tombol Enter
+
+
+<TextField fx:id="tfTahun" promptText="Tahun Terbit" onKeyPressed="#handleTombolKeyboard"/>
+
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+
+
+@FXML
+private void handleTombolKeyboard(KeyEvent event) {
+    // Mengecek apakah tombol yang ditekan adalah ENTER
+    if (event.getCode() == KeyCode.ENTER) {
+        System.out.println("Pengguna menekan Enter, memicu proses simpan...");
+        handleSimpan();
+    }
+}
+Contoh 3: Menggunakan MouseEvent untuk mendeteksi klik ganda (Java Programmatic)
+
+
+daftarListView.setOnMouseClicked(event -> {
+    // Memanfaatkan parameter MouseEvent untuk mengecek jumlah klik
+    if (event.getClickCount() == 2) {
+        String itemTerpilih = daftarListView.getSelectionModel().getSelectedItem();
+        System.out.println("Membuka detail untuk: " + itemTerpilih);
+    }
+});
+3. Validasi Input
+Mengapa Validasi Input Diperlukan?
+Dalam rekayasa perangkat lunak, terdapat prinsip fundamental: "Never trust user input" (jangan pernah memercayai masukan pengguna secara mentah). Validasi input di sisi antarmuka (client-side validation) mutlak diperlukan karena empat alasan utama:
+* Integritas Data: Mencegah data yang tidak lengkap, korup, atau tidak logis (seperti tahun terbit -500 atau nama kosong) masuk ke dalam memori, file, maupun basis data.
+* Keamanan Sistem: Mencegah karakter berbahaya atau ukuran teks berlebih yang dapat memicu kerentanan keamanan atau kegagalan pemrosesan buffer.
+* Efisiensi Eksekusi: Menolak input yang salah seawal mungkin sebelum sistem menjalankan komputasi berat atau operasi File I/O / Database.
+* Pengalaman Pengguna (User Experience): Memberikan petunjuk koreksi yang spesifik dan cepat kepada pengguna ketika terjadi kekeliruan pengisian.
+Jenis-Jenis Validasi yang Sering Digunakan di Dunia Nyata
+* Validasi Keberadaan (Presence / Required Check): Memastikan kolom wajib tidak kosong atau hanya berisi spasi (.trim().isEmpty()), dan pilihan pada ComboBox atau DatePicker tidak bernilai null.
+* Validasi Panjang Karakter (Length Check): Memastikan jumlah karakter berada dalam batas wajar (misal: NPM harus tepat 10 digit, password minimal 8 karakter).
+* Validasi Tipe Data (Data Type Check): Memastikan teks yang diinput benar-benar dapat dikonversi ke tipe numerik (integer/desimal) yang diharapkan.
+* Validasi Format (Format / Pattern Check): Menggunakan Regular Expression (Regex) untuk memverifikasi pola standar seperti format email (nama@domain.com), nomor ISBN, atau nomor telepon.
+* Validasi Rentang Nilai (Range / Boundary Check): Memastikan nilai angka atau tanggal berada pada batas logis (misal: tahun terbit antara 1900 hingga tahun sekarang, atau stok barang >= 0).
+* Validasi Aturan Bisnis (Business Rule / Uniqueness Check): Mengecek apakah kode/ID yang dimasukkan sudah pernah terdaftar di HashMap atau ArrayList untuk mencegah duplikasi data.
+Implementasi Validasi pada FXML dan Kode Java 
+Pada praktik industri JavaFX, FXML berperan menyediakan atribut pembantu visual (seperti promptText, komponen Label khusus pesan kesalahan di bawah kolom input, dan penanda fx:id), sedangkan Java Controller mengeksekusi logika pemeriksaan dan memodifikasi tampilan visual (styling) komponen FXML apabila input tidak valid. 
+File FormValidasi.fxml:
+
+
+<VBox spacing="8" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.perpus.ValidasiController">
+    
+    <Label text="NPM Mahasiswa (10 Digit Angka):"/>
+    <TextField fx:id="tfNpm" promptText="Contoh: 2417051040"/>
+    <!-- Label error disiapkan di FXML, awalnya kosong dan berwarna merah -->
+    <Label fx:id="lblErrorNpm" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+
+    <Label text="Email Aktif:"/>
+    <TextField fx:id="tfEmail" promptText="nama@unila.ac.id"/>
+    <Label fx:id="lblErrorEmail" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+
+    <Button text="Daftar Anggota" onAction="#handleDaftar"/>
+</VBox>
+File ValidasiController.java:
+
+
+package com.perpus;
+
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+
+public class ValidasiController {
+    @FXML private TextField tfNpm;
+    @FXML private Label lblErrorNpm;
+    @FXML private TextField tfEmail;
+    @FXML private Label lblErrorEmail;
+
+
+    @FXML
+    private void handleDaftar() {
+        boolean isValid = true;
+        
+        // Reset gaya dan pesan error sebelum validasi ulang
+        lblErrorNpm.setText("");
+        tfNpm.setStyle("");
+        lblErrorEmail.setText("");
+        tfEmail.setStyle("");
+
+
+        String npm = tfNpm.getText().trim();
+        String email = tfEmail.getText().trim();
+
+
+        // 1. Validasi Keberadaan & Pola Regex (harus tepat 10 digit angka)
+        if (npm.isEmpty()) {
+            lblErrorNpm.setText("NPM wajib diisi.");
+            tfNpm.setStyle("-fx-border-color: red;");
+            isValid = false;
+        } else if (!npm.matches("\\d{10}")) {
+            lblErrorNpm.setText("NPM harus terdiri dari tepat 10 digit angka.");
+            tfNpm.setStyle("-fx-border-color: red;");
+            isValid = false;
+        }
+
+
+        // 2. Validasi Format Email menggunakan Regex
+        if (!email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
+            lblErrorEmail.setText("Format email tidak valid.");
+            tfEmail.setStyle("-fx-border-color: red;");
+            isValid = false;
+        }
+
+
+        if (isValid) {
+            System.out.println("Seluruh validasi lolos. Melanjutkan penyimpanan data...");
+        }
+    }
+}
+4. Error Handling pada Aplikasi GUI JavaFX
+Mengapa Error Handling Sangat Kritis di Lingkungan GUI?
+Pada aplikasi konsol (CLI), ketika terjadi exception yang tidak ditangani, program segera berhenti dan mencetak stack trace ke terminal. Pada aplikasi GUI JavaFX, masalahnya jauh lebih fatal bagi pengguna akhir: 
+* Silent Failure: Pengguna aplikasi desktop tidak membuka jendela terminal/IDE. Jika exception terjadi di dalam event handler tanpa blok try-catch, error hanya tercetak di konsol tersembunyi sementara tampilan layar tidak merespons apa pun. Pengguna akan mengira tombol rusak atau aplikasi hang.
+* Stabilitas JavaFX Application Thread: Kesalahan yang tidak tertangani saat memuat tampilan atau memproses data dapat merusak status komponen visual atau menyebabkan aplikasi tertutup mendadak (crash) dan menghilangkan pekerjaan pengguna.
+Jenis Kesalahan (Exception) yang Sering Muncul pada GUI JavaFX 
+* NumberFormatException: Terjadi saat mengonversi teks dari TextField menjadi angka (Integer.parseInt() / Double.parseDouble()), tetapi pengguna memasukkan huruf, spasi, atau simbol.
+* NullPointerException: Sangat sering terjadi pada dua kondisi di JavaFX:
+   * Pengguna tidak memilih opsi apa pun di ComboBox atau DatePicker sehingga .getValue() mengembalikan null, lalu kode mencoba memanggil method pada nilai tersebut.
+   * Kesalahan penulisan nama fx:id di file .fxml yang tidak sama persis dengan nama variabel @FXML di Controller, menyebabkan objek gagal disuntikkan dan tetap bernilai null.
+* IOException / javafx.fxml.LoadException: Terjadi saat FXMLLoader gagal menemukan file .fxml (salah jalur/path), terdapat kesalahan sintaks XML, atau nama class pada fx:controller salah ketik.
+* IllegalArgumentException / Custom Business Exception: Dilempar oleh class Model/logika bisnis (misalnya StokHabisException atau tahun terbit di luar aturan bisnis) saat Controller mencoba membuat atau memperbarui objek.
+Implementasi Error Handling (Koordinasi Java dan FXML)
+Penanganan kesalahan di JavaFX dilakukan dengan membungkus proses berisiko di dalam blok try-catch pada method Controller (Java) maupun saat memuat file .fxml, lalu menerjemahkan kesalahan teknis tersebut menjadi informasi yang dipahami pengguna pada komponen status (FXML) atau kotak Alert. 
+
+
+@FXML private TextField tfTahun;
+@FXML private Label lblStatus; // Komponen status yang didefinisikan di FXML
+
+
+@FXML
+private void handleProsesTahun() {
+    try {
+        int tahun = Integer.parseInt(tfTahun.getText().trim());
+        
+        // Validasi logika yang melempar exception secara eksplisit
+        if (tahun < 1900 || tahun > 2026) {
+            throw new IllegalArgumentException("Tahun terbit harus berada di antara 1900 dan 2026.");
+        }
+        
+        lblStatus.setStyle("-fx-text-fill: green;");
+        lblStatus.setText("Tahun valid: " + tahun);
+
+
+    } catch (NumberFormatException e) {
+        // Menangani kegagalan konversi teks ke angka
+        lblStatus.setStyle("-fx-text-fill: red;");
+        lblStatus.setText("Kesalahan Input: Kolom tahun hanya boleh diisi angka bulat.");
+        
+    } catch (IllegalArgumentException e) {
+        // Menangani pelanggaran aturan bisnis
+        lblStatus.setStyle("-fx-text-fill: red;");
+        lblStatus.setText("Peringatan: " + e.getMessage());
+        
+    } catch (Exception e) {
+        // Penangkap darurat (fallback) untuk error tak terduga lainnya
+        lblStatus.setStyle("-fx-text-fill: red;");
+        lblStatus.setText("Terjadi kesalahan sistem. Silakan coba lagi.");
+        e.printStackTrace(); // Tetap dicatat di konsol untuk keperluan debugging developer
+    }
+}
+5. Alert dan Dialog (Umpan Balik Visual)
+Penerapan Alert dan Dialog di Dunia Nyata
+Alert dan Dialog adalah jendela pop-up modal (menghentikan sementara interaksi dengan jendela utama hingga pengguna merespons) yang berfungsi sebagai media komunikasi resmi antara sistem dan pengguna. Di dunia nyata, mekanisme ini digunakan untuk:
+* Memberikan kepastian bahwa operasi penting (simpan, bayar, kirim data) telah berhasil dieksekusi.
+* Mencegah kecelakaan operasi destruktif (seperti konfirmasi "Apakah Anda yakin ingin menghapus data ini secara permanen?").
+* Menampilkan penjelasan kesalahan fatal yang gagal ditangani di tingkat kolom formulir.
+* Meminta satu masukan cepat tanpa perlu membuat halaman formulir terpisah (contoh: dialog ganti nama file).
+Jenis-Jenis Alert dan Dialog Bawaan JavaFX 
+* Alert dengan AlertType:
+   * AlertType.INFORMATION: Menampilkan informasi keberhasilan atau status netral (ikon i biru, tombol OK).
+   * AlertType.WARNING: Menampilkan peringatan atas kondisi yang perlu diperhatikan namun tidak fatal (ikon tanda seru kuning, tombol OK).
+   * AlertType.ERROR: Menampilkan kegagalan validasi fatal atau kesalahan sistem dari blok catch (ikon silang merah, tombol OK).
+   * AlertType.CONFIRMATION: Meminta persetujuan pengguna sebelum mengeksekusi tindakan kritis (ikon tanda tanya, tombol OK dan Cancel).
+* TextInputDialog: Jendela dialog siap pakai yang dilengkapi satu kolom TextField untuk meminta masukan teks singkat.
+* ChoiceDialog<T>: Jendela dialog siap pakai yang dilengkapi ComboBox untuk meminta pengguna memilih satu opsi dari daftar.
+Implementasi pada Java dan Hubungannya dengan FXML 
+Komponen Alert dan Dialog bawaan umumnya tidak dituliskan di dalam file .fxml utama, melainkan diinstansiasi secara dinamis (programmatic) di dalam class Controller Java ketika suatu event dari komponen FXML dipicu. 
+Contoh 1: Method Utilitas Alert untuk Error & Informasi (Dipanggil dari Controller FXML)
+
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+
+
+// Method pembantu (reusable) agar tidak mengulang kode pembuatan Alert
+private void tampilkanAlert(AlertType tipe, String judul, String pesan) {
+    Alert alert = new Alert(tipe);
+    alert.setTitle(judul);
+    alert.setHeaderText(null); // Menghilangkan sub-judul agar tampilan lebih ringkas
+    alert.setContentText(pesan);
+    alert.showAndWait(); // Menampilkan dialog dan menunggu respons pengguna
+}
+
+
+// Contoh pemanggilan di dalam blok catch atau validasi:
+// tampilkanAlert(AlertType.ERROR, "Validasi Gagal", "Judul buku tidak boleh kosong!");
+// tampilkanAlert(AlertType.INFORMATION, "Berhasil", "Data buku berhasil disimpan.");
+Contoh 2: Konfirmasi Penghapusan Data menggunakan Optional<ButtonType>
+
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import java.util.Optional;
+
+
+@FXML
+private void handleHapusBuku() {
+    Alert konfirmasi = new Alert(Alert.AlertType.CONFIRMATION);
+    konfirmasi.setTitle("Konfirmasi Penghapusan");
+    konfirmasi.setHeaderText("Hapus Data Koleksi");
+    konfirmasi.setContentText("Apakah Anda yakin ingin menghapus buku yang dipilih?");
+
+
+    // showAndWait() mengembalikan objek Optional yang membungkus tombol pilihan pengguna
+    Optional<ButtonType> hasil = konfirmasi.showAndWait();
+
+
+    // Mengecek apakah pengguna memilih tombol OK (bukan Cancel atau menutup jendela)
+    if (hasil.isPresent() && hasil.get() == ButtonType.OK) {
+        System.out.println("Pengguna menyetujui. Menghapus data buku...");
+        tampilkanAlert(Alert.AlertType.INFORMATION, "Terhapus", "Data buku telah dihapus.");
+    } else {
+        System.out.println("Penghapusan dibatalkan oleh pengguna.");
+    }
+}
+Contoh 3: Penggunaan TextInputDialog untuk Input Cepat
+
+
+import javafx.scene.control.TextInputDialog;
+import java.util.Optional;
+
+
+@FXML
+private void handleUbahNamaRak() {
+    TextInputDialog dialog = new TextInputDialog("Rak A1"); // Nilai default
+    dialog.setTitle("Ubah Nama Rak");
+    dialog.setHeaderText("Pembaruan Identitas Rak Buku");
+    dialog.setContentText("Masukkan nama rak baru:");
+
+
+    Optional<String> hasilInput = dialog.showAndWait();
+    hasilInput.ifPresent(namaBaru -> {
+        System.out.println("Nama rak berhasil diperbarui menjadi: " + namaBaru);
+    });
+}
+(Catatan Arsitektur: Apabila aplikasi memerlukan jendela dialog khusus yang memiliki banyak kolom formulir, pengembang dapat merancang tata letaknya dalam file .fxml tersendiri, lalu memuatnya ke dalam Dialog<T> menggunakan dialog.setDialogPane(fxmlLoader.load()).) 
+Penjelasan Tambahan (Glossary)
+* Regular Expression (Regex): Pola deretan karakter khusus yang digunakan untuk mencocokkan, mencari, atau memvalidasi format teks secara presisi melalui method String.matches(). Contohnya, \\d{10} berarti teks wajib terdiri dari tepat 10 karakter digit angka (0–9).
+* Optional<T>: Class pembungkus (container) bawaan Java (java.util.Optional) yang merepresentasikan nilai yang mungkin ada atau mungkin kosong (null). Pada JavaFX Dialog dan Alert, showAndWait() mengembalikan Optional untuk memaksa programmer memeriksa keberadaan respons pengguna (.isPresent() atau .ifPresent()) sebelum mengakses nilainya, sehingga mencegah NullPointerException jika pengguna menutup dialog lewat tombol silang (X).
+* Modal Dialog (showAndWait() vs show()): Pemanggilan showAndWait() menampilkan dialog secara modal sekaligus memblokir eksekusi baris kode di bawahnya sampai pengguna menutup dialog tersebut. Hal ini berbeda dengan show() yang langsung melanjutkan eksekusi kode tanpa menunggu keputusan pengguna.
+* Injeksi FXML (FXML Dependency Injection): Mekanisme internal FXMLLoader yang memanfaatkan fitur Java Reflection untuk membaca anotasi @FXML pada variabel private di Controller dan mengisinya secara otomatis dengan referensi objek yang dibuat dari file .fxml.
+* String.trim(): Method bawaan String yang menghapus seluruh karakter spasi kosong (whitespace) di awal dan akhir teks. Sangat penting digunakan sebelum mengecek .isEmpty() agar input berupa spasi semata (" ") tidak lolos validasi.
+Langkah dan Penjelasan Praktikum
+Pada tahap ini, aplikasi Smart Library dikembangkan menggunakan kombinasi Java Programmatic dan FXML secara bersamaan, sembari tetap mempertahankan seluruh fondasi OOP dan File I/O dari proyek smartlibrary_8.zip (Koleksi, BukuCetak, EBook, Majalah, RuangBaca, DapatDipinjam, DapatDinilai, KoleksiTidakDitemukanException, dan Launcher).
+Struktur Pembagian Pendekatan (Java + FXML): 
+* Java Programmatic (SmartLibrary.java): Mengatur Stage, WindowEvent penutupan jendela, Scene 1 (Login) lengkap dengan validasi dan event-nya, serta pemuatan file FXML (FXMLLoader) yang dibungkus error handling.
+* FXML Declarative (DashboardView.fxml) + Controller (DashboardController.java): Membangun Scene 2 (Dashboard Utama) berisi 3 tab interaktif (Koleksi, Anggota, Peminjaman & Log) dengan seluruh variasi form input, event, validasi berlapis, error handling, serta Alert & Dialog.
+* Utilitas Bersama (DialogHelper.java): Menyediakan method reusable untuk seluruh variasi Alert dan Dialog agar dapat dipakai bersama oleh kode Java murni maupun Controller FXML.
+Struktur Folder Proyek Maven
+Pastikan penempatan file .fxml berada di folder resources dengan jalur paket yang sama agar FXMLLoader tidak melempar NullPointerException atau LoadException: 
+src/
+├── main/
+│   ├── java/com/mycompany/smartlibrary/
+│   │   ├── Anggota.java                     (Diperbarui)
+│   │   ├── Koleksi.java                     (Diperbarui)
+│   │   ├── Perpustakaan.java                (Diperbarui)
+│   │   ├── TransaksiPeminjaman.java         (Diperbarui)
+│   │   ├── DialogHelper.java                (Baru)
+│   │   ├── DashboardController.java         (Baru - Controller FXML)
+│   │   ├── SmartLibrary.java                (Diperbarui - JavaFX Main & Scene Login)
+│   │   └── (BukuCetak, EBook, Majalah, RuangBaca, Interface, Exception, Launcher tetap)
+│   └── resources/com/mycompany/smartlibrary/
+│       └── DashboardView.fxml               (Baru - Tampilan FXML)
+
+
+1. Pembaruan Model Pendukung 
+A. Anggota.java (Tambahan Atribut Email untuk Validasi Regex) 
+  
+B. Koleksi.java (Tambahan Metadata Form: Kategori, Tanggal, Sinopsis, Status) 
+Tambahkan 4 atribut baru beserta getter/setter-nya di Koleksi.java tanpa mengubah constructor lama, sehingga BukuCetak, EBook, dan Majalah tidak perlu dirombak: 
+  
+  
+  
+C. TransaksiPeminjaman.java (Tambahan Return String untuk Alert GUI) 
+  
+  
+D. Perpustakaan.java (Tambahan Helper Validasi, Hapus, List, dan Log) 
+Tambahkan method-method berikut ke dalam Perpustakaan.java (method lama tetap dipertahankan): 
+  
+  
+
+
+   2. File Baru: DialogHelper.java (Variasi Alert & Dialog Reusable) 
+Menampung seluruh variasi Alert (INFORMATION, WARNING, ERROR, CONFIRMATION) serta TextInputDialog dan ChoiceDialog<T> dengan penggunaan Optional<T> yang aman dari NullPointerException. 
+  
+  
+  
+  
+
+
+      3. File Baru (FXML): 
+Merancang antarmuka Dashboard Utama secara deklaratif menggunakan seluruh jenis Form Input (RadioButton + ToggleGroup, TextField, ComboBox, DatePicker, TextArea, CheckBox, ListView) serta pengikatan event langsung di FXML (onAction, onKeyPressed, onKeyReleased, onMouseClicked). 
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      4. File Baru (Controller FXML): 
+Menghubungkan seluruh komponen @FXML, mengeksekusi validasi berlapis, menangani ActionEvent, KeyEvent, dan MouseEvent beserta parameternya, menangkap berbagai exception, serta menampilkan umpan balik melalui DialogHelper. 
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+________________
+
+
+Tugas
+         1. Ikutilah langkah praktikum yang telah dijelaskan pada modul dan oleh asisten di Pertemuan 14.
+         2. Lanjutkan dan kembangkan projek individu masing-masing dari tugas sebelumnya dengan menerapkan Form Input (menggunakan FXML dan Controller), Event Handling beserta parameternya, Validasi Input, Error Handling di GUI, serta Alert/Dialog.
+         3. Ketentuan implementasi kode:
+         1. Form Input (FXML & Controller):
+         1. Rancang minimal 1 halaman formulir menggunakan file FXML (.fxml) yang terhubung ke class Controller Java (menggunakan fx:controller, fx:id, anotasi @FXML, dan method initialize()).
+         2. Gunakan minimal 4–5 variasi komponen Form Input yang berbeda (seperti TextField, PasswordField, TextArea, ComboBox, DatePicker, CheckBox, atau RadioButton dengan ToggleGroup).
+         2. Event Handling & Parameter Event:
+         1. Terapkan penanganan event (ActionEvent, KeyEvent, MouseEvent, dan/atau WindowEvent) yang memanfaatkan parameter objek event (misalnya event.getSource(), event.getCode(), event.getClickCount(), atau event.consume()).
+         3. Validasi Input:
+         1. Terapkan minimal 3 jenis validasi input sebelum data disimpan/diproses (misalnya cek kolom kosong dengan .trim().isEmpty(), cek tipe/rentang angka, cek format menggunakan Regex, atau cek duplikasi data), disertai pesan peringatan/indikator visual yang jelas di layar.
+         4. Error Handling pada GUI:
+         1. Bungkus proses yang berpotensi error (seperti konversi angka NumberFormatException, NullPointerException, pemuatan FXML, atau Custom Exception) ke dalam blok try-catch agar aplikasi GUI tidak mengalami crash maupun silent failure.
+         5. Alert & Dialog:
+         1. Gunakan minimal 3 variasi Alert (seperti AlertType.INFORMATION, WARNING, ERROR, dan CONFIRMATION menggunakan Optional<ButtonType>) serta minimal 1 Dialog tambahan (TextInputDialog atau ChoiceDialog) untuk umpan balik dan konfirmasi aksi pengguna.
+         4. Uji seluruh formulir dan fitur dengan menginput minimal 3–5 data objek valid serta lakukan pengujian skenario input salah/tidak valid untuk membuktikan validasi, error handling, dan Alert/Dialog berjalan dengan baik.
+         5. Tampilan Program (GUI):
+         1. Tampilan formulir dan antarmuka dibuat rapi, mudah dipahami, dan komponen tidak saling bertumpuk.
+         2. Pastikan setiap pesan validasi, status keberhasilan, konfirmasi, dan pesan error tampil jelas kepada pengguna melalui komponen GUI atau jendela Alert/Dialog.
+         6. Ketentuan Pengumpulan:
+         1. Kumpulkan dokumen laporan yang berisi:
+         1. Screenshot Hasil Running (Full Screen): Bukti aplikasi berjalan lancar saat menampilkan form input FXML, eksekusi event, pengujian validasi input salah (pesan error/Alert tampil), serta tampilan Alert konfirmasi dan Dialog.
+         2. Potongan Kode Penting:
+         1. Kode file FXML (.fxml) dan deklarasi @FXML serta initialize() pada Controller.
+         2. Kode Event Handling yang memanfaatkan parameter event.
+         3. Kode Validasi Input dan Error Handling (try-catch) pada Controller.
+         4. Kode penerapan Alert dan Dialog (beserta Optional).
+         3. Link Repositori GitHub: Lakukan commit dan push dengan pesan: “Tugas Praktikum Modul 14”.
+         7. Dikumpulkan di VClass dan batas waktu: Senin, 7 Desember 2026 pukul 23:59 WIB.

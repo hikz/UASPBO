@@ -1,0 +1,165 @@
+﻿Modul Pemrograman Berorientasi Objek
+S1 Ilmu Komputer
+
+
+
+
+
+
+
+
+
+
+
+
+Pertemuan 3
+ Class, Object, Field, Method, Constructor, dan Object Instantiation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Nata                2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+Pada pertemuan minggu ke-3 ini, kita akan beralih dari konsep dasar dan struktur kontrol pemrograman menuju inti dari paradigma Pemrograman Berorientasi Objek (OOP). Mahasiswa akan diperkenalkan pada fondasi utama pembentuk program berbasis objek, yaitu Class sebagai cetak biru (blueprint) dan Object sebagai wujud nyatanya. Selain itu, modul ini akan membahas elemen-elemen di dalam class seperti Field untuk menyimpan status data, Method untuk mendefinisikan perilaku, serta Constructor yang berfungsi sebagai langkah awal saat melakukan proses Object Instantiation (pembuatan objek). Pemahaman materi ini menjadi krusial sebagai jembatan untuk memahami konsep OOP tingkat lanjut pada minggu-minggu berikutnya.
+ 
+
+
+Capaian Pembelajaran
+1. Mahasiswa mampu menjelaskan konsep, prinsip, karakteristik, dan paradigma Pemrograman Berbasis Objek serta membedakannya dengan paradigma pemrograman prosedural.
+2. Mahasiswa mampu memodelkan permasalahan sederhana ke dalam bentuk objek dengan merancang class, mendefinisikan field dan method, membuat constructor, serta melakukan instansiasi objek.
+3. Mahasiswa mampu memahami dan mengimplementasikan konsep class, object, field, method, dan constructor dalam Java.
+4. Mahasiswa mampu membuat class dan object serta mendefinisikan field, method, dan constructor untuk membangun program sederhana. 
+________________
+    Materi Praktikum
+   1. Class
+Dalam Pemrograman Berorientasi Objek, Class adalah sebuah cetak biru (blueprint) atau cetakan yang digunakan untuk menciptakan objek. Class mendefinisikan karakteristik (data) dan perilaku (fungsi) apa saja yang nantinya akan dimiliki oleh objek yang dibuat dari class tersebut.
+public class Mahasiswa {
+   // Isi class: field, constructor, dan method
+}
+	      2. Field (Atribut) 
+Field (juga sering disebut properti atau atribut) adalah variabel yang dideklarasikan di dalam sebuah class. Field digunakan untuk menyimpan status, karakteristik, atau data dari sebuah objek. 
+public class Mahasiswa {
+   // Mendefinisikan field
+   String nama;
+   String npm;
+   double ipk;
+}
+	      3. Method (Tingkah Laku) 
+Method adalah sekumpulan blok kode instruksi (fungsi) yang didefinisikan di dalam class untuk melakukan operasi atau tugas tertentu. Method merepresentasikan perilaku (behavior) dari objek, misalnya objek Mahasiswa dapat melakukan aksi belajar() atau tampilkanData().
+public class Mahasiswa {
+   String nama;
+   String npm;
+
+   // Mendefinisikan method
+   public void belajar() {
+       System.out.println(nama + " sedang belajar PBO.");
+   }
+
+   public void tampilkanData() {
+       System.out.println("Nama: " + nama);
+       System.out.println("NPM: " + npm);
+   }
+}
+	      4. Constructor 
+Constructor adalah method khusus yang dieksekusi secara otomatis ketika sebuah objek pertama kali dibuat (di-instansiasi). Aturan wajib dari constructor adalah: 
+      1. Namanya wajib sama persis dengan nama Class. 
+      2. Tidak memiliki nilai kembalian (return type), bahkan tidak boleh menggunakan kata kunci void. 
+Constructor umumnya digunakan untuk memberikan nilai awal (inisialisasi) pada field ketika objek dibuat. 
+public class Mahasiswa {
+   String nama;
+   String npm;
+
+   // Membuat Constructor
+   public Mahasiswa(String namaMahasiswa, String npmMahasiswa) {
+       nama = namaMahasiswa;
+       npm = npmMahasiswa;
+   }
+}
+	      5. Object dan Object Instantiation 
+Object adalah wujud nyata (instance) dari sebuah class. Jika class adalah cetak biru rumah, maka object adalah rumah fisiknya yang sudah dibangun. 
+Object Instantiation adalah proses pembuatan objek tersebut. Di dalam bahasa Java, kita menggunakan kata kunci new untuk melakukan instansiasi objek sekaligus memanggil constructor dari class tersebut. 
+public class Main {
+   public static void main(String[] args) {
+       // Melakukan Object Instantiation menggunakan keyword 'new'
+       Mahasiswa mhs1 = new Mahasiswa("Budi Santoso", "2417051001");
+       Mahasiswa mhs2 = new Mahasiswa("Siti Aminah", "2417051002");
+
+       // Memanggil method dari objek yang telah dibuat
+       mhs1.tampilkanData();
+       mhs1.belajar();
+
+       System.out.println(); // baris kosong
+
+       mhs2.tampilkanData();
+       mhs2.belajar();
+   }
+}
+	
+Langkah Praktikum : 
+
+
+
+
+
+
+
+
+
+
+      1. Buat Class Baru
+
+
+  
+________________
+
+
+
+      2. Beri Nama Class, lalu Finish
+  
+________________
+
+      3. Masuk ke file class baru  
+________________
+      4. buat attribute/field pada class baru  
+________________
+      5. Buat contstuctor dan method pada class baru  
+________________
+
+
+
+
+         6. Ubah Pembuatan Array menggunakan class buku yang baru dibuat  
+________________
+         7. perbarui case 1 pada class utama (SmartLibrary)  
+________________
+         8. perbarui case 2 di class utama

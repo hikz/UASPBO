@@ -1,0 +1,349 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+
+
+Pertemuan 9
+Exception handling, trycatch, finally, throw, throws, Collection Framework, ArrayList, HashMap
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+
+
+Sejauh ini, kita telah merancang program menggunakan struktur Array dasar yang ukurannya kaku (tidak bisa bertambah) dan mengasumsikan bahwa input pengguna selalu benar. Namun, di dunia nyata, aplikasi rentan mengalami error (kesalahan input, koneksi terputus, atau file hilang) saat dijalankan. Selain itu, data dalam aplikasi seperti perpustakaan akan terus bertambah secara dinamis. 
+Pada minggu ke-9 ini, kita akan mempelajari dua solusi utama untuk masalah tersebut. Pertama, Exception Handling, yaitu mekanisme menangkap dan mengendalikan error agar aplikasi tidak mendadak crash atau tertutup paksa. Kedua, Collection Framework, yaitu fitur bawaan Java yang menyediakan struktur penyimpanan data yang dinamis (seperti ArrayList dan HashMap) untuk menggantikan keterbatasan Array tradisional. 
+
+
+Capaian Pembelajaran
+
+
+1. Menerapkan exception handling, collection, generic, serta pengelolaan input/output dalam pengembangan aplikasi berbasis objek.
+2. Menerapkan exception handling dan Collection Framework untuk mengelola data object secara dinamis.
+3. Menangani exception secara mandiri menggunakan blok try-catch-finally, throw, dan throws.
+4. Menggunakan ArrayList dan HashMap untuk mengelola kumpulan object secara efisien di dalam program Java. 
+    Materi Praktikum
+1. Exception Handling (Penanganan Kesalahan) 
+
+Exception adalah peristiwa tak terduga (seperti error) yang mengacaukan aliran normal jalannya program. Exception Handling adalah cara kita menangkap error tersebut dan memberikan instruksi alternatif, sehingga program tetap berjalan tanpa crash. 
+
+Bayangkan Anda sedang mengemudi mobil dari kampus ke rumah. Tiba-tiba ban mobil bocor (ini adalah Exception). Jika Anda tidak punya persiapan, perjalanan Anda hancur (program crash). Namun, jika Anda menerapkan Exception Handling, Anda akan menepi, mengganti dengan ban serep (menangani error), dan melanjutkan perjalanan sampai tujuan dengan selamat. 
+
+
+   2. Try, Catch, dan Finally  
+
+Untuk menangani exception, Java menggunakan tiga blok utama: 
+      * try: Blok untuk menaruh kode yang "berpotensi" menghasilkan error.
+      * catch: Blok untuk "menangkap" error yang terjadi di blok try dan mengeksekusi jalan keluarnya.
+      * finally: Blok opsional yang pasti dieksekusi, baik terjadi error maupun tidak (biasanya untuk menutup scanner atau koneksi database).
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class LatihanException {
+   public static void main(String[] args) {
+       Scanner scanner = new Scanner(System.in);
+       
+       try {
+           // Kode yang berpotensi error
+           System.out.print("Masukkan umur Anda (Wajib Angka): ");
+           int umur = scanner.nextInt(); 
+           System.out.println("Umur Anda adalah: " + umur);
+           
+       } catch (InputMismatchException e) {
+           // Menangkap error jika user memasukkan Huruf/Teks
+           System.out.println("Terjadi Kesalahan: Anda harus memasukkan format angka!");
+           
+       } finally {
+           // Selalu dieksekusi di akhir, error ataupun tidak
+           System.out.println("Blok finally: Menutup scanner untuk mencegah kebocoran memori.");
+           scanner.close();
+       }
+   }
+}
+	
+
+      3. Throw dan Throws 
+
+
+Selain menangkap error, kita juga bisa dengan sengaja melempar atau menciptakan error baru sesuai aturan bisnis aplikasi kita. 
+      * throw: Digunakan di dalam kode program untuk "melemparkan" objek exception secara paksa. 
+Seperti wasit sepak bola yang meniup peluit (melempar pelanggaran) ketika melihat pemain melakukan tackle keras. 
+      * throws: Diletakkan pada deklarasi method untuk memberi tahu bahwa method ini "mungkin" menghasilkan error, dan meminta siapa pun yang memanggil method ini untuk bertanggung jawab menanganinya. 
+Seperti melempar bola panas (tanggung jawab) kepada atasan Anda. "Bos, pekerjaan ini berisiko gagal. Kalau gagal, Bos yang urus ya!"   
+public class ValidasiPerpus {
+   
+   // Menggunakan 'throws' untuk melempar tanggung jawab ke method pemanggil
+   public static void cekBatasPinjam(int jumlahBuku) throws Exception {
+       if (jumlahBuku > 5) {
+           // Menggunakan 'throw' untuk memicu error buatan sendiri secara sengaja
+           throw new Exception("Batas maksimal peminjaman hanya 5 buku!");
+       } else {
+           System.out.println("Peminjaman diizinkan.");
+       }
+   }
+
+   public static void main(String[] args) {
+       try {
+           // Method pemanggil WAJIB menggunakan try-catch karena method di atas menggunakan 'throws'
+           cekBatasPinjam(8); 
+       } catch (Exception e) {
+           // Mengambil pesan error dari objek e
+           System.out.println("Pesan Error: " + e.getMessage()); 
+       }
+   }
+}
+	
+
+
+
+Nama Exception
+	Kategori
+	Penyebab Terjadinya
+	NullPointerException
+	Unchecked
+	Memanggil method atau variabel dari sebuah objek yang bernilai null (belum diinisialisasi / belum di-instansiasi dengan new).
+	ArrayIndexOutOfBoundsException
+	Unchecked
+	Mencoba mengakses indeks Array yang di luar batas (misal: array hanya memiliki 5 elemen, tetapi Anda mengakses indeks ke-10).
+	ArithmeticException
+	Unchecked
+	Terjadi kesalahan perhitungan matematika matematis yang tidak valid, seperti membagi sebuah angka dengan angka nol (x / 0).
+	InputMismatchException
+	Unchecked
+	Input yang diberikan pengguna melalui Scanner tidak sesuai dengan tipe data yang diminta (misal: program meminta nextInt(), tetapi pengguna mengetik "Halo").
+	IOException
+	Checked
+	Terjadi kegagalan saat program mencoba membaca atau menulis File eksternal (File I/O) yang terkorupsi atau tidak ditemukan.
+	SQLException
+	Checked
+	Terjadi kesalahan saat program mencoba mengeksekusi perintah ( query ) ke dalam sistem database.
+	
+
+
+
+         4. Collection Framework 
+
+Collection Framework adalah kumpulan class dan interface standar (bawaan Java) yang dirancang untuk menyimpan dan memanipulasi kelompok objek secara dinamis. Berbeda dengan Array primitif yang ukurannya kaku (fixed-size), Collection bisa membesar dan mengecil secara otomatis sesuai jumlah isinya. 
+Array klasik adalah "Kotak Telur" (hanya muat 12 butir, tidak bisa lebih). Sedangkan Collection adalah "Kantong Belanja Kain" (bisa melar dan menampung barang sebanyak apa pun yang Anda masukkan, dan akan mengecil saat barang dikeluarkan). 
+
+
+
+
+            5. ArrayList 
+ArrayList adalah implementasi dari Collection yang wujudnya paling mirip dengan Array klasik, namun dengan ukuran yang dinamis. Data disimpan secara berurutan dan diakses menggunakan index (dimulai dari 0). 
+Rangkaian gerbong kereta api. Anda bisa menyambungkan gerbong baru di belakang kapan saja, atau mencopot gerbong di tengah-tengah tanpa merusak kereta. 
+import java.util.ArrayList;
+
+public class LatihanArrayList {
+   public static void main(String[] args) {
+       // Membuat ArrayList untuk menampung teks (String)
+       ArrayList<String> daftarNama = new ArrayList<>();
+       
+       // 1. Menambah data (Otomatis menambah kapasitas/ukuran)
+       daftarNama.add("Budi");
+       daftarNama.add("Siti");
+       
+       // 2. Mengambil data berdasarkan index
+       System.out.println("Data index ke-0: " + daftarNama.get(0)); // Output: Budi
+       
+       // 3. Menghapus data
+       daftarNama.remove("Budi");
+       
+       // 4. Mengecek ukuran / jumlah isi
+       System.out.println("Jumlah data sekarang: " + daftarNama.size()); // Output: 1
+   }
+}
+	
+
+Method
+	Deskripsi
+	Contoh Penggunaan
+	.add(E e)
+	Menambahkan elemen baru ke dalam koleksi.
+	list.add("Buku Java");
+	.remove(Object o)
+	Menghapus elemen tertentu dari koleksi.
+	list.remove("Buku Java");
+	.size()
+	Mengembalikan jumlah total elemen (integer) yang ada di dalam koleksi.
+	int total = list.size();
+	.isEmpty()
+	Mengecek apakah koleksi kosong (menghasilkan nilai boolean true jika kosong).
+	if (list.isEmpty()) { ... }
+	.contains(Object o)
+	Mengecek apakah suatu data spesifik ada di dalam koleksi (menghasilkan true atau false).
+	boolean ada = list.contains("Buku Java");
+	.clear()
+	Menghapus bersih seluruh elemen di dalam koleksi.
+	list.clear();
+	.set(int index, E e)
+	(Khusus List) Mengganti data lama pada indeks tertentu dengan data baru.
+	list.set(0, "Buku Python");
+	
+
+
+
+            6. HashMap
+Berbeda dengan ArrayList yang menggunakan index angka, HashMap menyimpan data secara berpasangan, yaitu menggunakan konsep Key-Value (Kunci dan Nilai). Key (kunci) sifatnya harus unik (tidak boleh ada yang sama), dan digunakan untuk mencari Value (nilai) secara sangat cepat. 
+Sistem loker atau kamus. Key adalah "Nomor Loker" atau "Kata Asing", sedangkan Value adalah "Isi Barang di Loker" atau "Arti Kata". Anda mencari barang/arti bukan berdasarkan urutan, melainkan berdasarkan Kuncinya. 
+import java.util.HashMap;
+
+public class LatihanHashMap {
+   public static void main(String[] args) {
+       // Parameter pertama: Tipe Data untuk Key, Parameter kedua: Tipe Data untuk Value
+       HashMap<String, String> dataAnggota = new HashMap<>();
+       
+       // 1. Memasukkan data (menggunakan .put)
+       dataAnggota.put("NPM001", "Budi Santoso");
+       dataAnggota.put("NPM002", "Siti Aminah");
+       
+       // 2. Mengambil data berdasarkan KEY (menggunakan .get)
+       System.out.println("Nama anggota NPM001: " + dataAnggota.get("NPM001"));
+       
+       // 3. Mengecek apakah sebuah Key ada di dalam HashMap
+       if (dataAnggota.containsKey("NPM003")) {
+           System.out.println("Data ditemukan.");
+       } else {
+           System.out.println("NPM tidak terdaftar.");
+       }
+   }
+}
+	
+
+
+
+Method
+	Deskripsi
+	Contoh Penggunaan
+	.put(K key, V value)
+	Memasukkan pasangan Kunci (Key) dan Nilai (Value) baru ke dalam Map.
+	map.put("A01", "Harry Potter");
+	.get(Object key)
+	Mengambil Value berdasarkan Key yang diberikan. Mengembalikan null jika Key tidak ada.
+	String judul = map.get("A01");
+	.containsKey(key)
+	Mengecek apakah sebuah Key tertentu sudah terdaftar di dalam Map.
+	if (map.containsKey("A01")) { ... }
+	.remove(Object key)
+	Menghapus pasangan Key dan Value berdasarkan Key-nya.
+	map.remove("A01");
+	.keySet()
+	Mengambil seluruh himpunan Key yang ada di dalam Map (berguna saat melakukan perulangan).
+	for (String kunci : map.keySet()) { ... }
+	.values()
+	Mengambil seluruh kumpulan Value yang ada di dalam Map.
+	for (String nilai : map.values()) { ... }
+	
+
+
+
+Generics <T> (Operator Diamond): Tanda kurung sudut <...> yang ada pada ArrayList<String> atau HashMap<String, String> disebut Generics. Ini berfungsi untuk mengunci atau membatasi tipe data apa saja yang boleh dimasukkan ke dalam keranjang tersebut. Jika Anda menggunakan ArrayList<String>, Java akan menolak jika Anda mencoba memasukkan data Integer ke dalamnya.
+Wrapper Class: Collection Framework (termasuk ArrayList dan HashMap) hanya bisa menyimpan Objek, dan tidak bisa menyimpan tipe data primitif secara langsung (seperti int, double, boolean). Untuk menyimpannya, Anda harus menggunakan versi objek dari tipe data primitif tersebut yang disebut Wrapper Class.
+            * Gunakan Integer untuk menggantikan int. (Contoh: ArrayList<Integer>)
+            * Gunakan Double untuk menggantikan double.
+            * Gunakan Boolean untuk menggantikan boolean.
+
+
+
+
+________________
+
+
+Langkah dan Penjelasan Praktikum
+            1. Buat File java class “KoleksiTidakDitemukanException “
+  
+            2. isi file “KoleksiTidakDitemukanException “
+  
+            3. Throw Exception di construktor Koleksi.java
+  
+            4. Ubah juga di tiga subclass Koleksi
+  
+  
+  
+            5. Import Library di SmartLibrary.java
+  
+            6. Ubah variable daftarKoleksi jadi menggunakan ArrayList dan buat variable dataAnggota menggunakan HashMap
+  
+            7. tambahkan opsi baru, opsi ke empat untuk mengatur anggota
+  
+            8. Taruh semua logika (mulai dari input ke variable pilihan) ke dalam block try
+  
+            9. Ubah cara assignment array dan ganti acessing panjang array menggunakan method ArrayList
+  
+            10. Rombak Method “cariKoleksi”, jadikan method hanya jadi satu
+  
+            11. ubah case 2 menggunakan method ArrayList
+  
+            12. Penggunaan Try, Catch, Finally di case 3
+  
+            13. Case 4
+Buat Tampilan opsi untuk penggguna, dan variable yang menangkap input dengan scanner
+  
+buat tiga pengkondisian untuk setiap opsi
+  
+untuk opsi pertama (Tambah Anggota baru) ambil input npm dan nama, lalu buat anggota dan memasukkannya ke variable dataAnggota
+  
+untuk opsi kedua (cari anggota) mengambil input NPM, memastikan NPM nya ada di dataAnggota dan menampilkan nama anggota
+  
+untuk opsi ketiga (Tampilkan semua anggota), menampilkan jumlah anggota dan melakukan iterasi ke semua dataAnggota dan menampilkan datanya
+  
+________________
+
+
+Tugas
+               1. Ikutilah langkah praktikum yang telah dijelaskan pada modul dan oleh asisten di Pertemuan 9.
+               2. Lanjutkan dan kembangkan projek individu masing-masing dari tugas sebelumnya dengan menerapkan materi Exception Handling (try-catch-finally, throw, throws, dan Custom Exception) serta Collection Framework (ArrayList dan HashMap).
+               3. Ketentuan implementasi kode:
+               1. Exception Handling (try-catch-finally, throw, throws):
+               1. Buat minimal 1 file class Custom Exception baru (turunan dari class Exception) sesuai tema projek masing-masing.
+               2. Gunakan kata kunci throw dan throws untuk validasi input atau pencarian data (misalnya melempar pesan eror saat input kosong/tidak valid atau saat data tidak ditemukan).
+               3. Terapkan blok try-catch untuk menangkap kesalahan (seperti InputMismatchException dan Custom Exception yang telah dibuat) agar program tidak berhenti paksa (crash), serta gunakan blok finally.
+               2. Collection Framework (ArrayList & HashMap):
+               1. ArrayList: Ubah penyimpanan data objek utama yang sebelumnya menggunakan Array biasa menjadi ArrayList bertipe Superclass (gunakan method bawaan seperti .add(), .get(), .size(), atau .isEmpty()).
+               2. HashMap: Tambahkan fitur baru menggunakan HashMap untuk menyimpan data berpasangan Key-Value (misalnya data anggota, pelanggan, atau petugas dengan ID/NPM/Kode unik sebagai Key), yang dilengkapi fitur tambah data (.put()), cari data (.containsKey() & .get()), dan tampilkan semua data.
+               4. Buat dan tampilkan minimal 3–5 data objek pada ArrayList serta minimal 2–3 data pada HashMap di dalam program.
+               5. Tampilan Program (CLI):
+               1. Menu program tetap rapi, interaktif, dan memiliki opsi menu untuk mengelola data HashMap.
+               2. Pastikan pesan error dari blok catch dan keterangan dari blok finally tercetak jelas ke layar (menggunakan System.out.println) saat diuji di terminal.
+               6. Ketentuan Pengumpulan:
+               1. Kumpulkan dokumen laporan yang berisi:
+               1. Screenshot Hasil Running (Full Screen): Bukti program berjalan lancar saat menjalankan fitur ArrayList, fitur HashMap, serta bukti penanganan error (pesan exception tampil di layar saat diberi input salah atau data tidak ditemukan).
+               2. Potongan Kode Penting:
+               * Kode file Custom Exception.
+               * Kode penerapan throw dan throws.
+               * Kode penerapan blok try-catch-finally.
+               * Kode deklarasi serta penggunaan ArrayList dan HashMap.
+               3. Link Repositori GitHub: Lakukan commit dan push dengan pesan: “Tugas Praktikum Modul 9”.
+               7. Dikumpulkan di VClass dan batas waktu: Senin, 2 November 2026 pukul 23:59 WIB.

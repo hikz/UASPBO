@@ -1,0 +1,263 @@
+﻿Modul Pemrograman
+Berorientasi Objek
+S1 Ilmu Komputer
+
+
+Pertemuan 11
+File I/O, Stream, Membaca/Menulis File, Object Serialization, dan Deserialization 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Winata        2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+
+
+Pada pertemuan sebelumnya, kita telah belajar membuat aplikasi dengan fitur yang kompleks menggunakan struktur data memori dinamis seperti ArrayList dan HashMap. Namun, aplikasi kita memiliki kelemahan fatal: data yang disimpan hanya berada di memori RAM komputer (bersifat volatile). Artinya, begitu aplikasi ditutup atau komputer dimatikan, semua data buku dan anggota perpustakaan yang telah kita rekam akan musnah. 
+Pada pertemuan minggu ke-11 ini, kita akan mengatasi masalah tersebut dengan mempelajari File I/O (Input/Output). Mahasiswa akan mempraktikkan bagaimana program Java berinteraksi dengan sistem penyimpanan (seperti Harddisk/SSD) menggunakan konsep aliran data (Stream). Selain sekadar membaca dan menulis teks biasa, modul ini juga akan membahas teknik Object Serialization dan Deserialization. Teknik ini merupakan "sihir" OOP di mana kita bisa membekukan wujud objek secara utuh ke dalam sebuah file, lalu menghidupkannya kembali saat aplikasi dijalankan kembali. 
+
+
+Capaian Pembelajaran
+
+
+1. Menerapkan pengelolaan input/output (File I/O) dalam pengembangan aplikasi berbasis objek.
+2. Menerapkan pengelolaan File I/O dan object serialization untuk menyimpan dan membaca data aplikasi.
+3. Membaca dan menulis file serta melakukan serialization dan deserialization terhadap sekumpulan objek secara terstruktur.
+    Materi Praktikum
+1. Konsep Stream 
+
+Dalam Java, istilah Stream tidak ada hubungannya dengan air mengalir. Stream adalah konsep aliran data (sequence of data). Jika program kita perlu mengirim data ke luar (menulis), ia akan menggunakan Output Stream. Jika program perlu menerima data dari luar (membaca), ia menggunakan Input Stream 
+
+Bayangkan sebuah pipa air. Air di dalam pipa merepresentasikan data (teks, gambar, atau objek). Anda (program Java) bisa menyedot air dari sungai melalui pipa tersebut (Input Stream membaca data), atau Anda bisa menyemprotkan air ke bak mandi (Output Stream menulis data). 
+
+2. File I/O (Input/Output) Teks Dasar 
+
+Ini adalah teknik paling mendasar untuk menulis atau membaca data ke/dari sebuah file eksternal dalam format teks biasa (misalnya file .txt atau .csv). Kita akan menggunakan FileWriter (pipa untuk menulis) dan Scanner (mesin untuk membaca isi file). 
+//Contoh Syntax Menulis File (Write): 
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class TulisTeks {
+   public static void main(String[] args) {
+       // Harus menggunakan blok try-catch karena berpotensi memicu IOException (File gagal dibaca/ditulis)
+       try {
+           // Membuka pipa ke file log_perpus.txt (jika file belum ada, Java akan membuatnya otomatis)
+           FileWriter pipaTulis = new FileWriter("log_perpus.txt");
+           
+           pipaTulis.write("Log Peminjaman Perpustakaan\n");
+           pipaTulis.write("Hari ini: 5 Buku dipinjam.");
+           
+           // Wajib ditutup setelah selesai agar file tersimpan dan tidak rusak!
+           pipaTulis.close(); 
+           System.out.println("Sukses menulis ke dalam file.");
+       } catch (IOException e) {
+           System.out.println("Terjadi kesalahan: " + e.getMessage());
+       }
+   }
+}
+	
+
+
+//Contoh Syntax Membaca File (Read): 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class BacaTeks {
+   public static void main(String[] args) {
+       try {
+           // Menunjuk lokasi file fisik
+           File fileYangDibaca = new File("log_perpus.txt");
+           
+           // Kabel Scanner kini "dicolokkan" ke File, bukan ke System.in (Keyboard)
+           Scanner mesinBaca = new Scanner(fileYangDibaca); 
+           
+           // Membaca file baris demi baris menggunakan while loop
+           while (mesinBaca.hasNextLine()) {
+               String barisTeks = mesinBaca.nextLine();
+               System.out.println(barisTeks);
+           }
+           mesinBaca.close();
+           
+       } catch (FileNotFoundException e) {
+           System.out.println("Gagal: File tidak ditemukan di komputer!");
+       }
+   }
+}
+	
+
+   3. Konsep Object Serialization (Serialisasi)
+
+Menulis dan membaca objek kompleks (seperti Array yang berisi ratusan data BukuCetak) secara manual ke dalam teks akan sangat rumit. Oleh karena itu, Java menyediakan fitur Serialization. Serialisasi adalah proses menerjemahkan wujud sebuah Objek yang sedang hidup di RAM menjadi urutan angka byte (data biner), agar objek tersebut bisa disimpan ("dibekukan") ke dalam sebuah file (umumnya berekstensi .dat atau .ser). 
+Bayangkan merakit sebuah kapal lego (Objek). Untuk menyimpannya secara efisien ke dalam dus (File I/O), Anda membongkar kapal tersebut menjadi balok-balok pipih (proses Serialisasi), mengemasnya, lalu menaruh petunjuk perakitannya di dalam kotak. 
+
+Syarat Mutlak: Agar sebuah Class (misal class Buku) diizinkan untuk di-serialisasi oleh Java, class tersebut WAJIB meng-implements Serializable. Interface ini adalah "antarmuka kosong" (tanpa method) yang hanya bertindak sebagai stempel izin.
+
+
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+
+public class SimpanObjek {
+   public static void main(String[] args) {
+       Buku bukuBaru = new Buku("Harry Potter", "J.K. Rowling", 2001);
+       
+       try {
+           // Pipa luar untuk menunjuk file
+           FileOutputStream fileKeluar = new FileOutputStream("data_buku.dat");
+           // Pipa dalam untuk menerjemahkan objek menjadi byte
+           ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
+           
+           // Proses "Membekukan" (Serialize) objek ke dalam file
+           mesinPembeku.writeObject(bukuBaru);
+           
+           mesinPembeku.close();
+           System.out.println("Objek buku berhasil disimpan ke Harddisk!");
+       } catch (Exception e) {
+           System.out.println("Gagal menyimpan objek: " + e.getMessage());
+       }
+   }
+}
+	      4. Konsep Deserialization (Deserialisasi) 
+
+Ini adalah proses kebalikan dari Serialisasi. Deserialisasi adalah proses membaca urutan data biner dari sebuah file dan merakitnya ("menghidupkannya") kembali menjadi bentuk Objek utuh di memori komputer. 
+
+Proses membuka dus (File I/O) yang berisi balok-balok lego pipih, lalu menyusunnya kembali persis membentuk kapal lego semula sesuai petunjuk (Deserialisasi), sehingga kapal (Objek) tersebut siap dimainkan lagi. 
+
+
+import java.io.FileInputStream;
+import java.io.ObjectInputStream;
+
+public class MuatObjek {
+   public static void main(String[] args) {
+       try {
+           // Pipa luar untuk menyedot file
+           FileInputStream fileMasuk = new FileInputStream("data_buku.dat");
+           // Pipa dalam untuk merakit byte kembali menjadi objek
+           ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
+           
+           // Membangkitkan (Deserialize) data menjadi objek umum, lalu di-casting ke wujud Buku
+           Buku bukuYangDibuka = (Buku) mesinPembangkit.readObject();
+           
+           mesinPembangkit.close();
+           
+           // Pembuktian bahwa objek berhasil dihidupkan (Data utuh)
+           System.out.println("Objek berhasil dimuat!");
+           bukuYangDibuka.tampilkanInfoBuku(); 
+           
+       } catch (Exception e) {
+           System.out.println("Gagal memuat objek: " + e.getMessage());
+       }
+   }
+}
+	
+
+Penjelasan Tambahan (Glossary)
+         * java.io.Serializable: Ini disebut sebagai Marker Interface (Antarmuka Penanda). Tidak ada method wajib yang harus di- override dari interface ini. Fungsinya murni sebagai stempel sertifikasi yang memberi tahu Java Virtual Machine (JVM): "Objek dari Class ini diizinkan untuk di-ekspor atau dibekukan ke dalam sistem komputer". Jika Anda lupa menambahkan implements ini saat mencoba melakukan proses Serialisasi, Java akan marah dan melempar error NotSerializableException.
+Langkah dan Penjelasan Praktikum
+         1. Pada class Anggota, menambahkan implements Serializable beserta variabel serialVersionUID. Ini berfungsi sebagai "izin" resmi agar wujud objek anggota tersebut dapat dibekukan (diserialisasi) dan disimpan secara utuh ke dalam harddisk. 
+  
+
+
+↓
+  
+________________
+         2. Pada class induk Koleksi, kita juga menambahkan implements Serializable. Karena diletakkan di superclass, maka seluruh class turunannya (seperti BukuCetak atau EBook) otomatis ikut memiliki kemampuan untuk disimpan ke file tanpa perlu kita tulis ulang kodenya satu per satu. 
+  
+
+
+↓ 
+  
+________________
+         3. Pada class TransaksiPeminjaman, kita menerapkan fungsi penulisan teks (File I/O Write). Dengan menggunakan FileWriter bermode append (true), program akan mencatat setiap riwayat transaksi yang terjadi ke dalam file teks log_transaksi.txt tanpa menghapus catatan log yang sudah ada sebelumnya.
+  
+
+↓   
+________________
+
+
+         4. Pada class Perpustakaan, kita membuat tiga method baru khusus untuk mengelola file:
+         * simpanDataKeFile(): Melakukan Serialization untuk menyimpan seluruh data koleksi dan anggota yang ada di memori ke dalam file biner .dat.
+         * muatDataDariFile(): Melakukan Deserialization untuk menyedot dan menghidupkan kembali data dari file .dat tersebut ke dalam program.
+         * bacaLogTransaksi(): Menggunakan Scanner untuk membaca dan menampilkan teks dari file log_transaksi.txt ke layar.
+  
+
+↓ 
+  
+
+  
+  
+  
+         5. Pada class SmartLibrary, kita mengintegrasikan fitur-fitur file tadi ke dalam antarmuka menu. Program kini diatur agar otomatis memuat data dari file saat pertama kali dijalankan. Selain itu, ada penambahan menu untuk melihat log transaksi, dan menu keluar diubah agar program otomatis menyimpan data terlebih dahulu sebelum aplikasi benar-benar ditutup. 
+  
+
+↓ 
+  
+
+  
+↓ 
+  
+
+  
+↓ 
+  
+________________
+
+
+Tugas
+
+
+         1. Ikutilah langkah praktikum yang telah dijelaskan pada modul dan oleh asisten di Pertemuan 11.
+         2. Lanjutkan dan kembangkan projek individu masing-masing dari tugas sebelumnya dengan menerapkan materi File I/O (Membaca dan Menulis File Teks), Object Serialization, dan Deserialization.
+         3. Ketentuan implementasi kode:
+         1. File I/O Teks Dasar (FileWriter, File, & Scanner):
+         1. Buat fitur untuk mencatat riwayat/log aktivitas atau transaksi ke dalam file teks (.txt) menggunakan FileWriter (lengkap dengan blok try-catch dan .close()).
+         2. Buat fitur untuk membaca dan menampilkan kembali isi file log (.txt) tersebut ke layar menggunakan File dan Scanner.
+         2. Implementasi Serializable:
+         1. Tambahkan implements Serializable (dari java.io.Serializable) pada class-class objek (seperti Superclass, class entitas pendukung, atau class komponen) agar objeknya dapat disimpan ke dalam file.
+         3. Object Serialization & Deserialization (ObjectOutputStream & ObjectInputStream):
+         1. Serialization (Simpan Data Objek): Buat method untuk menyimpan kumpulan data objek (ArrayList dan/atau HashMap) ke dalam file biner (.dat atau .ser) menggunakan FileOutputStream dan ObjectOutputStream (.writeObject()).
+         2. Deserialization (Muat Data Objek): Buat method untuk memuat kembali data objek dari file (.dat atau .ser) ke dalam program menggunakan FileInputStream dan ObjectInputStream (.readObject()), sehingga data tidak hilang saat program ditutup dan dijalankan kembali.
+         4. Buat dan simpan minimal 3–5 data objek utama serta minimal 1–2 catatan aktivitas/transaksi ke dalam file, lalu buktikan bahwa data berhasil dimuat kembali saat program dijalankan ulang.
+         5. Tampilan Program (CLI):
+         1. Menu program tetap rapi, interaktif, serta memiliki opsi/fitur untuk menyimpan & memuat data objek (Serialization/Deserialization) dan menampilkan isi log file teks (.txt).
+         2. Pastikan pesan status penyimpanan/pemuatan file dan isi pembacaan file tercetak jelas ke layar (menggunakan System.out.println) saat diuji di terminal.
+         6. Ketentuan Pengumpulan:
+         1. Kumpulkan dokumen laporan yang berisi:
+         1. Screenshot Hasil Running (Full Screen): Bukti program berjalan lancar saat menyimpan data (Serialization), menampilkan isi file teks (.txt), serta memuat kembali data (Deserialization) saat program dijalankan ulang, beserta bukti file .txt dan .dat/.ser yang terbentuk di folder projek.
+         2. Potongan Kode Penting:
+         1. Kode class yang menerapkan implements Serializable.
+         2. Kode method menulis dan membaca file teks (FileWriter & Scanner).
+         3. Kode method Object Serialization (ObjectOutputStream).
+         4. Kode method Object Deserialization (ObjectInputStream).
+         3. Link Repositori GitHub: Lakukan commit dan push dengan pesan: “Tugas Praktikum Modul 11”.
+         7. Dikumpulkan di VClass dan batas waktu: Senin, 16 November 2026 pukul 23:59 WIB.

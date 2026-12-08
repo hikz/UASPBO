@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.toko.controller.DashboardController"
+            stylesheets="@app.css">
+    <top>
+        <Label text="Sistem Informasi Toko Komputer" styleClass="app-title" BorderPane.alignment="CENTER_LEFT" />
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Ringkasan"><content><VBox styleClass="page"><Label text="Ringkasan akan dibuat pada tahap UI." /></VBox></content></Tab>
+                <Tab text="Katalog Produk"><content><VBox styleClass="page"><Label text="Katalog produk" /></VBox></content></Tab>
+                <Tab text="POS / Checkout"><content><VBox styleClass="page"><Label text="POS dan checkout" /></VBox></content></Tab>
+                <Tab text="Riwayat"><content><VBox styleClass="page"><Label text="Riwayat transaksi dan stok" /></VBox></content></Tab>
+                <Tab text="Stok"><content><VBox styleClass="page"><Label text="Stok masuk dan penyesuaian" /></VBox></content></Tab>
+                <Tab text="Laporan"><content><VBox styleClass="page"><Label text="Laporan sederhana" /></VBox></content></Tab>
+                <Tab text="Kategori &amp; Pemasok"><content><VBox styleClass="page"><Label text="Kategori dan pemasok" /></VBox></content></Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

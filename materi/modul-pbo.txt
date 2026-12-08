@@ -1,0 +1,1121 @@
+﻿TUNTUNAN PRAKTIKUM
+PEMROGRAMAN BERORIENTASI OBJEK
+COM625205
+
+
+
+
+
+
+
+
+
+
+z
+
+
+
+
+
+
+
+
+Program Studi Ilmu Komputer 
+Jurusan Ilmu Komputer
+Fakultas Matematika dan Ilmu Pengetahuan Alam
+Universitas Lampung
+2026
+________________
+
+
+KATA PENGANTAR
+
+
+Puji syukur ke hadirat Tuhan Yang Maha Esa, karena atas rahmat dan karunia-Nya Tuntunan Praktikum ini dapat disusun dan diselesaikan dengan baik. Tuntunan praktikum ini disusun sebagai panduan bagi mahasiswa dalam melaksanakan kegiatan praktikum sehingga proses pembelajaran dapat berlangsung secara lebih terarah, sistematis, dan efektif.
+
+
+Tuntunan praktikum ini memuat petunjuk pelaksanaan praktikum, tujuan kegiatan, dasar teori singkat, langkah-langkah percobaan, serta tugas atau evaluasi yang bertujuan untuk membantu mahasiswa memahami konsep yang dipelajari secara lebih mendalam melalui kegiatan praktik secara langsung. Dengan adanya tuntunan praktikum ini, diharapkan mahasiswa dapat mengikuti kegiatan praktikum dengan lebih mudah dan memperoleh pengalaman belajar yang optimal.
+
+
+Penulis menyadari bahwa tuntunan praktikum ini masih memiliki kekurangan baik dari segi isi maupun penyajiannya. Oleh karena itu, kritik dan saran yang konstruktif sangat diharapkan demi perbaikan dan penyempurnaan tuntunan praktikum ini di masa yang akan datang.
+
+
+Akhir kata, semoga tuntunan praktikum ini dapat memberikan manfaat bagi mahasiswa, dosen, maupun pihak-pihak lain yang berkepentingan dalam proses pembelajaran.
+
+
+Bandar Lampung, 2026
+Penulis
+________________
+DAFTAR ISI
+KATA PENGANTAR        1
+DAFTAR ISI        2
+Pertemuan [ke]        3
+Tim Penyusun        4
+Pengarah        4
+Penyusun        4
+Gambaran Umum        5
+Capaian Pembelajaran        5
+Materi Praktikum        5
+Pertemuan [ke]        6
+Tim Penyusun        7
+Pengarah        7
+Penyusun        7
+Gambaran Umum        8
+Capaian Pembelajaran        8
+Materi Praktikum        8
+
+
+
+
+
+
+  
+
+Modul Pemrograman Berorientasi Objek
+Ilmu Komputer
+
+
+
+
+
+
+
+
+
+
+Pertemuan 1
+Kontrak Kuliah
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Nata                2417051035
+Gambaran Umum
+Pada materi ini, mahasiswa akan mempelajari dasar-dasar paradigma pemrograman, khususnya perbedaan antara pemrograman prosedural dan Object-Oriented Programming (OOP). Pembahasan akan dimulai dari pengertian dan karakteristik masing-masing paradigma, cara kerja, serta contoh penerapannya dalam pemrograman.
+Selanjutnya, mahasiswa akan memahami konsep dasar OOP, seperti class, object, atribut, dan method, serta bagaimana OOP digunakan untuk membuat program yang lebih terstruktur dan mudah dikembangkan. Materi juga akan membantu mahasiswa memahami kapan pendekatan prosedural atau OOP lebih sesuai digunakan.
+Selain materi teknis, perkuliahan juga mencakup pemahaman kontrak perkuliahan, seperti aturan perkuliahan, sistem penilaian, kehadiran, tugas, dan ketentuan lain yang berlaku selama proses pembelajaran.
+
+
+Capaian Pembelajaran
+1. Mahasiswa mampu menjelaskan pengertian dan perbedaan paradigma pemrograman prosedural dan OOP.
+2. Mahasiswa mampu memahami konsep dasar Object-Oriented Programming (OOP), seperti class, object, atribut, dan method. 
+3. Mahasiswa mampu menentukan pendekatan pemrograman yang sesuai berdasarkan kebutuhan suatu program. 
+4. Mahasiswa mampu memahami dan mengikuti ketentuan serta kontrak perkuliahan yang telah ditetapkan. 
+
+
+________________
+Materi Praktikum
+Pembobotan Nilai 
+1. Pretest/Postest                 15%
+2. Tugas                         30%
+3. Kuis                                 15%
+4. UTP                                20%
+5. UAP                                 20%
+
+
+Peraturan Perkuliahan 
+1. Kehadiran wajib 100% sebagai syarat mengikuti UTP dan UAP. Jika tidak hadir, praktikan wajib membuat video pengganti pertemuan yang tidak dihadiri.
+2. Toleransi keterlambatan yang dilakukan oleh praktikan maksimal 15 menit. Jika keterlambatan lebih dari 15 menit maka presensi dianggap tidak hadir dan wajib membuat video pengganti sesuai dengan pertemuan yang tidak dihadiri. Akan tetapi, praktikan akan tetap diperbolehkan untuk masuk mengikuti pembelajaran.
+3. Jika praktikan tidak dapat mengikuti perkuliahan maka dapat menghubungi asisten dosen kelas masing-masing dengan maksimal 60 menit sebelum kelas dimulai.
+4. Apabila praktikan tidak hadir tanpa keterangan, dan pada pertemuan tersebut terdapat penilaian(post/pre dll), maka praktikan tidak dapat meminta susulan.
+5. Wajib mengenakan pakaian yang sopan(berkerah) dan berperilaku sopan serta tidak ribut selama sesi pembelajaran berlangsung.
+6. Keterlambatan pengumpulan tugas akan dikurangi 10 poin per hari dengan maksimal 3 hari.
+7. Apabila terdeteksi melakukan kecurangan maupun plagiarisme akan mendapatkan sanksi berupa nilai yang diterima hanya 25% dari nilai aslinya.
+Rencana Materi 
+1. Pengenalan OOP dan Java 
+2. Collection Framework 
+3. Class dan Object 
+4. Encapsulation 
+5. Inheritance 
+6. Polymorphism 
+7. Abstract Class dan Interface 
+8. Exception Handling 
+9. JavaFX 
+10. MVC pada JavaFX 
+Tools Pembelajaran 
+1. Netbeans 31 dan JDK 26
+Netbeans + JDK
+                    
+Modul Pemrograman Berorientasi Objek
+Ilmu Komputer
+
+
+
+
+
+
+
+
+
+
+
+
+Pertemuan 2
+Pengenalan JAVA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Ilmu Komputer
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+* Muhaqiqin, S.Kom., M.T.I.
+* Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+* M. Faris Adithya                2417051046
+* Maulana Ramadhan        2417051065
+* Herdi Irawan                2417051040
+* Wisnu Wira Nata                2417051035
+
+
+________________
+
+
+Gambaran Umum
+Pertemuan ini memberikan pemahaman mendasar mengenai bahasa pemrograman Java sebagai fondasi penerapan Object-Oriented Programming (OOP). Pembahasan berfokus pada arsitektur ekosistem Java (JDK, JRE, dan JVM), mekanisme kompilasi berbasis bytecode yang mendukung portabilitas lintas platform (Write Once, Run Anywhere), serta pengenalan lingkungan pengembangan (IDE). Mahasiswa mempelajari struktur dasar program Java, aturan sintaks, konvensi penamaan, dan alur eksekusi aplikasi sederhana melalui demonstrasi dan latihan terpadu untuk mempersiapkan pemahaman sintaks dasar dan logika pemrograman pada pertemuan berikutnya. 
+Capaian Pembelajaran
+1. Mahasiswa mampu menjelaskan pengertian dan karakteristik dasar bahasa pemrograman Java beserta keunggulan portabilitasnya. 
+2. Mahasiswa mampu memahami peran dasar ekosistem Java, seperti JDK, JRE, dan JVM dalam proses kompilasi program. 
+3. Mahasiswa mampu menulis struktur dasar kode program Java sederhana menggunakan class dan main method yang tepat. 
+4. Mahasiswa mampu mengoperasikan lingkungan pengembangan (IDE) untuk mengompilasi dan menjalankan program Java pertama. 
+
+
+
+
+
+
+
+
+
+
+
+
+Materi Praktikum
+Karakteristik Dasar dan Hubungannya dengan OOP
+Java adalah bahasa pemrograman tingkat tinggi yang sepenuhnya berorientasi objek (Object-Oriented Programming). Sintaksis dasar Java mengadopsi gaya keluarga bahasa C, seperti penggunaan kurung kurawal {} untuk mendefinisikan blok kode dan titik koma ; sebagai penutup pernyataan (statement).
+Dalam konteks OOP, Java dirancang agar aman dan terstruktur. Java mengelola memori secara otomatis melalui mekanisme Garbage Collector, yaitu proses pembersihan objek di memori yang sudah tidak digunakan lagi. Hal ini memungkinkan programmer untuk lebih fokus pada perancangan logika class, object, dan fungsionalitas program.
+Arsitektur dan Keunggulan Java
+Keunggulan utama Java adalah sifat portabilitasnya melalui prinsip "Write Once, Run Anywhere" (WORA). Program Java tidak langsung dikompilasi menjadi kode mesin (native machine code) yang terikat pada satu sistem operasi tertentu, melainkan melalui tahapan berikut:
+1. Kode Sumber (.java): File teks berisi kode program yang ditulis oleh programmer.
+2. Bytecode (.class): Hasil kompilasi kode sumber yang bersifat netral terhadap platform.
+3. Java Virtual Machine (JVM): Mesin virtual yang bertugas membaca dan mengeksekusi bytecode ke dalam instruksi mesin sesuai sistem operasi yang digunakan (Windows, Linux, macOS).
+Ekosistem Java (JDK, JRE, dan JVM)
+Untuk mengembangkan dan menjalankan program Java, terdapat tiga komponen utama dalam ekosistemnya:
+* JVM (Java Virtual Machine): Komponen inti yang mengeksekusi bytecode.
+* JRE (Java Runtime Environment): Paket yang berisi JVM beserta pustaka standar (Java API) untuk menjalankan aplikasi Java.
+* JDK (Java Development Kit): Paket lengkap bagi pengembang yang mencakup JRE, compiler (javac), serta berbagai tools untuk membuat program.
+Struktur Dasar Program Java
+  
+
+Setiap program Java dibangun di dalam unit modular yang disebut class. Struktur umum sebuah program Java sederhana terdiri dari:
+1. Deklarasi Package (Opsional): Menentukan struktur folder/ruang lingkup tempat file Java berada untuk mencegah konflik nama.
+  
+
+Baris ini mendeklarasikan bahwa kelas tersebut berada di dalam paket com.contoh.app. Paket berfungsi sebagai ruang nama (namespace) untuk mengorganisasi kelas-kelas terkait secara logis, yang secara konvensi mencerminkan struktur folder com/contoh/app/ pada sistem file. Struktur hierarki ini memudahkan Java Class Loader dalam menemukan dan memuat kelas secara efisien sekaligus mencegah konflik penamaan (naming conflict). Jika deklarasi paket tidak sesuai dengan letak folder fisik filenya, kompilasi akan gagal karena kelas tidak dapat diposisikan dengan benar di dalam hierarki proyek. 
+2. Import Statement: Mengimpor modul atau pustaka tambahan dari Java API jika diperlukan.
+  
+
+Baris ini mengimpor kelas spesifik Scanner dari paket java.util (single-type import). Pernyataan import digunakan agar kelas eksternal dapat diakses langsung tanpa harus menuliskan nama paket lengkapnya (fully qualified name) seperti java.util.Scanner. Selain mengimpor kelas secara spesifik, Java juga memungkinkan penulisan import java.util.*; (wildcard import) untuk mengimpor seluruh kelas yang tersedia di dalam paket java.util sekaligus, sehingga penulisan kode program menjadi jauh lebih ringkas dan mudah dibaca. 
+3. Deklarasi Class: Blok utama program. Nama class utama wajib sama dengan nama file (.java).
+  
+
+Baris ini mendeklarasikan sebuah kelas publik bernama Main. Dalam Java, aturan dasarnya menyatakan bahwa sebuah file sumber (.java) hanya boleh memiliki satu kelas publik, dan nama file fisiknya wajib sama persis dengan nama kelas publik tersebut (yaitu Main.java), termasuk memperhatikan huruf besar dan kecilnya (case-sensitive). Jika nama file tidak cocok dengan nama kelas publik di dalamnya, proses kompilasi akan gagal karena Java Virtual Machine (JVM) mengandalkan keselarasan nama ini untuk memuat dan menemukan titik masuk program. Apabila kelas tidak diberi modifier public (menggunakan default/package-private), nama kelas tidak diwajibkan sama dengan nama file, namun aksesibilitasnya akan terbatas hanya di dalam paket yang sama. 
+
+
+4. Main Method (public static void main(String[] args)): Titik awal (entry point) eksekusi program di mana instruksi logika pertama kali dijalankan.
+  
+
+Baris ini mendefinisikan metode utama (main method) yang berfungsi sebagai titik awal (entry point) eksekusi setiap program aplikasi Java. Bagian-bagian dari deklarasi ini memiliki fungsi spesifik:
+* public: Access modifier yang memungkinkan metode ini dapat diakses dan dieksekusi secara bebas oleh JVM dari mana saja.
+* static: Menandakan bahwa metode ini terikat langsung pada kelas, sehingga JVM dapat menjalankannya tanpa perlu membuat objek (instance) dari kelas Main terlebih dahulu.
+* void: Menunjukkan bahwa metode ini hanya menjalankan sekumpulan instruksi dan tidak mengembalikan nilai apa pun setelah selesai dieksekusi.
+* main: Nama metode standar yang dicari oleh JVM sebagai penanda awal eksekusi program.
+* String[] args: Parameter berupa array of strings yang berfungsi untuk menampung argumen baris perintah (command-line arguments) saat program dijalankan.
+Lingkungan Pengembangan (IDE)
+Pengembangan aplikasi Java umumnya menggunakan Integrated Development Environment (IDE) seperti Apache NetBeans, IntelliJ IDEA, atau VS Code. IDE mempermudah proses penulisan kode, memberikan peringatan sintaks otomatis, serta mengintegrasikan compiler untuk kompilasi dan eksekusi program secara langsung.
+Fun Fact
+Nama "Java" dipilih oleh para pengembang di Sun Microsystems sebagai representasi dari kopi Jawa (Java coffee), salah satu kopi terkemuka di dunia yang sering mereka konsumsi selama proses riset. Sebelum menggunakan nama Java, bahasa pemrograman yang diciptakan oleh `James Gosling ini awalnya dinamai "Oak", terinspirasi dari pohon ek yang tumbuh di depan jendela ruang kerjanya.
+         
+* Proyek "Jakarta": Nama kode awal untuk arsitektur yang sekarang dikenal sebagai Java EE (Enterprise Edition) digunakan untuk membedakannya dari Java SE (Standard Edition). Proyek ini merupakan salah satu inisiatif open-source utama di bawah naungan Oracle.
+* Proyek "Mojokerto": Nama ini digunakan untuk salah satu komponen dalam NetBeans IDE, yang merupakan bagian dari ekosistem pengembangan Java.
+* Proyek "Raffles": Nama untuk framework Java yang menyediakandukungan untuk arsitektur mobile.
+
+Variable
+Tipe Data
+1. Tipe Data Primitif (Basic Building Blocks) 
+Tipe data ini adalah fondasi Java. Mereka menyimpan nilai tunggal dan secara langsung mengelola memori tanpa referensi ke objek.
+Kategori 
+	Tipe 
+Data
+	Ukuran (bits)
+	Keterangan 
+	Contoh
+	Bilangan Bulat
+	byte 
+	8 
+	Tipe data bilangan bulat 
+terkecil.
+	byte b = 10;
+	
+
+	short 
+	16 
+	Digunakan untuk menghemat memori.
+	short s = 200;
+	
+
+	int 
+	32 
+	Tipe data bilangan bulat paling umum.
+	int i = 50000;
+	
+
+	long 
+	64 
+	Digunakan untuk bilangan bulat yang sangat besar. 
+Tambahkan L di akhir angka.
+	long l = 
+12345678901L;
+	Bilangan Desimal
+	float 
+	32 
+	Angka desimal presisi tunggal. Tambahkan F di akhir angka.
+	float f = 3.14f;
+	
+
+	double
+	64 
+	Angka desimal presisi ganda. Tipe data desimal standar.
+	double d = 
+2.718;
+	Karakter 
+	char 
+	16 
+	Menyimpan satu karakter Unicode. Ditulis dalam tanda kutip tunggal.
+	char c = 'A';
+	Boolean 
+	boolean
+	1 
+	Menyimpan nilai true atau false. 
+	boolean 
+isReady = true;
+	
+
+2. Tipe Data Non-Primitif (Complex Structures) 
+Tipe data ini tidak menyimpan nilai secara langsung. Sebaliknya, mereka menyimpan referensi atau alamat memori dari objek. Mereka dibangun dari tipe data primitif dan dapat memiliki properti serta metode. 
+Kategori 
+	Tipe 
+Data
+	Keterangan 
+	Contoh
+	Kelas & 
+Objek
+	String 
+	Menyimpan urutan karakter. 
+Meskipun terlihat primitif, ini adalah kelas khusus.
+	String name = "Java";
+	
+
+	Array 
+Class 
+	Menyimpan koleksi nilai dari tipe data yang sama. 
+Blueprint untuk membuat objek. 
+	int[] numbers = {1, 2, 3}; 
+MyClass obj = new MyClass();
+	
+
+Promosi Tipe Data 
+Promosi tipe data merupakan teknik mengkonversi sebuah nilai dengan tipe data tertentu menjadi sebuah tipe data yang memiliki daya tampung lebih besar. Untuk melakukan teknik ini urutan tipe data yang dapat dipromosikan adalah sebagai berikut : 
+byte -> short -> char -> int -> long -> float -> double 
+Casting Tipe Data 
+Casting tipe data adalah metode konversi nilai dari tipe data dengan daya simpan lebih besar ke lebih kecil. Urutan Narrowing Casting dapat dilihat pada urutan berikut: 
+double -> float -> long -> int -> char -> short -> byte 
+Untuk melakukan casting anda dapat menulis seperti
+ contoh berikut: type variableName = (type) value; 
+Operator
+1. Operator Aritmatika (Mathematical Operators)
+Operator
+	Nama
+	Deskripsi
+	Contoh
+	+
+	Penambahan
+(Addition)
+	Menambah dua nilai.
+	5 + 5
+	-
+	Pengurangan
+(Subtraction)
+	Mengurangi satu nilai dari yang lain.
+	4 - 2
+	*
+	Perkalian
+(Multiplication)
+	Mengalikan dua nilai.
+	5 * 3
+	/
+	Pembagian
+(Division)
+	Membagi satu nilai dengan yang lain.
+	10 / 2
+	%
+	Modulus
+(Remainder)
+	Memberikan sisa dari
+operasi pembagian.
+	10 % 3
+(hasilnya 1)
+	++
+	Increment
+	Menambah nilai variabel sebanyak 1.
+	int i = 5; i++;
+	--
+	Decrement
+	Mengurangi nilai variabel sebanyak 1.
+	int j = 8; j--;
+	
+
+2. Operator Relasional (Relational Operators) 
+Operator-operator ini digunakan untuk membandingkan dua nilai dan selalu menghasilkan nilai boolean (true atau false). 
+
+
+Operator
+	Nama
+	Deskripsi
+	Contoh
+	== 
+	Sama dengan (Equal to) 
+	Memeriksa apakah dua nilai sama.
+	x ==  y
+	!= 
+	Tidak sama dengan (Not equal to)
+	Memeriksa apakah dua nilai tidak sama.
+	x != y
+	> 
+< 
+	Lebih besar dari 
+(Greater than) 
+Lebih kecil dari (Less than)
+	Memeriksa apakah nilai kiri lebih besar dari nilai kanan. 
+Memeriksa apakah nilai kiri lebih kecil dari nilai kanan.
+	a > b 
+a < b
+	>= 
+	Lebih besar dari atau sama dengan (Greater than or equal to)
+	Memeriksa apakah nilai kiri lebih besar dari atau sama dengan nilai kanan.
+	c >= d
+	<= 
+	Lebih kecil dari atau sama dengan (Less 
+than or equal to)
+	Memeriksa apakah nilai kiri lebih kecil dari atau sama dengan nilai kanan.
+	c <= d
+	
+
+3. Operator Logika (Logical Operators)
+Operator-operator ini menggabungkan ekspresi boolean untuk membuat kondisi yang lebih kompleks. 
+
+Operator 
+	Nama 
+	Deskripsi 
+	Contoh
+	&& 
+	AND (Logika AND)
+	Hasilnya true jika dan hanya jika kedua kondisi benar.
+	(age > 18) && 
+(hasId)
+	|| 
+	OR (Logika 
+OR)
+	Hasilnya true jika salah satu dari kondisi benar.
+	(isRaining) || 
+(isCold)
+	!
+	NOT (Logika
+NOT)
+	Membalik hasil dari kondisi.
+	! (isLoggedIn)
+	
+
+4. Operator Penugasan (Assignment Operators)
+Operator-operator ini digunakan untuk memberikan atau menetapkan nilai ke sebuah variabel. 
+
+
+Operator 
+	Nama 
+	Deskripsi 
+	Contoh
+	= 
+	Penugasan 
+Sederhana (Simple Assignment)
+	Menetapkan nilai dari sisi kanan ke variabel di sisi kiri.
+	x = 10;
+	+=
+	Penugasan
+Penambahan
+(Addition Assignment)
+	Menambah nilai ke
+variabel dan
+menetapkan hasilnya.
+	x += 5; (sama
+dengan x = x
++ 5;)
+	-= 
+	Penugasan 
+Pengurangan 
+(Subtraction 
+Assignment)
+	Mengurangi nilai dari variabel dan 
+menetapkan hasilnya.
+	y -= 2; (sama dengan y = y - 2;)
+	*= 
+	Penugasan Perkalian (Multiplication 
+Assignment)
+	Mengalikan variabel dengan nilai dan 
+menetapkan hasilnya.
+	z *= 3; (sama dengan z = z * 3;)
+	/= 
+	Penugasan 
+Pembagian (Division Assignment)
+	Membagi variabel 
+dengan nilai dan 
+menetapkan hasilnya.
+	w /= 4; (sama dengan w = w / 4;)
+	%= 
+	Penugasan Modulus (Modulus Assignment)
+	Menetapkan sisa 
+pembagian ke variabel.
+	v %= 2; (sama dengan v = v % 2;)
+	
+
+
+
+Input dan Output
+1.Input 
+Scanner 
+Scanner adalah sebuah kelas dalam paket java.util yang dirancang untuk memecah input menjadi token menggunakan pola pemisah (delimiter)—secara default, pemisahnya adalah spasi, tab, atau baris baru. Ini membuatnya sangat mudah untuk membaca berbagai tipe data dari sumber seperti konsol atau file, class ini akan banyak kita gunakan di pertemuan praktikum maupun teori. 
+Untuk menggunakan Scanner, Anda perlu melakukan dua langkah: 
+1. Impor Kelas: Bawa alat Scanner ke dalam program Anda dengan baris import java.util.Scanner;. 
+2. Buat Objek: Buat instance dari Scanner yang terhubung ke sumber input, seperti System.in untuk konsol. 
+  
+Metode Scanner untuk Membaca Tipe Data 
+Metode 
+	Deskripsi
+	Contoh Penggunaan
+	.nextInt() 
+	Membaca token berikutnya dari input sebagai int.
+	int angka = 
+scanner.nextInt();
+	.nextLong() 
+	Membaca token berikutnya sebagai long.
+	long angkaBesar = 
+scanner.nextLong();
+	.nextDouble() 
+	Membaca token berikutnya sebagai double.
+	double desimal = 
+scanner.nextDouble();
+	.nextBoolean() 
+	Membaca token berikutnya sebagai boolean (true atau false).
+	boolean status = 
+scanner.nextBoolean();
+	.next() 
+	Membaca token berikutnya (kata tunggal) sebagai String.
+	String kata = 
+scanner.next();
+	.nextLine() 
+	Membaca seluruh baris dari input hingga karakter baris baru.
+	String baris = 
+scanner.nextLine();
+	.hasNext() 
+	Mengembalikan true jika ada token berikutnya dalam input.
+	while (scanner.hasNext()) {...}
+	.hasNextInt() 
+	Mengembalikan true jika token berikutnya adalah int.
+	if (scanner.hasNextInt()) {...}
+	
+
+
+
+Metode Input Lain 
+JOptionPane 
+JOptionPane adalah komponen dari pustaka Java Swing yang berfungsi sebagai antarmuka dialog grafis (Graphical User Interface atau GUI) untuk berinteraksi dengan pengguna. Berbeda dengan Scanner yang berinteraksi melalui konsol, JOptionPane menyediakan jendela dialog pop-up yang terpisah untuk menerima input dan menampilkan output. Hal ini membuatnya ideal untuk aplikasi desktop yang tidak menggunakan antarmuka berbasis teks. Karena merupakan kelas static (nanti akan dipelajari lagi untuk kelas static dan lain lain), JOptionPane dapat dipanggil langsung tanpa perlu membuat instance objek baru, yang menyederhanakan proses pengambilan input dan menampilkan pesan. 
+Fungsi-Fungsi Utama JOptionPane 
+JOptionPane menawarkan serangkaian metode statis yang dapat digunakan untuk berbagai tujuan, dikategorikan berdasarkan jenis interaksi yang dibutuhkan. 
+
+
+
+
+Metode 
+	Deskripsi 
+	Contoh Penggunaan
+	showInputDial og()
+	Digunakan untuk menampilkan 
+jendela dialog 
+yang meminta 
+input dari 
+pengguna. Metode ini mengembalikan String yang 
+dimasukkan oleh pengguna.
+	String nama = 
+JOptionPane.showInputDialog("Masukkan nama:");
+	showMessage Dialog()
+	Berfungsi untuk 
+menampilkan 
+pesan informatif, peringatan, atau kesalahan kepada pengguna. Metode ini tidak 
+mengembalikan nilai.
+	JOptionPane.showMessageDialog (null, "Selamat datang!");
+	showConfirmDi alog()
+	Menampilkan 
+dialog konfirmasi yang biasanya 
+berisi pilihan 
+seperti "Ya," "Tidak," atau "Batal." 
+Berguna untuk 
+mendapatkan 
+persetujuan dari pengguna sebelum melanjutkan 
+tindakan.
+	int konfirmasi = 
+JOptionPane.showConfirmDialog( null, "Lanjutkan?");
+	
+
+showOptionDia log()
+	Opsi paling 
+fleksibel. Metode ini menampilkan 
+dialog yang dapat disesuaikan 
+dengan berbagai pilihan, ikon, dan tombol.
+	Digunakan untuk kustomisasi tingkat lanjut di mana Anda mendefinisikan tombol dan opsi secara manual.
+	
+
+
+
+BufferedReader
+Kelas ini lebih efisien untuk membaca data dari input stream besar (seperti file) karena menggunakan buffer. Namun, ia hanya membaca teks per baris, dan Anda harus mengkonversi tipe data secara manual. 
+
+
+
+
+
+
+
+
+2.Output 
+Ada tiga metode utama untuk mencetak output di Java, yang semuanya
+berada di bawah objek System.out.
+1. System.out.println(): Metode ini mencetak teks yang diberikan dan
+secara otomatis menambahkan baris baru setelahnya. Ini adalah
+metode yang paling umum dan sederhana untuk mencetak satu
+baris penuh.
+2. System.out.print(): Metode ini mencetak teks tanpa menambahkan
+baris baru di akhir. Output berikutnya akan dicetak di baris yang
+sama.
+3. System.out.printf(): Ini adalah metode yang paling kuat dan
+fleksibel karena memungkinkan Anda untuk memformat output
+dengan presisi tinggi. Ini sangat berguna ketika Anda perlu
+menyelaraskan teks, membulatkan angka, atau menambahkan
+Padding.
+
+
+Tabel Format Specifier printf
+Menggunakan printf untuk Pemformatan
+printf bekerja dengan menggunakan format specifier yang bertindak
+sebagai placeholder dalam string Anda. Setiap specifier dimulai dengan
+tanda % dan diikuti oleh karakter yang menentukan tipe data yang akan
+Diformat. Di bawah ini adalah tabel yang merangkum beberapa format specifier yang paling penting.
+
+
+Tabel Format Specifier printf
+
+
+Specifi er
+	Tipe 
+Data
+	Deskripsi 
+	Contoh 
+Penggunaan
+	Contoh Hasil
+	%s 
+	String 
+	Memformat argumen sebagai string.
+	printf("%s", 
+"hello");
+	hello
+	%d
+	Integer
+	Memformat argumen sebagai bilangan bulat desimal.
+	printf("%d", 123); 
+	123
+	%f
+	Floating -Point
+	Memformat argumen sebagai bilangan bulat desimal.
+	printf("%f", 12.34); 
+	12.340000
+	%c
+	Karakter
+	Memformat argumen sebagai karakter
+	printf("%c", ‘A’); 
+	A
+	%b 
+	Boolean 
+	Memformat argumen sebagai boolean.
+	printf("%b", true); 
+	true
+	%n 
+	Baris 
+Baru
+	Menambahkan karakter baris baru.
+	printf("Nama: 
+%s%n", "Budi");
+	Nama: 
+Budi
+	Pemformatan Lanjutan(Advanced Formatting)
+Untuk mencapai hasil seperti yang Anda lihat di contoh-contoh yang lebih kompleks, Anda dapat menambahkan flag dan width di antara % dan karakter tipe. 
+
+
+Sintaks 
+	Deskripsi 
+	Contoh 
+	
+
+	%- 
+	Justifikasi Kiri: Mengisi spasi kosong di sisi kanan.
+	printf("%-10s", 
+"text");
+	
+
+	%<width>s 
+	Lebar Minimum: Menentukan lebar minimum field.
+	printf("%10s", 
+"text");
+	
+
+	%0<width>d 
+	Zero Padding: Mengisi dengan angka nol di depan. 
+	printf("%05d", 88);
+	00088 
+	%.<precisi on>f 
+	Presisi Desimal: Mengatur jumlah digit setelah koma. 
+	printf("%.2f", 3.14159); 
+	3.14 
+	
+
+Array
+Array adalah sebuah container yang menyimpan sejumlah nilai dari satu jenis tipe data. Panjang array ditetapkan saat array dibuat. Setelah pembuatan, panjangnya tetap. 
+  
+
+Setiap item dalam array disebut elemen, dan setiap elemen diakses dengan indeks numeriknya. Seperti yang ditunjukkan pada ilustrasi sebelumnya, penomoran dimulai dengan 0. Elemen ke-9, misalnya, akan diakses pada indeks 
+Array Satu Dimensi 
+  
+
+Array Multidimensi 
+  
+
+
+
+
+
+        
+Control Flow
+
+
+Struktur kontrol dalam Java adalah fondasi logis yang mengatur alur eksekusi program dengan presisi. Elemen-elemen ini, yang mencakup percabangan seperti if-else dan switch, serta perulangan seperti for, while, dan do-while, memungkinkan developer untuk mendikte urutan dan kondisi di mana blok-blok kode akan dijalankan. Dengan memanfaatkan struktur ini, sebuah program dapat membuat keputusan dinamis, mengeksekusi tugas secara berulang, dan merespons berbagai masukan atau status internal, sehingga menghasilkan aplikasi yang fungsional dan efisien.
+Percabangan
+If ... else
+Adalah sebuah pernyataan jika kondisi benar maka jalankan blok kode yang ada, jika tidak maka lakukan ini. Percabangan ini dibagi menjadi 3 bentuk yaitu :
+1. If :
+Blok kode singkat yang mengecek apakah kondisi terpenuhi dan tidak akan terjadi apa apa jika tidak terpenuhi.
+  
+
+Cara bacanya : “Jika kondisi terpenuhi, maka jalankan blok kode ini”
+   2. If else
+Blok kode if dengan tambahan jika kondisi tidak terpenuhi program diberikan sebuah instruksi.
+  
+
+Cara bacanya : “Jika kondisi terpenuhi, maka jalankan blok kode ini. Jika kondisi tidak terpenuhi, maka lakukan ini”
+   3. If else if
+Mirip seperti if else, if else if adalah percabangan if dengan tambahan kondisi setelah kondisi pertama dinilai salah
+  
+
+Cara bacanya : “Jika kondisi ini terpenuhi, maka jalankan blok kode ini, jika kondisi tidak terpenuhi maka cek kondisi berikutnya, jika kondisi terpenuhi maka jalankan blok kode selanjutnya, jika tidak ...”
+Switch Case
+Disediakan sebuah kondisi, program akan menjalankan kode dengan nilai yang sama dengan nilai yang memenuhi kondisi dari statement.
+  
+
+Cara baca : “Diberikan sebuah nilai, lalu ada nilai sekian, jika benar maka jalankan blok kode, lanjutkan ke kasus selanjutnya (jika tidak dilakukan break)”
+Pernyataan Branching
+Branching adalah pernyataan kontrol yang dapat membantu dalam mengatur alur program. Branching biasa digunakan bersamaan dengan percabangan, looping, dan fungsi. Terdapat tiga jenis branching yang ada di Java, yaitu :
+      1. Break, merupakan pernyataan untuk memotong alur program yang sedang berjalan. Misalnya pada sebuah looping, atau switch. Hal ini dilakukan agar program mengeksekusi blok yang tidak perlu.
+      2. Continue, merupakan pernyataan untuk melanjutkan alur program ke langkah berikutnya dan melewati blok program yang ada di bawahnya.
+      3. Return, digunakan untuk menghentikan eksekusi suatu fungsi dengan atau tanpa mengembalikan suatu nilai.
+Perulangan(Loop)
+For loops
+Ada perulangan terukur yang menggunakan sebuah kondisi dan biasanya sebuah penghitung untuk menghentikan loop sehingga tidak melakukan infinite looping
+  
+
+For loops dibagi 4 bagian sesuai urutan eksekusi, nilai counter, kondisi, blok kode dan operasi aritmatika. Jadi, program akan mengambil nilai counter terlebih dahulu lalu akan dibandingkan dengan kondisi, jika bernilai false maka loop berhenti, jika bernilai true maka menjalankan blok kode lalu melakukan operasi aritmatika, dalam kasus ini increment +1.
+While loops
+Adalah loop tanpa menggunakan penghitung, dan akan menjalankan blok program selama kondisi terpenuhi sehingga rentang terkena infinite looping
+  
+
+Do While loops
+Mirip seperti while loops, bedanya do while mengeksekusi programnya sekali dulu lalu melakukan cek kondisi, melanjutkan jika true, berhenti jika false.
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Praktikum
+
+
+1. Buat Project Baru. 
+Tekan Label File -> Tekan New Project. Atau gunakan Shortcut Ctrl+Shift+N
+  
+
+________________
+
+
+2. Pilih template project:  Java Application
+Tekan Kiri pada Label Java with Maven -> Java Application-> Next
+  
+________________
+
+3. Isi Detail Project
+Ubah nama projek sesuai nama aplikasi kalian.
+pilih lokasi untuk menyimpan file-file projek sesuai preferensi kalian (misal di `D:/JavaPB`).
+Setelah itu kalian bisa langsung klik finish
+  
+
+
+
+________________
+
+
+3. Import Scanner
+Masukkan Import `java.util.Scanner` di bagian  atas file (di bawah Package). 
+Di dalam Constructor main, Tambahkan kode : `Scanner scanner = new Scanner(System.in);
+
+
+import java.util.Scanner; Memanggil alat bawaan Java bernama Scanner agar kita bisa membaca ketikan dari keyboard 
+public class SmartLibrary {: Nama utama program (nama class) yang wajib sama persis dengan nama file aslinya (SmartLibrary.java). 
+public static void main(String[] args) { : Gerbang utama atau titik awal program mulai dijalankan oleh komputer 
+Scanner scanner = new Scanner(System.in); : Menyalakan alat Scanner dengan nama scanner untuk bersiap menerima inputan teks atau angka dari keyboard. 
+  
+
+
+
+
+
+4. Membuat Array
+Tambahkan kode : `String[] daftarBuku = new String [10];dibawah  kode : `Scanner scanner = new Scanner(System.in);`
+`String[] daftarBuku = new String[10];`: Membuat sebuah wadah atau array bernama daftarBuku yang bertipe teks (String) dan sanggup menampung maksimal 10 buah nama buku. `    
+________________
+
+
+5. Membuat Variable:
+      * `int jumlahBuku = 0;`: sebagai penghitung jumlah buku yang ada di array dafterBuku, sekaligus sebagai acuan index akhir array untuk memasukkan data baru
+      * `Boolean isRunning = true;`: digunakan sebagai flag/penanda berhenti di while loop. isRunning akan bernilai false ketika user ingin keluar dari sistem/memberhentikan loop.
+  
+________________
+
+6. Output / System.out.print
+Buat ucapan pembuka menggunakan sistem output sepertib System.out.println, yang akan pertama kali muncul saat program dijalankan sebagai kata sambutan untuk user.   
+________________
+7. Pengulangan while
+Buat while loop yang Pengkondisiannya berisi variable isRunning sebelumnya. Lalu di dalam Blok Kode while loop, tuliskan kode daftar opsi yang bisa user pilih dan lakukan. Seperti contoh di bawah blok kode while loop berisi pilihan untuk Tambah Buku, Lihat Daftar Buku, dan Keluar
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8. Penggunaan Scanner
+Sekarang tambahkan: Buat kode untuk membaca input angka dari pengguna dan membersihkan sisa buffer dengan menuliskan int pilihan = scanner.nextInt(); untuk membaca pilihan menu, serta scanner.nextLine(); untuk membersihkan sisa enter agar input teks berikutnya tidak terlewat.
+
+
+  
+________________
+
+9. Penggunaan Switch Case
+Buat Switch Case dengan Arguments nya adalah variable pilihan. Buat case sebanyak opsi yang kamu berikan di awal (sebagai contoh karena saya memberikan 3 opsi, maka akan ada 3 case) + satu default, sebagai handling jika user memasukkan sesuatu yang bukan termasuk opsi. Dan jangan lupa berikan  break sebelum beralih ke case berikutnya.
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10. Pengisian array
+Sekarang tambahkan: Buat kode di dalam case 1: untuk mengecek apakah kapasitas array masih tersedia menggunakan if (jumlahBuku < daftarBuku.length). Jika ya, minta input judul buku baru dengan scanner.nextLine(), masukkan ke daftarBuku[jumlahBuku], lalu naikkan nilai jumlahBuku++. Jika sudah penuh, tampilkan pesan bahwa rak buku penuh lewat bagian else.
+
+
+
+
+  
+________________
+
+11. Penggunaan for loop untuk pengaksesan tiap-tiap element array
+Case 2 (menampilkan semua daftar buku), buat pengkondisian if else yang mengecek apakah ada buku yang tersimpan dengan cara mengecek variable jumlahBuku apakah sama dengan 0 (`if (jumlahBuku ==0)`), jika iya maka tampilkan pesan “tidak ada buku”.
+Dan jika ada minimal satu buku di array (masuk ke dalam kondisi else), maka akan menjalankan for loop (`for (int i= 0; i < jumlahBuku; i++)`) yang akan looping setiap isi dari array daftarBuku, dan menampilkan isi dari array, yaitu nama buku-bukunya (`System.out.printf(“%d. Judul: %s%n”, (i+1), daftarBuku[i]);`)
+  
+________________
+
+12.  Pemberhentian while loop
+Sekarang tambahkan: Buat kode di dalam case 3: untuk mengubah nilai isRunning = false; agar program berhenti dan tampilkan pesan penutup, serta tambahkan default: untuk menangani pilihan yang tidak valid dengan menampilkan pesan kesalahan, lalu tutup dengan scanner.close(); di luar perulangan untuk mengakhiri penggunaan input.
+
+
+  
+
+
+
+             
+Modul Pemrograman Berorientasi Objek
+S1 Ilmu Komputer
+
+
+
+
+
+
+
+
+
+
+
+
+Pertemuan 3
+ Class, Object, Field, Method, Constructor, dan Object Instantiation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Disusun Oleh:
+Asisten Dosen Pemrograman Berorientasi Objek
+Jurusan Ilmu Komputer Universitas Lampung
+Tim Penyusun
+Pengarah
+      * Muhaqiqin, S.Kom., M.T.I.
+      * Agung Pambudi, S.Kom. M.Kom.
+
+
+Penyusun
+      * M. Faris Adithya                2417051046
+      * Maulana Ramadhan        2417051065
+      * Herdi Irawan                2417051040
+      * Wisnu Wira Nata                2417051035
+
+
+
+
+________________
+
+
+Gambaran Umum
+Pada pertemuan minggu ke-3 ini, kita akan beralih dari konsep dasar dan struktur kontrol pemrograman menuju inti dari paradigma Pemrograman Berorientasi Objek (OOP). Mahasiswa akan diperkenalkan pada fondasi utama pembentuk program berbasis objek, yaitu Class sebagai cetak biru (blueprint) dan Object sebagai wujud nyatanya. Selain itu, modul ini akan membahas elemen-elemen di dalam class seperti Field untuk menyimpan status data, Method untuk mendefinisikan perilaku, serta Constructor yang berfungsi sebagai langkah awal saat melakukan proses Object Instantiation (pembuatan objek). Pemahaman materi ini menjadi krusial sebagai jembatan untuk memahami konsep OOP tingkat lanjut pada minggu-minggu berikutnya.
+ 
+
+
+Capaian Pembelajaran
+      1. Mahasiswa mampu menjelaskan konsep, prinsip, karakteristik, dan paradigma Pemrograman Berbasis Objek serta membedakannya dengan paradigma pemrograman prosedural.
+      2. Mahasiswa mampu memodelkan permasalahan sederhana ke dalam bentuk objek dengan merancang class, mendefinisikan field dan method, membuat constructor, serta melakukan instansiasi objek.
+      3. Mahasiswa mampu memahami dan mengimplementasikan konsep class, object, field, method, dan constructor dalam Java.
+      4. Mahasiswa mampu membuat class dan object serta mendefinisikan field, method, dan constructor untuk membangun program sederhana. 
+________________
+    Materi Praktikum
+         1. Class
+Dalam Pemrograman Berorientasi Objek, Class adalah sebuah cetak biru (blueprint) atau cetakan yang digunakan untuk menciptakan objek. Class mendefinisikan karakteristik (data) dan perilaku (fungsi) apa saja yang nantinya akan dimiliki oleh objek yang dibuat dari class tersebut.
+public class Mahasiswa {
+   // Isi class: field, constructor, dan method
+}
+	            2. Field (Atribut) 
+Field (juga sering disebut properti atau atribut) adalah variabel yang dideklarasikan di dalam sebuah class. Field digunakan untuk menyimpan status, karakteristik, atau data dari sebuah objek. 
+public class Mahasiswa {
+   // Mendefinisikan field
+   String nama;
+   String npm;
+   double ipk;
+}
+	            3. Method (Tingkah Laku) 
+Method adalah sekumpulan blok kode instruksi (fungsi) yang didefinisikan di dalam class untuk melakukan operasi atau tugas tertentu. Method merepresentasikan perilaku (behavior) dari objek, misalnya objek Mahasiswa dapat melakukan aksi belajar() atau tampilkanData().
+public class Mahasiswa {
+   String nama;
+   String npm;
+
+   // Mendefinisikan method
+   public void belajar() {
+       System.out.println(nama + " sedang belajar PBO.");
+   }
+
+   public void tampilkanData() {
+       System.out.println("Nama: " + nama);
+       System.out.println("NPM: " + npm);
+   }
+}
+	            4. Constructor 
+Constructor adalah method khusus yang dieksekusi secara otomatis ketika sebuah objek pertama kali dibuat (di-instansiasi). Aturan wajib dari constructor adalah: 
+            1. Namanya wajib sama persis dengan nama Class. 
+            2. Tidak memiliki nilai kembalian (return type), bahkan tidak boleh menggunakan kata kunci void. 
+Constructor umumnya digunakan untuk memberikan nilai awal (inisialisasi) pada field ketika objek dibuat. 
+public class Mahasiswa {
+   String nama;
+   String npm;
+
+   // Membuat Constructor
+   public Mahasiswa(String namaMahasiswa, String npmMahasiswa) {
+       nama = namaMahasiswa;
+       npm = npmMahasiswa;
+   }
+}
+	            5. Object dan Object Instantiation 
+Object adalah wujud nyata (instance) dari sebuah class. Jika class adalah cetak biru rumah, maka object adalah rumah fisiknya yang sudah dibangun. 
+Object Instantiation adalah proses pembuatan objek tersebut. Di dalam bahasa Java, kita menggunakan kata kunci new untuk melakukan instansiasi objek sekaligus memanggil constructor dari class tersebut. 
+public class Main {
+   public static void main(String[] args) {
+       // Melakukan Object Instantiation menggunakan keyword 'new'
+       Mahasiswa mhs1 = new Mahasiswa("Budi Santoso", "2417051001");
+       Mahasiswa mhs2 = new Mahasiswa("Siti Aminah", "2417051002");
+
+       // Memanggil method dari objek yang telah dibuat
+       mhs1.tampilkanData();
+       mhs1.belajar();
+
+       System.out.println(); // baris kosong
+
+       mhs2.tampilkanData();
+       mhs2.belajar();
+   }
+}
+	
+Langkah Praktikum :
