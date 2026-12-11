@@ -18,8 +18,8 @@ Urutan ini disusun agar setiap tugas kuliah meninggalkan artefak yang bisa dipak
 | 3. Hierarki pergerakan | `PergerakanStok` abstract + `StokAwal`, `StokMasuk`, `PenjualanStok`, `PenyesuaianStok`; `PenyesuaianStok` mengimplementasikan `DapatDihitung` dan `DapatDitampilkan`; demo `instanceof` di model/test. | Inheritance, `super`, overriding, polymorphism, abstract, interface, `instanceof`. |
 | 4. `TokoModel` | Daftar `ArrayList`, indeks `HashMap`, overloading `cariProduk`/`tambahStok`, custom exception, daftar read-only. | Encapsulation, collections, exception, overloading, relasi aggregation/association. |
 | 5. Penyimpanan | `simpanKeFile`/`muatDariFile` dengan serialization; log teks dengan `FileWriter`/`Scanner`; `serialVersionUID`; kebijakan gagal simpan. | File I/O, serialization, `try-catch-finally`, `throw`/`throws`. |
-| 6. Scene 1 dan MVC | `DashboardView.fxml`, `DashboardController`, `MainApp` menyuntikkan `TokoModel`; sidebar + tab; 4 layout; beberapa control dan event. | JavaFX dasar, FXML, event, dependency injection, MVC. |
-| 7. Scene 2 dan form | `FormProdukView.fxml` + `FormProdukController`; validasi presence/format/bisnis; 3 Alert + `TextInputDialog`. | Form input, `@FXML`, `initialize()`, validasi, error handling, dialog. |
+| 6. Login, dashboard, dan MVC | `LoginView.fxml` + `LoginController`; `DashboardView.fxml` + `DashboardController`; `MainApp` menyuntikkan `AkunOperator` dan `TokoModel` ke controller terkait. | JavaFX dasar, FXML, event, dependency injection, MVC. |
+| 7. Scene form produk | `FormProdukView.fxml` + `FormProdukController`; validasi presence/format/bisnis; 3 Alert + `TextInputDialog`. | Form input, `@FXML`, `initialize()`, validasi, error handling, dialog. |
 | 8. Operasi toko | POS/checkout, stok masuk/penyesuaian, riwayat + struk, laporan sederhana; semua memanggil `TokoModel`. | Event handling, collection, exception, relasi object, MVC. |
 | 9. Kualitas dan demo | `TokoModelTest`, tabel uji UI, Javadoc, README, data contoh, commit per modul, skrip demo. | Testing, refactoring, dokumentasi, code review. |
 
@@ -40,7 +40,7 @@ Pemetaan ini disusun setelah membaca 14 dokumen di [`materi/`](../materi/README.
 | 9. Exception, custom exception, `try-catch-finally`, `ArrayList`, `HashMap` | Empat custom exception; `try-catch` di controller; `finally` saat menutup stream; `ArrayList` untuk daftar; `HashMap` untuk indeks SKU dan penjualan. |
 | 10. Association, aggregation, composition | `Penjualan` composition dengan `ItemPenjualan`; `TokoModel` aggregation daftar; checkout association dengan `ItemKeranjang`. |
 | 11. File I/O, stream, serialization/deserialization | `ObjectOutputStream`/`ObjectInputStream` untuk `data/toko-komputer.dat`; `FileWriter`/`Scanner` untuk `data/log-transaksi.txt`; `Serializable` + `serialVersionUID`. |
-| 13. JavaFX: Stage, Scene, layout, controls, event, FXML | Dua scene, `BorderPane`/`VBox`/`HBox`/`GridPane`, `TableView`/`ComboBox`/`DatePicker`, `ActionEvent`/`KeyEvent`/`MouseEvent`/`WindowEvent`. |
+| 13. JavaFX: Stage, Scene, layout, controls, event, FXML | Scene login, dashboard, dan form produk, `BorderPane`/`VBox`/`HBox`/`GridPane`, `PasswordField`/`TableView`/`ComboBox`/`DatePicker`, `ActionEvent`/`KeyEvent`/`MouseEvent`/`WindowEvent`. |
 | 14. Form, event parameter, validasi, error, Alert/Dialog | Form produk dan checkout; `@FXML`/`initialize`; tiga jenis validasi; tiga Alert + `TextInputDialog`; `getSource`/`getCode`/`getClickCount`. |
 | 15. Separation of concerns, MVC, code quality, testing, dokumentasi | Paket `model`/`view`/`controller`; model bebas `javafx.*`; controller bebas File I/O; dependency injection; unit test; Javadoc; README. |
 
@@ -61,7 +61,7 @@ Pemetaan ini disusun setelah membaca 14 dokumen di [`materi/`](../materi/README.
 | `ArrayList` + `HashMap` | `TokoModel` | Daftar dan pencarian SKU cepat. |
 | Composition, aggregation, association | `Penjualan`, `TokoModel`, `checkout` | Struk tetap ada setelah produk diubah. |
 | File teks + serialization | `.dat` dan `.txt` | Data dan log masih ada setelah restart. |
-| 2 Scene, 4 layout, 4 controls, 3 event | FXML + controller | Perpindahan Dashboard ↔ Form Produk. |
+| Minimal 2 Scene, 4 layout, 4 controls, 3 event | FXML + controller | Perpindahan Login → Dashboard ↔ Form Produk. |
 | Form FXML + `@FXML`/`initialize` | `FormProdukView.fxml` | Form terbuka dan tersimpan. |
 | 3 validasi + 3 Alert + 1 Dialog | Form/checkout/stok | Uji input kosong, angka salah, stok kurang. |
 | MVC + dependency injection | Paket dan `MainApp` | Model yang sama dipakai semua controller. |
@@ -69,6 +69,8 @@ Pemetaan ini disusun setelah membaca 14 dokumen di [`materi/`](../materi/README.
 | Git/GitHub | Repo dan commit | Riwayat commit per modul. |
 
 ## Skenario uji penerimaan demonstrasi
+
+Sebelum mencoba fitur toko, buka aplikasi dan pastikan kolom kosong serta kredensial salah menampilkan pesan di login. Masuk dengan akun demo untuk membuka dashboard.
 
 1. Tambahkan kategori dan pemasok, lalu buat produk dengan SKU unik. Produk muncul di katalog.
 2. Coba simpan SKU duplikat, harga negatif, dan form wajib kosong; aplikasi menolak dengan Alert `WARNING` dan tidak menyimpan.

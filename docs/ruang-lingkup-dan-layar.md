@@ -32,13 +32,13 @@ Palet warna yang dipilih menjadi acuan seluruh layar, form, tabel, tombol, dialo
 - Sediakan tampilan fokus keyboard yang jelas, status hover/disabled, dan pesan validasi dekat dengan field terkait. Jangan menyampaikan status hanya lewat warna.
 - Saat implementasi, definisikan warna sebagai token CSS JavaFX terpusat, bukan menyalin kode hex berbeda-beda di setiap FXML.
 
-## Navigasi: dua scene, tab, dan dialog
+## Navigasi login, tab, dan dialog
 
-Rancangan tidak memakai sembilan layar penuh. Semua fungsi utama berada dalam **satu Scene dashboard** dengan tab, ditambah **satu Scene form produk**, dan beberapa dialog. Ini memenuhi tuntutan minimal dua Scene dalam satu Stage tanpa menambah risiko navigasi.
+Operator masuk melalui **Scene login** dengan satu akun demo lokal. Fungsi toko tersedia di **Scene dashboard** dengan tab, **Scene form produk**, dan beberapa dialog. Ketiga Scene memakai satu Stage.
 
 ```mermaid
 flowchart TD
-    S1["Scene 1 — DashboardView.fxml<br/>BorderPane + sidebar + TabPane"]
+    L["LoginView.fxml"] -->|Kredensial benar| S1["DashboardView.fxml<br/>BorderPane + sidebar + TabPane"]
     S1 --> T1["Tab Ringkasan"]
     S1 --> T2["Tab Katalog Produk"]
     S1 --> T3["Tab POS / Checkout"]
@@ -46,7 +46,7 @@ flowchart TD
     S1 --> T5["Tab Stok"]
     S1 --> T6["Tab Laporan"]
     S1 --> T7["Tab Kategori & Pemasok"]
-    T2 --> S2["Scene 2 — FormProdukView.fxml<br/>tambah/ubah produk"]
+    T2 --> S2["FormProdukView.fxml<br/>tambah/ubah produk"]
     S2 --> S1
     T3 --> D1["Dialog Struk"]
     T4 --> D1
@@ -56,10 +56,11 @@ flowchart TD
     T1 --> T3
 ```
 
-- **Scene 1** memakai `BorderPane`: `top` untuk header (`HBox`), `left` untuk sidebar (`VBox`), `center` untuk `TabPane`. Tombol sidebar memilih tab yang sesuai.
-- **Scene 2** memakai `VBox` berisi `GridPane` form dan `HBox` tombol Simpan/Batal. Dibuka dari tab Katalog dan kembali ke Scene 1 setelah simpan/batal.
+- **Login** memakai `BorderPane` dan `VBox` dengan `TextField`, `PasswordField`, serta pesan validasi di dekat kolom input. Dashboard terbuka setelah kredensial benar.
+- **Dashboard** memakai `BorderPane`: `top` untuk header (`HBox`), `left` untuk sidebar (`VBox`), `center` untuk `TabPane`. Tombol sidebar memilih tab yang sesuai.
+- **Form Produk** memakai `VBox` berisi `GridPane` form dan `HBox` tombol Simpan/Batal. Dibuka dari tab Katalog dan kembali ke dashboard setelah simpan/batal.
 - **Dialog** dipakai untuk struk, konfirmasi, dan input alasan. Dialog bukan scene tambahan.
-- Stage yang sama dipakai untuk kedua scene; perpindahan scene dilakukan `MainApp`/controller dengan menyimpan `Stage` referensi.
+- `MainApp` menangani pergantian Scene pada Stage yang sama.
 
 ## Fungsi per area
 
@@ -67,7 +68,7 @@ flowchart TD
 |---|---|---|---|
 | **Ringkasan** | Penjualan hari ini, jumlah produk, stok menipis, transaksi terbaru. | Pintasan ke Katalog, POS, atau Laporan. | Tab berisi `HBox` kartu ringkasan dan `TableView` transaksi terbaru. |
 | **Katalog Produk** | SKU, nama, kategori, harga, stok; pencarian dan filter kategori. | Cari/filter, tambah, edit, nonaktifkan. | `TableView` + `TextField` pencarian + `ComboBox` filter + tombol. |
-| **Form Produk** | SKU, nama, kategori, pemasok, harga, stok awal, stok minimum, aktif. | Validasi, simpan, batal. | Scene 2: `GridPane` + `TextField`/`ComboBox`/`CheckBox` + `HBox` tombol. |
+| **Form Produk** | SKU, nama, kategori, pemasok, harga, stok awal, stok minimum, aktif. | Validasi, simpan, batal. | `GridPane` + `TextField`/`ComboBox`/`CheckBox` + `HBox` tombol. |
 | **Kategori & Pemasok** | Daftar kategori dan pemasok. | Tambah/ubah; cegah hapus jika masih dipakai produk. | Dua `TableView` dalam `HBox` atau `SplitPane`. |
 | **POS / Checkout** | Pencarian produk, stok, keranjang, kuantitas, subtotal, total, uang tunai, kembalian. | Tambah/hapus item, ubah kuantitas, checkout. | `TableView` keranjang + `TextField` uang + tombol; `Spinner`/`TextField` kuantitas. |
 | **Riwayat Penjualan** | Nomor, tanggal, total, jumlah item; filter tanggal dan pencarian nomor. | Buka detail/struk. | `TableView` + `DatePicker` + `TextField`. |
@@ -79,11 +80,11 @@ flowchart TD
 
 | Tuntutan materi | Pemenuhan dalam rancangan |
 |---|---|
-| Minimal 2 Scene dalam 1 Stage | `DashboardView.fxml` dan `FormProdukView.fxml`, keduanya pada `Stage` utama. |
+| Minimal 2 Scene dalam 1 Stage | `LoginView.fxml`, `DashboardView.fxml`, dan `FormProdukView.fxml` pada `Stage` utama. |
 | 3–4 layout | `BorderPane` (root dashboard), `VBox` (sidebar dan form), `HBox` (header/toolbar/tombol), `GridPane` (form produk dan form checkout). |
 | Minimal 4 controls | `Label`, `TextField`, `ComboBox`, `Button`, `TableView`, `DatePicker`, `TextArea`, `CheckBox`, `Spinner`, `TabPane`. |
 | 2–3 jenis event | `ActionEvent` (tombol simpan/checkout), `KeyEvent` (Enter di pencarian, `Ctrl+S`), `MouseEvent` (double-click baris tabel), `WindowEvent` (konfirmasi saat jendela ditutup). |
-| FXML + controller | Dua FXML dengan `fx:controller`, `fx:id`, dan `onAction`; controller memakai `@FXML` dan `initialize()`. |
+| FXML + controller | FXML layar dengan `fx:controller`, `fx:id`, dan `onAction`; controller memakai `@FXML` dan `initialize()` sesuai kebutuhan. |
 | Integrasi dengan model/data | `MainApp` menyuntikkan `TokoModel` ke controller; tabel membaca daftar read-only; data contoh 3–5 produk. |
 | Form input 4–5 jenis | `TextField`, `ComboBox`, `CheckBox`, `Spinner`/`TextField` angka, `DatePicker`, `TextArea` (alasan). |
 | 3 jenis validasi | Presence (wajib isi), format/range (angka, non-negatif), aturan bisnis (SKU unik, stok cukup, uang cukup). |
@@ -93,6 +94,7 @@ flowchart TD
 
 ### Konfigurasi FXML
 
+- `LoginView.fxml` memakai `LoginController` dan meneruskan aksi Masuk ke `#masuk`.
 - `DashboardView.fxml`: root `BorderPane` dengan `fx:controller="com.toko.controller.DashboardController"`. Sidebar berisi tombol dengan `onAction="#tampilkanTab"`; `TabPane` memiliki `fx:id="tabUtama"`.
 - `FormProdukView.fxml`: root `VBox` dengan `fx:controller="com.toko.controller.FormProdukController"`. Field memiliki `fx:id`; tombol memakai `onAction="#simpan"` dan `onAction="#batal"`.
 - Controller memakai `@FXML private TextField txtSku;` dan `@FXML public void initialize() { ... }`. `initialize()` hanya menyiapkan kolom, pilihan, dan event; `setModel(TokoModel)` dipanggil `MainApp` setelah `load()` untuk mengisi data.
@@ -110,4 +112,4 @@ flowchart TD
 
 ## Di luar cakupan demonstrasi awal
 
-Tidak ada autentikasi/role, banyak kasir serentak, database relasional, modul pembelian penuh, garansi/nomor seri, retur, maupun laporan akuntansi. Fitur tersebut memerlukan aturan tambahan dan tidak diperlukan untuk mendemonstrasikan materi inti.
+Pengelolaan akun dan peran, banyak kasir serentak, database relasional, modul pembelian penuh, garansi/nomor seri, retur, dan laporan akuntansi berada di luar cakupan.

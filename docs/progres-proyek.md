@@ -4,13 +4,14 @@ Dokumen ini adalah catatan serah-terima untuk pengembang atau AI yang melanjutka
 
 ## Posisi saat ini
 
-- **Status:** tahap 1 — kerangka proyek sudah dibuat; belum diverifikasi dengan build/run.
+- **Status:** Aplikasi membuka login operator sebelum dashboard. Katalog Produk dan Form Produk berfungsi melalui model dalam memori. Kompilasi dan smoke test JavaFX lulus.
 - **Bukti yang tersedia:** README rancangan, dokumen ruang lingkup, arsitektur, alur proses, rencana pengerjaan, analisis materi, salinan materi kuliah, Maven project, Java skeleton, dan FXML placeholder.
-- **Belum ada:** implementasi aturan bisnis, penyimpanan aplikasi, UI fungsional, serta unit test yang memeriksa perilaku nyata.
+- **Sudah berfungsi:** login dengan satu akun demo lokal, pencarian dan filter katalog, tambah, ubah, serta nonaktifkan produk. Form memakai kategori dan pemasok demo.
+- **Belum terintegrasi:** penyimpanan file, pencatatan pergerakan stok awal, pengelolaan kategori/pemasok, POS, riwayat, dan laporan.
 - **Versi lingkungan:** JDK 21 dan Maven 3.9.12 tersedia. Kerangka sementara memakai Java 21/JavaFX 21.0.7; dokumen awal menyebut JDK 26, jadi versi bisa dinaikkan setelah JDK 26 tersedia.
 - **Keputusan yang sudah disepakati:** aplikasi desktop JavaFX; penyimpanan lokal tanpa database menggunakan serialisasi Java dan log teks; operasi bisnis berada di `TokoModel`; riwayat stok ditampilkan dengan polymorphism; `PenyesuaianStok` mengimplementasikan dua interface; kegagalan simpan memulihkan snapshot memori dan memakai berkas sementara.
 - **Arah desain visual:** `#001524` Ink Black, `#15616D` Stormy Teal, `#FFECD1` Papaya Whip, `#FF7D00` Vivid Tangerine, dan `#78290F` Brandy. Aturan penggunaan dan kontras ada di [Ruang Lingkup dan Rancangan Layar](ruang-lingkup-dan-layar.md#aturan-desain-visual).
-- **Tahap aktif berikutnya:** Tahap 1 — siapkan proyek Maven/JavaFX dan aplikasi kosong yang bisa dijalankan.
+- **Tahap aktif berikutnya:** integrasikan model katalog dengan pencatatan stok dan penyimpanan bersama. Lakukan pemeriksaan tampilan di jendela aplikasi.
 
 ## Checklist kondisi saat ini
 
@@ -21,10 +22,13 @@ Dokumen ini adalah catatan serah-terima untuk pengembang atau AI yang melanjutka
 - [x] Rekomendasi revisi rollback, interface, dan polymorphism sudah diterapkan pada dokumen terkait.
 - [x] Palet warna dan aturan konsistensi desain UI sudah didokumentasikan.
 - [x] Struktur proyek Maven/JavaFX, file Java skeleton, FXML placeholder, stylesheet, dan test placeholder dibuat.
-- [ ] Build dan tampilan awal JavaFX diverifikasi.
+- [x] Kompilasi Java dan pemuatan FXML katalog/form diverifikasi.
+- [x] Login awal dan validasi kredensial diverifikasi melalui smoke test JavaFX.
+- [ ] Tampilan awal dan navigasi di jendela JavaFX diverifikasi secara manual.
 - [ ] Model domain dan aturan bisnis diimplementasikan.
 - [ ] Penyimpanan serialisasi dan log teks diimplementasikan.
-- [ ] FXML, controller, dan alur UI diimplementasikan.
+- [x] FXML dan controller Katalog Produk serta Form Produk diimplementasikan.
+- [ ] FXML, controller, dan alur UI bagian lainnya diimplementasikan.
 - [ ] Unit test model dijalankan dan lulus.
 - [ ] Skenario penerimaan manual, README implementasi, dan demo diselesaikan.
 
@@ -100,3 +104,5 @@ Unit test berfokus pada model dan aturan bisnis, bukan tampilan JavaFX. Nama cla
 | Tanggal | Perubahan | Pemeriksaan | Tahap berikutnya |
 |---|---|---|---|
 | 8 Desember 2026 | Kerangka Maven/JavaFX, paket Java, FXML placeholder, stylesheet palet, dan test placeholder dibuat. Belum ada logika bisnis. | `mvn -DskipTests package` dicoba, tetapi Maven gagal membuat cache plugin di `C:\Users\Hype AMD\.m2` (Access denied); build belum terverifikasi. Unit test tidak dijalankan. | Selesaikan build/run smoke check, lalu mulai model dasar (Tahap 2). |
+| 11 Desember 2026 | Tambah, ubah, nonaktifkan, cari, dan filter produk melalui dua halaman. Kedua controller memakai satu `TokoModel`. | `javac --release 21` lulus. Smoke test JavaFX memuat FXML dan menguji form serta katalog tanpa membuka jendela. | Integrasikan pencatatan stok awal dan penyimpanan lokal. |
+| 11 Desember 2026 | Tambahkan login awal sesuai permintaan. `MainApp` memuat `LoginView.fxml`, menyuntikkan satu `AkunOperator` demo ke `LoginController`, dan membuka dashboard pada Stage yang sama setelah login berhasil. Gaya login memakai `app.css`. README, rancangan layar, arsitektur, dan rencana pengerjaan mencatat login lokal satu operator. | `javac --release 21` dan smoke test JavaFX lulus untuk kolom kosong, nama pengguna dan kata sandi yang salah, login berhasil, serta navigasi dashboard–form produk. | Integrasikan pencatatan stok awal dan penyimpanan lokal. |

@@ -32,3 +32,36 @@
     -fx-background-color: -teal;
     -fx-text-fill: -paper;
 }
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+.validation-message {
+    -fx-text-fill: -brandy;
+}
+
+.login-form {
+    -fx-padding: 28;
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: derive(-paper, -12%);
+    -fx-border-radius: 12;
+}
+
+.login-form .text-field,
+.login-form .button {
+    -fx-min-height: 38;
+}
+
+.login-form .text-field:focused,
+.login-form .button:focused {
+    -fx-border-color: -teal;
+    -fx-border-radius: 4;
+}
+
+.login-form .primary-button:hover {
+    -fx-background-color: derive(-accent, 14%);
+}

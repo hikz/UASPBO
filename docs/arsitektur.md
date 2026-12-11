@@ -295,6 +295,8 @@ Semua exception diturunkan dari `Exception` (checked) agar controller wajib mena
 
 ## Alur MVC dan dependency injection
 
+`MainApp` memuat `LoginView.fxml` saat aplikasi dibuka dan menyuntikkan `AkunOperator` ke `LoginController`. Model akun memeriksa kredensial. Setelah login berhasil, `MainApp` membuka dashboard dan membuat satu `TokoModel` untuk alur toko.
+
 ```text
 MainApp
   ├─ new TokoModel()
@@ -338,7 +340,7 @@ Controller menampilkan Alert `ERROR` dan tidak menampilkan struk/sukses. Penggan
 
 ## Batasan yang disengaja
 
-- Satu pengguna, satu komputer; tanpa login, jaringan, atau database.
+- Satu akun operator demo lokal pada satu komputer. Kredensial demo ditentukan di `MainApp`. Jaringan, basis data, dan pengelolaan akun berada di luar cakupan.
 - Serialisasi satu berkas; bukan pengganti database.
 - Tidak ada retur, pembayaran elektronik, barcode, atau cetak perangkat keras.
 - Tidak ada versioning berkas atau migrasi data.

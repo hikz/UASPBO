@@ -4,7 +4,7 @@ Dokumen ini berisi rancangan aplikasi desktop **Sistem Informasi Penjualan dan I
 
 ## Mulai membaca
 
-1. [Ruang lingkup dan rancangan layar](docs/ruang-lingkup-dan-layar.md) — fitur, dua scene + tab, dialog, dan pemetaan tuntutan JavaFX.
+1. [Ruang lingkup dan rancangan layar](docs/ruang-lingkup-dan-layar.md) — fitur, login, navigasi tab, dialog, dan pemetaan tuntutan JavaFX.
 2. [Arsitektur dan model domain](docs/arsitektur.md) — hierarki `PergerakanStok`, `TokoModel`, MVC, dependency injection, dan penyimpanan.
 3. [Alur proses](docs/alur-proses.md) — checkout, stok, riwayat, validasi, exception, dan log.
 4. [Rencana pengerjaan](docs/rencana-pengerjaan.md) — urutan implementasi, pemetaan materi, dan checklist tuntutan tugas.
@@ -15,17 +15,17 @@ Dokumen ini berisi rancangan aplikasi desktop **Sistem Informasi Penjualan dan I
 
 ## Kerangka aplikasi
 
-Struktur awal Maven/JavaFX sudah dibuat. Jalankan dengan JDK 21 dan Maven:
+Di VS Code, buka folder proyek yang berisi pom.xml, lalu pilih **Jalankan UASPBO** di Run and Debug. Di IDE lain, impor proyek Maven dan jalankan kelas com.toko.Launcher. Dari terminal dengan JDK 21 atau lebih baru dan Maven, gunakan:
 
 ```bash
 mvn javafx:run
 ```
 
-Kerangka ini belum mengimplementasikan aturan bisnis. Versi build sementara mengikuti JDK 21 yang tersedia di lingkungan kerja; dokumen perkuliahan tetap menyebut JDK 26 sebagai alat yang digunakan di kelas. Versi Java/JavaFX dapat dinaikkan bersama saat JDK 26 tersedia.
+Masuk dengan akun demo `operator` dan kata sandi `toko-demo`. Setelah dashboard terbuka, pilih tab **Katalog Produk**, lalu **Tambah produk**. Form memakai pilihan kategori dan pemasok demo. Kamu dapat mencari, mengubah, dan menonaktifkan produk. Data produk tersedia selama aplikasi terbuka. Build menargetkan Java 21 dan JavaFX 21.0.7. Dokumen perkuliahan memakai JDK 26 sebagai acuan kelas.
 
 ## Asumsi rancangan
 
-- Aplikasi dipakai oleh satu operator pada satu komputer; tidak ada login, jaringan, database, atau integrasi pembayaran.
+- Aplikasi dipakai oleh satu operator pada satu komputer dengan akun demo lokal. Jaringan, database, dan integrasi pembayaran berada di luar cakupan.
 - Antarmuka berupa aplikasi desktop JavaFX dengan FXML dan controller.
 - Alat: NetBeans 31, JDK 26, dan JavaFX SDK 26. Build memakai Maven agar dependensi JavaFX mudah dijalankan; proyek tetap bisa dibuka di NetBeans.
 - Penyimpanan memakai Java File I/O: satu berkas serialisasi untuk data dan satu berkas teks untuk log.
@@ -43,7 +43,7 @@ Kerangka ini belum mengimplementasikan aturan bisnis. Versi build sementara meng
 | Collection | `ArrayList` untuk daftar; `HashMap` untuk indeks SKU dan ID penjualan. |
 | Relasi object | Composition `Penjualan`–`ItemPenjualan`, aggregation `TokoModel`, association saat checkout. |
 | File I/O | Serialization `ObjectOutputStream`/`ObjectInputStream` + log teks `FileWriter`/`Scanner`. |
-| JavaFX | Dua scene, empat layout, FXML, `@FXML`, `initialize()`, event, validasi, Alert/Dialog. |
+| JavaFX | Scene login, dashboard, dan form produk, empat layout, FXML, `@FXML`, `initialize()`, event, validasi, Alert/Dialog. |
 | MVC | Paket `model`/`view`/`controller`; model bebas `javafx.*`; controller bebas File I/O; dependency injection. |
 | Kualitas | Unit test model, tabel uji UI, Javadoc, README, dan riwayat Git. |
 
