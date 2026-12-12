@@ -1,5 +1,5 @@
 package com.toko.model;
 
-/** TODO: item sementara untuk proses checkout. */
-public class ItemKeranjang {
+/** Pilihan produk dan kuantitas sebelum checkout. */
+public record ItemKeranjang(String produkId, int kuantitas) {
 }

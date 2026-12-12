@@ -1,5 +1,6 @@
 package com.toko.model;
 
-/** TODO: kontrak ringkasan yang dapat ditampilkan. */
+/** Kontrak untuk menampilkan ringkasan. */
 public interface DapatDitampilkan {
+    String teksRingkasan();
 }

@@ -13,7 +13,7 @@ Dokumen ini berisi rancangan aplikasi desktop **Sistem Informasi Penjualan dan I
 7. [Progres proyek dan checklist](docs/progres-proyek.md) — status terkini, urutan tahap implementasi, serta rencana unit test untuk serah-terima.
 8. [Aturan desain visual](docs/ruang-lingkup-dan-layar.md#aturan-desain-visual) — palet warna dan aturan UI.
 
-## Kerangka aplikasi
+## Menjalankan aplikasi
 
 Di VS Code, buka folder proyek yang berisi pom.xml, lalu pilih **Jalankan UASPBO** di Run and Debug. Di IDE lain, impor proyek Maven dan jalankan kelas com.toko.Launcher. Dari terminal dengan JDK 21 atau lebih baru dan Maven, gunakan:
 
@@ -21,7 +21,11 @@ Di VS Code, buka folder proyek yang berisi pom.xml, lalu pilih **Jalankan UASPBO
 mvn javafx:run
 ```
 
-Masuk dengan akun demo `operator` dan kata sandi `toko-demo`. Setelah dashboard terbuka, pilih tab **Katalog Produk**, lalu **Tambah produk**. Form memakai pilihan kategori dan pemasok demo. Kamu dapat mencari, mengubah, dan menonaktifkan produk. Data produk tersedia selama aplikasi terbuka. Build menargetkan Java 21 dan JavaFX 21.0.7. Dokumen perkuliahan memakai JDK 26 sebagai acuan kelas.
+Masuk dengan akun demo `operator` dan kata sandi `toko-demo`. Kelola pilihan form produk di tab **Kategori & Pemasok**, lalu buat produk dengan stok awal di **Katalog Produk**. Catat stok masuk atau koreksi di tab **Stok**.
+
+Untuk penjualan, pilih barang di **POS / Checkout**, masukkan jumlah dan uang tunai dalam Rupiah tanpa pemisah, lalu pilih **Bayar dan simpan**. Struk muncul setelah transaksi tersimpan. Data toko dimuat kembali dari `data/toko-komputer.dat` dan aktivitas dicatat di `data/log-transaksi.txt`.
+
+Build menargetkan Java 21 dan JavaFX 21.0.7. Dokumen perkuliahan memakai JDK 26 sebagai acuan kelas.
 
 ## Asumsi rancangan
 

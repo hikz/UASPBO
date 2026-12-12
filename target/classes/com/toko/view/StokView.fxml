@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.toko.controller.StokController" styleClass="page">
+    <Label text="Stok" styleClass="page-title" />
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Produk" />
+        <ComboBox fx:id="pilihanProduk" accessibleText="Produk" promptText="Pilih produk"
+                  maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+        <Label fx:id="stokSaatIni" text="Stok saat ini: —" />
+    </HBox>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Jenis" />
+        <ComboBox fx:id="pilihanJenis" accessibleText="Jenis pergerakan" />
+        <Label fx:id="labelJumlah" text="Jumlah" />
+        <TextField fx:id="jumlah" accessibleText="Jumlah perubahan stok" prefColumnCount="12" />
+        <Button text="Simpan perubahan" onAction="#simpan" styleClass="primary-button" />
+    </HBox>
+    <HBox fx:id="barisCatatan" spacing="12" alignment="CENTER_LEFT">
+        <Label text="Catatan" />
+        <TextField fx:id="catatan" accessibleText="Catatan" promptText="Opsional, misalnya nama pemasok"
+                   HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <Label text="Riwayat pergerakan" />
+    <TableView fx:id="tabel" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="kolomWaktu" text="Waktu" prefWidth="145" />
+            <TableColumn fx:id="kolomSku" text="SKU" prefWidth="110" />
+            <TableColumn fx:id="kolomJenis" text="Jenis" prefWidth="145" />
+            <TableColumn fx:id="kolomPerubahan" text="Perubahan" prefWidth="95" />
+            <TableColumn fx:id="kolomSebelum" text="Sebelum" prefWidth="75" />
+            <TableColumn fx:id="kolomSesudah" text="Sesudah" prefWidth="75" />
+            <TableColumn fx:id="kolomAlasan" text="Alasan" prefWidth="165" />
+        </columns>
+    </TableView>
+</VBox>

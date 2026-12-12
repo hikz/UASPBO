@@ -6,6 +6,7 @@ import com.toko.model.TokoModel;
 import com.toko.model.exception.DataTidakValidException;
 import com.toko.model.exception.ProdukTidakDitemukanException;
 import com.toko.util.Format;
+import java.io.IOException;
 import java.util.function.Consumer;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyLongWrapper;
@@ -39,6 +40,7 @@ public class KatalogController {
 
     private TokoModel model;
     private Consumer<Produk> bukaForm;
+    private Runnable setelahPerubahan;
 
     @FXML
     private void initialize() {
@@ -72,9 +74,10 @@ public class KatalogController {
         });
     }
 
-    public void setModel(TokoModel model, Consumer<Produk> bukaForm) {
+    public void setModel(TokoModel model, Consumer<Produk> bukaForm, Runnable setelahPerubahan) {
         this.model = model;
         this.bukaForm = bukaForm;
+        this.setelahPerubahan = setelahPerubahan;
         filterKategori.getItems().setAll(model.getDaftarKategori());
         pencarian.textProperty().addListener((obs, lama, baru) -> muatUlang());
         filterKategori.valueProperty().addListener((obs, lama, baru) -> muatUlang());
@@ -87,6 +90,17 @@ public class KatalogController {
                 .filter(produk -> kategori == null || kategori.getId().equals(produk.getKategoriId()))
                 .toList());
         tabel.sort();
+    }
+
+    public void muatUlangKategori() {
+        if (filterKategori.getItems().equals(model.getDaftarKategori())) {
+            return;
+        }
+        Kategori terpilih = filterKategori.getValue();
+        filterKategori.getItems().setAll(model.getDaftarKategori());
+        filterKategori.setValue(terpilih == null ? null : filterKategori.getItems().stream()
+                .filter(kategori -> kategori.getId().equals(terpilih.getId()))
+                .findFirst().orElse(null));
     }
 
     private String namaKategori(Produk produk) {
@@ -130,11 +144,20 @@ public class KatalogController {
         }
         try {
             model.nonaktifkanProduk(produk.getId());
-            muatUlang();
+            setelahPerubahan.run();
+            if (model.getPeringatanLog() != null) {
+                tampilkanPesan(Alert.AlertType.WARNING, model.getPeringatanLog());
+            }
         } catch (DataTidakValidException | ProdukTidakDitemukanException exception) {
-            Alert pesan = new Alert(Alert.AlertType.WARNING, exception.getMessage());
-            pesan.initOwner(tabel.getScene().getWindow());
-            pesan.showAndWait();
+            tampilkanPesan(Alert.AlertType.WARNING, exception.getMessage());
+        } catch (IOException exception) {
+            tampilkanPesan(Alert.AlertType.ERROR, "Produk gagal dinonaktifkan. Perubahan dibatalkan.");
         }
+    }
+
+    private void tampilkanPesan(Alert.AlertType tipe, String teks) {
+        Alert pesan = new Alert(tipe, teks);
+        pesan.initOwner(tabel.getScene().getWindow());
+        pesan.showAndWait();
     }
 }

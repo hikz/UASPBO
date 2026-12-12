@@ -50,9 +50,17 @@ public class MainApp extends Application {
                         new Kategori("penyimpanan", "Penyimpanan")),
                 List.of(new Pemasok("pemasok-1", "Pemasok Demo A"),
                         new Pemasok("pemasok-2", "Pemasok Demo B")));
+        try {
+            model.muatDariFile();
+        } catch (IOException exception) {
+            tampilkanKesalahan(stage,
+                    "Data toko gagal dibaca. Periksa data/toko-komputer.dat sebelum mencoba masuk lagi.");
+            return;
+        }
+
         DashboardController controller = loader.getController();
         Runnable kembali = () -> {
-            controller.muatUlangKatalog();
+            controller.muatUlangData();
             stage.setScene(dashboard);
         };
         controller.setModel(model, produk -> bukaForm(stage, model, produk, kembali));

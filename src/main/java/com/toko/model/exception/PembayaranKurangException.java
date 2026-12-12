@@ -1,6 +1,6 @@
 package com.toko.model.exception;
 
-/** TODO: exception ketika uang pembayaran kurang. */
+/** Pembayaran tunai tidak mencapai total transaksi. */
 public class PembayaranKurangException extends Exception {
     public PembayaranKurangException(String message) { super(message); }
 }

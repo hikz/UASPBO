@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.toko.controller.PosController" styleClass="page">
+    <Label text="POS / Checkout" styleClass="page-title" />
+    <SplitPane dividerPositions="0.48" VBox.vgrow="ALWAYS">
+        <VBox spacing="8">
+            <Label text="Produk" />
+            <TextField fx:id="pencarian" promptText="Cari SKU atau nama produk" accessibleText="Cari produk" />
+            <TableView fx:id="tabelProduk" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="skuProduk" text="SKU" prefWidth="78" />
+                    <TableColumn fx:id="namaProduk" text="Nama" prefWidth="130" />
+                    <TableColumn fx:id="hargaProduk" text="Harga" prefWidth="103" sortable="false" />
+                    <TableColumn fx:id="stokProduk" text="Stok" prefWidth="58" />
+                </columns>
+            </TableView>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Jumlah" />
+                <TextField fx:id="jumlah" accessibleText="Jumlah" text="1" prefColumnCount="4" onAction="#tambahItem" />
+                <Button fx:id="tambahItem" text="Tambah ke keranjang" onAction="#tambahItem" styleClass="secondary-button" />
+            </HBox>
+        </VBox>
+        <VBox spacing="8">
+            <Label text="Keranjang" />
+            <TableView fx:id="tabelKeranjang" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="namaItem" text="Produk" prefWidth="130" />
+                    <TableColumn fx:id="jumlahItem" text="Jumlah" prefWidth="65" />
+                    <TableColumn fx:id="hargaItem" text="Harga" prefWidth="92" sortable="false" />
+                    <TableColumn fx:id="subtotalItem" text="Subtotal" prefWidth="105" sortable="false" />
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button fx:id="ubahJumlah" text="Ubah jumlah" onAction="#ubahJumlah" />
+                <Button fx:id="hapusItem" text="Hapus item" onAction="#hapusItem" />
+            </HBox>
+        </VBox>
+    </SplitPane>
+    <Label fx:id="pesanKeranjang" wrapText="true" styleClass="validation-message" />
+    <GridPane hgap="12" vgap="8" alignment="CENTER_RIGHT">
+        <Label text="Total" GridPane.rowIndex="0" />
+        <Label fx:id="labelTotal" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Uang tunai" GridPane.rowIndex="1" />
+        <TextField fx:id="tunai" accessibleText="Uang tunai" promptText="Rupiah tanpa pemisah"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="Kembalian" GridPane.rowIndex="2" />
+        <Label fx:id="labelKembalian" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Button fx:id="tombolCheckout" text="Bayar dan simpan" onAction="#checkout" styleClass="primary-button"
+                GridPane.columnIndex="2" GridPane.rowIndex="1" />
+    </GridPane>
+</VBox>

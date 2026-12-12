@@ -18,11 +18,11 @@
             <tabs>
                 <Tab text="Ringkasan"><content><VBox styleClass="page"><Label text="Ringkasan akan dibuat pada tahap UI." /></VBox></content></Tab>
                 <Tab text="Katalog Produk"><content><fx:include fx:id="katalog" source="KatalogView.fxml" /></content></Tab>
-                <Tab text="POS / Checkout"><content><VBox styleClass="page"><Label text="POS dan checkout" /></VBox></content></Tab>
+                <Tab text="POS / Checkout"><content><fx:include fx:id="pos" source="PosView.fxml" /></content></Tab>
                 <Tab text="Riwayat"><content><VBox styleClass="page"><Label text="Riwayat transaksi dan stok" /></VBox></content></Tab>
-                <Tab text="Stok"><content><VBox styleClass="page"><Label text="Stok masuk dan penyesuaian" /></VBox></content></Tab>
+                <Tab text="Stok"><content><fx:include fx:id="stok" source="StokView.fxml" /></content></Tab>
                 <Tab text="Laporan"><content><VBox styleClass="page"><Label text="Laporan sederhana" /></VBox></content></Tab>
-                <Tab text="Kategori &amp; Pemasok"><content><VBox styleClass="page"><Label text="Kategori dan pemasok" /></VBox></content></Tab>
+                <Tab text="Kategori &amp; Pemasok"><content><fx:include fx:id="referensi" source="ReferensiView.fxml" /></content></Tab>
             </tabs>
         </TabPane>
     </center>

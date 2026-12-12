@@ -8,14 +8,21 @@ public final class Pemasok implements Serializable {
 
     private final String id;
     private final String nama;
+    private final String kontak;
 
     public Pemasok(String id, String nama) {
+        this(id, nama, "");
+    }
+
+    public Pemasok(String id, String nama, String kontak) {
         this.id = id;
         this.nama = nama;
+        this.kontak = kontak;
     }
 
     public String getId() { return id; }
     public String getNama() { return nama; }
+    public String getKontak() { return kontak == null ? "" : kontak; }
 
     @Override
     public String toString() { return nama; }

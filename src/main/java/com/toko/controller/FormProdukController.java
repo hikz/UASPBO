@@ -6,7 +6,9 @@ import com.toko.model.Produk;
 import com.toko.model.TokoModel;
 import com.toko.model.exception.DataTidakValidException;
 import com.toko.model.exception.ProdukTidakDitemukanException;
+import java.io.IOException;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -78,12 +80,23 @@ public class FormProdukController {
                 model.ubahProduk(produk.getId(), sku.getText(), nama.getText(), kategoriId,
                         pemasokId, hargaJual, minimum, aktif.isSelected());
             }
+            if (model.getPeringatanLog() != null) {
+                tampilkanPesan(Alert.AlertType.WARNING, model.getPeringatanLog());
+            }
             kembali.run();
         } catch (NumberFormatException exception) {
             pesanValidasi.setText("Isi harga dan stok dengan bilangan bulat tanpa pemisah ribuan.");
         } catch (DataTidakValidException | ProdukTidakDitemukanException exception) {
             pesanValidasi.setText(exception.getMessage());
+        } catch (IOException exception) {
+            tampilkanPesan(Alert.AlertType.ERROR, "Produk gagal disimpan. Perubahan dibatalkan.");
         }
+    }
+
+    private void tampilkanPesan(Alert.AlertType tipe, String teks) {
+        Alert pesan = new Alert(tipe, teks);
+        pesan.initOwner(sku.getScene().getWindow());
+        pesan.showAndWait();
     }
 
     @FXML

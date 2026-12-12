@@ -4,14 +4,14 @@ Dokumen ini adalah catatan serah-terima untuk pengembang atau AI yang melanjutka
 
 ## Posisi saat ini
 
-- **Status:** Aplikasi membuka login operator sebelum dashboard. Katalog Produk dan Form Produk berfungsi melalui model dalam memori. Kompilasi dan smoke test JavaFX lulus.
+- **Status:** Katalog, stok, kategori/pemasok, dan POS memakai satu model dengan penyimpanan lokal. Kompilasi dan smoke test JavaFX lulus.
 - **Bukti yang tersedia:** README rancangan, dokumen ruang lingkup, arsitektur, alur proses, rencana pengerjaan, analisis materi, salinan materi kuliah, Maven project, Java skeleton, dan FXML placeholder.
-- **Sudah berfungsi:** login dengan satu akun demo lokal, pencarian dan filter katalog, tambah, ubah, serta nonaktifkan produk. Form memakai kategori dan pemasok demo.
-- **Belum terintegrasi:** penyimpanan file, pencatatan pergerakan stok awal, pengelolaan kategori/pemasok, POS, riwayat, dan laporan.
+- **Sudah berfungsi:** login operator demo, pengelolaan katalog, stok dan riwayat pergerakan, tambah/ubah/hapus kategori dan pemasok, serta checkout tunai dengan struk. Referensi yang dipakai produk dilindungi dari penghapusan. Data dimuat saat membuka dashboard dan log aktivitas ditulis setelah data tersimpan.
+- **Belum terintegrasi:** tab riwayat transaksi untuk membuka ulang struk, ringkasan dashboard, dan laporan.
 - **Versi lingkungan:** JDK 21 dan Maven 3.9.12 tersedia. Kerangka sementara memakai Java 21/JavaFX 21.0.7; dokumen awal menyebut JDK 26, jadi versi bisa dinaikkan setelah JDK 26 tersedia.
 - **Keputusan yang sudah disepakati:** aplikasi desktop JavaFX; penyimpanan lokal tanpa database menggunakan serialisasi Java dan log teks; operasi bisnis berada di `TokoModel`; riwayat stok ditampilkan dengan polymorphism; `PenyesuaianStok` mengimplementasikan dua interface; kegagalan simpan memulihkan snapshot memori dan memakai berkas sementara.
 - **Arah desain visual:** `#001524` Ink Black, `#15616D` Stormy Teal, `#FFECD1` Papaya Whip, `#FF7D00` Vivid Tangerine, dan `#78290F` Brandy. Aturan penggunaan dan kontras ada di [Ruang Lingkup dan Rancangan Layar](ruang-lingkup-dan-layar.md#aturan-desain-visual).
-- **Tahap aktif berikutnya:** integrasikan model katalog dengan pencatatan stok dan penyimpanan bersama. Lakukan pemeriksaan tampilan di jendela aplikasi.
+- **Tahap aktif berikutnya:** riwayat penjualan dan buka ulang struk, lalu ringkasan dashboard dan laporan. Pemeriksaan visual dan dialog aplikasi masih perlu dilakukan.
 
 ## Checklist kondisi saat ini
 
@@ -26,10 +26,13 @@ Dokumen ini adalah catatan serah-terima untuk pengembang atau AI yang melanjutka
 - [x] Login awal dan validasi kredensial diverifikasi melalui smoke test JavaFX.
 - [ ] Tampilan awal dan navigasi di jendela JavaFX diverifikasi secara manual.
 - [ ] Model domain dan aturan bisnis diimplementasikan.
-- [ ] Penyimpanan serialisasi dan log teks diimplementasikan.
+- [x] Penyimpanan serialisasi dan log teks untuk katalog, stok, referensi, dan penjualan diimplementasikan.
 - [x] FXML dan controller Katalog Produk serta Form Produk diimplementasikan.
+- [x] Stok awal, stok masuk, penyesuaian dan tabel riwayat pergerakan di tab Stok diimplementasikan.
+- [x] Pengelolaan kategori dan pemasok terhubung ke form produk.
+- [x] POS tunai menyimpan penjualan dan pergerakan stok lalu menampilkan struk.
 - [ ] FXML, controller, dan alur UI bagian lainnya diimplementasikan.
-- [ ] Unit test model dijalankan dan lulus.
+- [x] Unit test model dan penyimpanan dijalankan dan lulus (24 kasus).
 - [ ] Skenario penerimaan manual, README implementasi, dan demo diselesaikan.
 
 ## Urutan pengerjaan lurus
@@ -59,7 +62,7 @@ Kerjakan tahap secara berurutan. Jangan mulai tahap berikutnya sebelum kriteria 
 
 ## Rencana unit test sederhana
 
-Unit test berfokus pada model dan aturan bisnis, bukan tampilan JavaFX. Nama class dan method di bawah adalah usulan; sesuaikan dengan implementasi final.
+Jalankan `mvn test` untuk menguji aturan bisnis melalui `TokoModelTest` dan perilaku berkas melalui `TokoPenyimpananTest`. Keduanya memakai direktori sementara JUnit. Tabel berikut merangkum skenario utama.
 
 | Test | Persiapan dan aksi | Hasil yang diharapkan |
 |---|---|---|
@@ -106,3 +109,6 @@ Unit test berfokus pada model dan aturan bisnis, bukan tampilan JavaFX. Nama cla
 | 8 Desember 2026 | Kerangka Maven/JavaFX, paket Java, FXML placeholder, stylesheet palet, dan test placeholder dibuat. Belum ada logika bisnis. | `mvn -DskipTests package` dicoba, tetapi Maven gagal membuat cache plugin di `C:\Users\Hype AMD\.m2` (Access denied); build belum terverifikasi. Unit test tidak dijalankan. | Selesaikan build/run smoke check, lalu mulai model dasar (Tahap 2). |
 | 11 Desember 2026 | Tambah, ubah, nonaktifkan, cari, dan filter produk melalui dua halaman. Kedua controller memakai satu `TokoModel`. | `javac --release 21` lulus. Smoke test JavaFX memuat FXML dan menguji form serta katalog tanpa membuka jendela. | Integrasikan pencatatan stok awal dan penyimpanan lokal. |
 | 11 Desember 2026 | Tambahkan login awal sesuai permintaan. `MainApp` memuat `LoginView.fxml`, menyuntikkan satu `AkunOperator` demo ke `LoginController`, dan membuka dashboard pada Stage yang sama setelah login berhasil. Gaya login memakai `app.css`. README, rancangan layar, arsitektur, dan rencana pengerjaan mencatat login lokal satu operator. | `javac --release 21` dan smoke test JavaFX lulus untuk kolom kosong, nama pengguna dan kata sandi yang salah, login berhasil, serta navigasi dashboard–form produk. | Integrasikan pencatatan stok awal dan penyimpanan lokal. |
+| 12 Desember 2026 | Tambahkan penyimpanan katalog dan stok, log teks, pencatatan stok awal, stok masuk, serta penyesuaian dan riwayat di tab Stok. | `javac --release 21` dan smoke test lulus untuk simpan/muat ulang, validasi stok, pemulihan setelah gagal simpan, kegagalan log, serta pemuatan FXML dan pembaruan tabel katalog/stok. Pemeriksaan visual dan klik dialog manual masih tercatat di checklist. | Pengelolaan kategori dan pemasok. |
+| 12 Desember 2026 | Tambahkan pengelolaan kategori dan pemasok, POS tunai, model transaksi dan rincian struk, serta pencatatan `PenjualanStok`. Perbarui langkah menjalankan aplikasi di README. | `javac --release 21` dan smoke test lulus untuk data versi sebelumnya, referensi produk, checkout, validasi jumlah dan pembayaran, pemulihan penyimpanan, snapshot struk, serta pemuatan FXML dan aksi tambah/hapus keranjang. Dialog belum diperiksa manual. | Tab riwayat transaksi, ringkasan dashboard, dan laporan. |
+| 12 Desember 2026 | Tambahkan `TokoModelTest` untuk aturan produk, referensi, stok, dan checkout, serta `TokoPenyimpananTest` untuk muat ulang, snapshot struk, dan kegagalan I/O. | `mvn test` lulus di JDK 21 dengan 24 kasus, tanpa kegagalan, error, atau kasus yang dilewati. | Tab riwayat transaksi, ringkasan dashboard, dan laporan. |

@@ -1,5 +1,6 @@
 package com.toko.model;
 
-/** TODO: kontrak perhitungan dampak stok. */
+/** Kontrak perhitungan dampak stok. */
 public interface DapatDihitung {
+    int hitungDampakStok();
 }
