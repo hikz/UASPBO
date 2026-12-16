@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -14,14 +13,14 @@
         <Label text="Sistem Informasi Toko Komputer" styleClass="app-title" BorderPane.alignment="CENTER_LEFT" />
     </top>
     <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE">
+        <TabPane fx:id="navigasi" tabClosingPolicy="UNAVAILABLE">
             <tabs>
-                <Tab text="Ringkasan"><content><VBox styleClass="page"><Label text="Ringkasan akan dibuat pada tahap UI." /></VBox></content></Tab>
-                <Tab text="Katalog Produk"><content><fx:include fx:id="katalog" source="KatalogView.fxml" /></content></Tab>
-                <Tab text="POS / Checkout"><content><fx:include fx:id="pos" source="PosView.fxml" /></content></Tab>
-                <Tab text="Riwayat"><content><VBox styleClass="page"><Label text="Riwayat transaksi dan stok" /></VBox></content></Tab>
+                <Tab fx:id="tabRingkasan" text="Ringkasan"><content><fx:include fx:id="ringkasan" source="RingkasanView.fxml" /></content></Tab>
+                <Tab fx:id="tabKatalog" text="Katalog Produk"><content><fx:include fx:id="katalog" source="KatalogView.fxml" /></content></Tab>
+                <Tab fx:id="tabPos" text="POS / Checkout"><content><fx:include fx:id="pos" source="PosView.fxml" /></content></Tab>
+                <Tab text="Riwayat"><content><fx:include fx:id="riwayat" source="RiwayatView.fxml" /></content></Tab>
                 <Tab text="Stok"><content><fx:include fx:id="stok" source="StokView.fxml" /></content></Tab>
-                <Tab text="Laporan"><content><VBox styleClass="page"><Label text="Laporan sederhana" /></VBox></content></Tab>
+                <Tab fx:id="tabLaporan" text="Laporan"><content><fx:include fx:id="laporan" source="LaporanView.fxml" /></content></Tab>
                 <Tab text="Kategori &amp; Pemasok"><content><fx:include fx:id="referensi" source="ReferensiView.fxml" /></content></Tab>
             </tabs>
         </TabPane>

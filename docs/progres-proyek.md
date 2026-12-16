@@ -4,14 +4,13 @@ Dokumen ini adalah catatan serah-terima untuk pengembang atau AI yang melanjutka
 
 ## Posisi saat ini
 
-- **Status:** Katalog, stok, kategori/pemasok, dan POS memakai satu model dengan penyimpanan lokal. Kompilasi dan smoke test JavaFX lulus.
-- **Bukti yang tersedia:** README rancangan, dokumen ruang lingkup, arsitektur, alur proses, rencana pengerjaan, analisis materi, salinan materi kuliah, Maven project, Java skeleton, dan FXML placeholder.
-- **Sudah berfungsi:** login operator demo, pengelolaan katalog, stok dan riwayat pergerakan, tambah/ubah/hapus kategori dan pemasok, serta checkout tunai dengan struk. Referensi yang dipakai produk dilindungi dari penghapusan. Data dimuat saat membuka dashboard dan log aktivitas ditulis setelah data tersimpan.
-- **Belum terintegrasi:** tab riwayat transaksi untuk membuka ulang struk, ringkasan dashboard, dan laporan.
+- **Status:** Katalog, stok, kategori dan pemasok, POS, riwayat, ringkasan, serta laporan memakai satu model dengan penyimpanan lokal.
+- **Bukti yang tersedia:** kode Maven/JavaFX, 29 kasus JUnit, panduan demo di README, dan dokumen rancangan serta skenario penerimaan.
+- **Sudah berfungsi:** login, katalog, perubahan stok, pengelolaan kategori dan pemasok, checkout tunai, pencarian transaksi dan buka ulang struk, ringkasan toko, serta laporan penjualan per periode. Total laporan berasal dari transaksi pada periode yang dipilih. Daftar stok menipis memakai stok produk aktif saat ini.
 - **Versi lingkungan:** JDK 21 dan Maven 3.9.12 tersedia. Kerangka sementara memakai Java 21/JavaFX 21.0.7; dokumen awal menyebut JDK 26, jadi versi bisa dinaikkan setelah JDK 26 tersedia.
 - **Keputusan yang sudah disepakati:** aplikasi desktop JavaFX; penyimpanan lokal tanpa database menggunakan serialisasi Java dan log teks; operasi bisnis berada di `TokoModel`; riwayat stok ditampilkan dengan polymorphism; `PenyesuaianStok` mengimplementasikan dua interface; kegagalan simpan memulihkan snapshot memori dan memakai berkas sementara.
 - **Arah desain visual:** `#001524` Ink Black, `#15616D` Stormy Teal, `#FFECD1` Papaya Whip, `#FF7D00` Vivid Tangerine, dan `#78290F` Brandy. Aturan penggunaan dan kontras ada di [Ruang Lingkup dan Rancangan Layar](ruang-lingkup-dan-layar.md#aturan-desain-visual).
-- **Tahap aktif berikutnya:** riwayat penjualan dan buka ulang struk, lalu ringkasan dashboard dan laporan. Pemeriksaan visual dan dialog aplikasi masih perlu dilakukan.
+- **Kesiapan demo:** alur utama telah diperiksa di JavaFX dengan data sementara. Urutan demonstrasi tersedia di README.
 
 ## Checklist kondisi saat ini
 
@@ -24,16 +23,16 @@ Dokumen ini adalah catatan serah-terima untuk pengembang atau AI yang melanjutka
 - [x] Struktur proyek Maven/JavaFX, file Java skeleton, FXML placeholder, stylesheet, dan test placeholder dibuat.
 - [x] Kompilasi Java dan pemuatan FXML katalog/form diverifikasi.
 - [x] Login awal dan validasi kredensial diverifikasi melalui smoke test JavaFX.
-- [ ] Tampilan awal dan navigasi di jendela JavaFX diverifikasi secara manual.
-- [ ] Model domain dan aturan bisnis diimplementasikan.
+- [x] Navigasi diperiksa lewat automasi JavaFX dan tampilan tiga tab baru diperiksa pada ukuran 900 × 600.
+- [x] Model domain dan aturan bisnis untuk katalog, stok, transaksi, serta laporan diimplementasikan.
 - [x] Penyimpanan serialisasi dan log teks untuk katalog, stok, referensi, dan penjualan diimplementasikan.
 - [x] FXML dan controller Katalog Produk serta Form Produk diimplementasikan.
 - [x] Stok awal, stok masuk, penyesuaian dan tabel riwayat pergerakan di tab Stok diimplementasikan.
 - [x] Pengelolaan kategori dan pemasok terhubung ke form produk.
 - [x] POS tunai menyimpan penjualan dan pergerakan stok lalu menampilkan struk.
-- [ ] FXML, controller, dan alur UI bagian lainnya diimplementasikan.
-- [x] Unit test model dan penyimpanan dijalankan dan lulus (24 kasus).
-- [ ] Skenario penerimaan manual, README implementasi, dan demo diselesaikan.
+- [x] Riwayat penjualan, buka ulang struk, ringkasan, dan laporan terhubung ke data toko.
+- [x] Unit test model, penyimpanan, dan laporan dijalankan dan lulus (29 kasus).
+- [x] Skenario penerimaan utama dijalankan lewat automasi JavaFX dan panduan demo ditambahkan ke README.
 
 ## Urutan pengerjaan lurus
 
@@ -62,7 +61,7 @@ Kerjakan tahap secara berurutan. Jangan mulai tahap berikutnya sebelum kriteria 
 
 ## Rencana unit test sederhana
 
-Jalankan `mvn test` untuk menguji aturan bisnis melalui `TokoModelTest` dan perilaku berkas melalui `TokoPenyimpananTest`. Keduanya memakai direktori sementara JUnit. Tabel berikut merangkum skenario utama.
+Jalankan `mvn test` untuk menguji aturan bisnis melalui `TokoModelTest`, perilaku berkas melalui `TokoPenyimpananTest`, serta filter tanggal dan agregasi melalui `LaporanPenjualanTest`. Semua memakai direktori sementara JUnit. Tabel berikut merangkum skenario utama.
 
 | Test | Persiapan dan aksi | Hasil yang diharapkan |
 |---|---|---|
@@ -112,3 +111,4 @@ Jalankan `mvn test` untuk menguji aturan bisnis melalui `TokoModelTest` dan peri
 | 12 Desember 2026 | Tambahkan penyimpanan katalog dan stok, log teks, pencatatan stok awal, stok masuk, serta penyesuaian dan riwayat di tab Stok. | `javac --release 21` dan smoke test lulus untuk simpan/muat ulang, validasi stok, pemulihan setelah gagal simpan, kegagalan log, serta pemuatan FXML dan pembaruan tabel katalog/stok. Pemeriksaan visual dan klik dialog manual masih tercatat di checklist. | Pengelolaan kategori dan pemasok. |
 | 12 Desember 2026 | Tambahkan pengelolaan kategori dan pemasok, POS tunai, model transaksi dan rincian struk, serta pencatatan `PenjualanStok`. Perbarui langkah menjalankan aplikasi di README. | `javac --release 21` dan smoke test lulus untuk data versi sebelumnya, referensi produk, checkout, validasi jumlah dan pembayaran, pemulihan penyimpanan, snapshot struk, serta pemuatan FXML dan aksi tambah/hapus keranjang. Dialog belum diperiksa manual. | Tab riwayat transaksi, ringkasan dashboard, dan laporan. |
 | 12 Desember 2026 | Tambahkan `TokoModelTest` untuk aturan produk, referensi, stok, dan checkout, serta `TokoPenyimpananTest` untuk muat ulang, snapshot struk, dan kegagalan I/O. | `mvn test` lulus di JDK 21 dengan 24 kasus, tanpa kegagalan, error, atau kasus yang dilewati. | Tab riwayat transaksi, ringkasan dashboard, dan laporan. |
+| 16 Desember 2026 | Tambahkan Riwayat, dialog struk bersama dengan POS, Ringkasan, dan Laporan. Tetapkan format tanggal hari/bulan/tahun dan tambahkan panduan demo. | `mvn test` lulus dengan 29 kasus. Automasi JavaFX memeriksa login, form, pembayaran kurang dan berhasil, pembaruan stok dan ringkasan, filter tanggal, laporan, restart, serta struk yang tetap sama setelah produk diubah. Tiga tab diperiksa pada 900 × 600. Salinan data demo lama bisa dimuat. | Demonstrasikan alur dari README. |

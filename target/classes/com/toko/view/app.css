@@ -39,6 +39,27 @@
     -fx-text-fill: -ink;
 }
 
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+.metric-card {
+    -fx-spacing: 5;
+    -fx-padding: 12 16;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: derive(-paper, -14%);
+    -fx-border-radius: 8;
+}
+
+.metric-value {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -teal;
+}
+
 .validation-message {
     -fx-text-fill: -brandy;
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+
+<TableView fx:id="transaksi" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.toko.controller.TabelPenjualanController" accessibleText="Daftar transaksi">
+    <columns>
+        <TableColumn fx:id="nomor" text="Nomor transaksi" prefWidth="150" />
+        <TableColumn fx:id="waktu" text="Tanggal dan waktu" prefWidth="230" />
+        <TableColumn fx:id="unit" text="Jumlah unit" prefWidth="120" />
+        <TableColumn fx:id="total" text="Total" prefWidth="170" />
+    </columns>
+</TableView>

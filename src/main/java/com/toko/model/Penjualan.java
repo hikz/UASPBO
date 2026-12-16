@@ -41,6 +41,7 @@ public final class Penjualan implements Serializable {
     public String getId() { return id; }
     public LocalDateTime getWaktu() { return waktu; }
     public List<ItemPenjualan> getDaftarItem() { return List.copyOf(daftarItem); }
+    public long getJumlahUnit() { return daftarItem.stream().mapToLong(ItemPenjualan::getKuantitas).sum(); }
     public long getTotal() { return total; }
     public long getUangDiterima() { return uangDiterima; }
     public long getKembalian() { return kembalian; }

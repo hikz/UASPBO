@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.toko.controller.RiwayatController" styleClass="page">
+    <Label text="Riwayat penjualan" styleClass="page-title" />
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <TextField fx:id="cariNomor" promptText="Cari nomor transaksi" accessibleText="Cari nomor transaksi"
+                   prefColumnCount="15" />
+        <Label text="Dari" />
+        <DatePicker fx:id="tanggalAwal" editable="false" accessibleText="Tanggal awal"
+                    promptText="Semua tanggal" prefWidth="135" />
+        <Label text="Sampai" />
+        <DatePicker fx:id="tanggalAkhir" editable="false" accessibleText="Tanggal akhir"
+                    promptText="Semua tanggal" prefWidth="135" />
+        <Button text="Reset filter" onAction="#hapusFilter" />
+    </HBox>
+    <Label fx:id="pesanFilter" styleClass="validation-message" wrapText="true" />
+    <fx:include fx:id="tabel" source="TabelPenjualan.fxml" VBox.vgrow="ALWAYS" />
+    <Button fx:id="bukaStruk" text="Buka struk" onAction="#bukaStruk" styleClass="primary-button" />
+</VBox>

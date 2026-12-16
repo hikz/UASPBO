@@ -1,6 +1,6 @@
-# Rancangan Sistem Informasi Toko Komputer
+# Sistem Informasi Toko Komputer
 
-Dokumen ini berisi rancangan aplikasi desktop **Sistem Informasi Penjualan dan Inventaris Toko Komputer** untuk tugas PBO. Rancangan mengikuti materi Pertemuan 3–15: encapsulation, inheritance, polymorphism, abstract class/interface, exception, collections, relasi object, File I/O, JavaFX, FXML, dan MVC. Dokumen ini **belum berisi kode aplikasi**.
+Aplikasi desktop **Sistem Informasi Penjualan dan Inventaris Toko Komputer** untuk tugas PBO. Implementasi mengikuti materi Pertemuan 3–15, termasuk inheritance, polymorphism, exception, File I/O, JavaFX, FXML, dan MVC.
 
 ## Mulai membaca
 
@@ -24,6 +24,8 @@ mvn javafx:run
 Masuk dengan akun demo `operator` dan kata sandi `toko-demo`. Kelola pilihan form produk di tab **Kategori & Pemasok**, lalu buat produk dengan stok awal di **Katalog Produk**. Catat stok masuk atau koreksi di tab **Stok**.
 
 Untuk penjualan, pilih barang di **POS / Checkout**, masukkan jumlah dan uang tunai dalam Rupiah tanpa pemisah, lalu pilih **Bayar dan simpan**. Struk muncul setelah transaksi tersimpan. Data toko dimuat kembali dari `data/toko-komputer.dat` dan aktivitas dicatat di `data/log-transaksi.txt`.
+
+Tab **Riwayat** mencari transaksi berdasarkan nomor dan tanggal, lalu membuka ulang struk. **Ringkasan** menampilkan penjualan hari ini, jumlah produk, stok menipis, dan lima transaksi terbaru. Di **Laporan**, kedua tanggal yang dipilih termasuk dalam periode penjualan. Tabel stok menipis menampilkan produk aktif yang stoknya saat ini berada pada atau di bawah batas minimum.
 
 Build menargetkan Java 21 dan JavaFX 21.0.7. Dokumen perkuliahan memakai JDK 26 sebagai acuan kelas.
 
@@ -51,14 +53,13 @@ Build menargetkan Java 21 dan JavaFX 21.0.7. Dokumen perkuliahan memakai JDK 26 
 | MVC | Paket `model`/`view`/`controller`; model bebas `javafx.*`; controller bebas File I/O; dependency injection. |
 | Kualitas | Unit test model, tabel uji UI, Javadoc, README, dan riwayat Git. |
 
-## Tujuan demonstrasi
+## Skenario demonstrasi
 
-Versi awal harus bisa memperagakan:
+Gunakan salinan data toko untuk demonstrasi agar transaksi contoh terpisah dari data yang sedang dipakai.
 
-1. Pengelolaan produk, kategori, dan pemasok dengan validasi.
-2. Checkout tunai yang mengurangi stok dan mencatat pergerakan secara polimorfis.
-3. Riwayat transaksi dengan struk snapshot dan riwayat stok.
-4. Data dan log yang tetap ada setelah aplikasi dijalankan ulang.
-5. Pemisahan model, view, dan controller yang bisa dijelaskan saat presentasi.
+1. Masuk dengan akun demo. Di **Katalog Produk**, buat produk dengan SKU yang belum dipakai, harga Rp100.000, stok awal 5, dan stok minimum 4.
+2. Jual 2 unit di **POS / Checkout**. Coba dulu uang tunai Rp100.000 untuk melihat penolakan, lalu masukkan Rp250.000. Struk menunjukkan total Rp200.000 dan kembalian Rp50.000. Tab **Stok** mencatat pengurangan 2 unit dan sisa 3.
+3. Ubah nama dan harga produk, tutup aplikasi, lalu buka kembali. Cari nomor transaksi di **Riwayat** dan pilih **Buka struk**. Struk tetap menampilkan nama dan harga saat penjualan.
+4. Pilih tanggal penjualan di **Laporan** untuk melihat kontribusi transaksi pada total pendapatan dan unit terjual. Periksa stok menipis dan transaksi terbaru di **Ringkasan**.
 
-Rincian layar ada di [dokumen ruang lingkup](docs/ruang-lingkup-dan-layar.md); struktur class dan penyimpanan ada di [dokumen arsitektur](docs/arsitektur.md).
+Jalankan `mvn test` untuk pemeriksaan otomatis model, penyimpanan, dan laporan. [Skenario penerimaan lengkap](docs/rencana-pengerjaan.md#skenario-uji-penerimaan-demonstrasi)

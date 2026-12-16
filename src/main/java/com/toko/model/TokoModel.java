@@ -18,14 +18,17 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 /** Mengelola katalog, stok, penjualan, dan penyimpanan lokal. */
 public class TokoModel implements Serializable {
@@ -70,6 +73,54 @@ public class TokoModel implements Serializable {
 
     public List<Penjualan> getDaftarPenjualan() {
         return List.copyOf(daftarPenjualan);
+    }
+
+    /** Kedua tanggal, jika diisi, termasuk dalam hasil pencarian. */
+    public List<Penjualan> cariPenjualan(String nomor, LocalDate awal, LocalDate akhir)
+            throws DataTidakValidException {
+        if (awal != null && akhir != null && awal.isAfter(akhir)) {
+            throw new DataTidakValidException("Tanggal awal tidak boleh setelah tanggal akhir.");
+        }
+        String kataKunci = nomor == null ? "" : nomor.strip().toUpperCase(Locale.ROOT);
+        return dalamPeriode(awal, akhir)
+                .filter(penjualan -> penjualan.getId().toUpperCase(Locale.ROOT).contains(kataKunci))
+                .sorted(Comparator.comparing(Penjualan::getWaktu).reversed())
+                .toList();
+    }
+
+    public List<Penjualan> transaksiTerbaru(int batas) {
+        return daftarPenjualan.reversed().stream()
+                .sorted(Comparator.comparing(Penjualan::getWaktu).reversed())
+                .limit(batas)
+                .toList();
+    }
+
+    public LaporanPenjualan ringkasanPenjualanHari(LocalDate hari) {
+        return LaporanPenjualan.dari(dalamPeriode(hari, hari).toList());
+    }
+
+    public LaporanPenjualan buatLaporanPenjualan(LocalDate awal, LocalDate akhir) throws DataTidakValidException {
+        if (awal == null || akhir == null) {
+            throw new DataTidakValidException("Pilih tanggal awal dan akhir.");
+        }
+        if (awal.isAfter(akhir)) {
+            throw new DataTidakValidException("Tanggal awal tidak boleh setelah tanggal akhir.");
+        }
+        return LaporanPenjualan.dari(dalamPeriode(awal, akhir).toList());
+    }
+
+    private Stream<Penjualan> dalamPeriode(LocalDate awal, LocalDate akhir) {
+        return daftarPenjualan.reversed().stream().filter(penjualan -> {
+            LocalDate tanggal = penjualan.getWaktu().toLocalDate();
+            return (awal == null || !tanggal.isBefore(awal)) && (akhir == null || !tanggal.isAfter(akhir));
+        });
+    }
+
+    public List<Produk> getProdukStokMenipis() {
+        return daftarProduk.stream()
+                .filter(produk -> produk.isAktif() && produk.getStok() <= produk.getStokMinimum())
+                .sorted(Comparator.comparingInt(Produk::getStok).thenComparing(Produk::getSku))
+                .toList();
     }
 
     public String getPeringatanLog() {

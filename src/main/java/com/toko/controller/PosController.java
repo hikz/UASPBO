@@ -11,7 +11,6 @@ import com.toko.model.exception.ProdukTidakDitemukanException;
 import com.toko.model.exception.StokTidakCukupException;
 import com.toko.util.Format;
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,14 +23,11 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
 
 /** Menampilkan keranjang dan meneruskan checkout tunai ke model. */
 public class PosController {
-    private static final DateTimeFormatter WAKTU_STRUK = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-
     @FXML private TextField pencarian;
     @FXML private TextField jumlah;
     @FXML private TableView<Produk> tabelProduk;
@@ -227,42 +223,14 @@ public class PosController {
             keranjang.clear();
             tunai.clear();
             setelahCheckout.run();
-            tampilkanStruk(penjualan);
+            StrukDialog.buka(tabelKeranjang.getScene().getWindow(), penjualan,
+                    "Pembayaran tersimpan", model.getPeringatanLog());
         } catch (DataTidakValidException | ProdukTidakDitemukanException | StokTidakCukupException
                 | PembayaranKurangException exception) {
             tampilkanPesan(Alert.AlertType.WARNING, exception.getMessage());
         } catch (IOException exception) {
             tampilkanPesan(Alert.AlertType.ERROR, "Transaksi gagal disimpan. Perubahan stok dibatalkan.");
         }
-    }
-
-    private void tampilkanStruk(Penjualan penjualan) {
-        StringBuilder teks = new StringBuilder("Sistem Informasi Toko Komputer\n")
-                .append(penjualan.getId()).append(" | ").append(WAKTU_STRUK.format(penjualan.getWaktu())).append("\n");
-        for (ItemPenjualan item : penjualan.getDaftarItem()) {
-            teks.append("\n").append(item.getSkuSnapshot()).append("  ").append(item.getNamaSnapshot())
-                    .append("\n  ").append(item.getKuantitas()).append(" × ")
-                    .append(Format.rupiah(item.getHargaSatuanSnapshot())).append(" = ")
-                    .append(Format.rupiah(item.getSubtotal())).append("\n");
-        }
-        teks.append("\nTotal       ").append(Format.rupiah(penjualan.getTotal()))
-                .append("\nTunai       ").append(Format.rupiah(penjualan.getUangDiterima()))
-                .append("\nKembalian   ").append(Format.rupiah(penjualan.getKembalian()));
-        if (model.getPeringatanLog() != null) {
-            teks.append("\n\n").append(model.getPeringatanLog());
-        }
-        TextArea struk = new TextArea(teks.toString());
-        struk.setEditable(false);
-        struk.setWrapText(true);
-        struk.setPrefColumnCount(42);
-        struk.setPrefRowCount(13);
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.initOwner(tabelKeranjang.getScene().getWindow());
-        alert.setTitle("Struk penjualan");
-        alert.setHeaderText("Pembayaran tersimpan");
-        alert.getDialogPane().setContent(struk);
-        alert.setResizable(true);
-        alert.showAndWait();
     }
 
     private void tampilkanPesan(Alert.AlertType tipe, String teks) {

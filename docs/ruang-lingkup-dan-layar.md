@@ -71,10 +71,10 @@ flowchart TD
 | **Form Produk** | SKU, nama, kategori, pemasok, harga, stok awal, stok minimum, aktif. | Validasi, simpan, batal. | `GridPane` + `TextField`/`ComboBox`/`CheckBox` + `HBox` tombol. |
 | **Kategori & Pemasok** | Daftar kategori dan pemasok. | Tambah/ubah; cegah hapus jika masih dipakai produk. | Dua `TableView` dalam `HBox` atau `SplitPane`. |
 | **POS / Checkout** | Pencarian produk, stok, keranjang, kuantitas, subtotal, total, uang tunai, kembalian. | Tambah/hapus item, ubah kuantitas, checkout. | `TableView` keranjang + `TextField` uang + tombol; `Spinner`/`TextField` kuantitas. |
-| **Riwayat Penjualan** | Nomor, tanggal, total, jumlah item; filter tanggal dan pencarian nomor. | Buka detail/struk. | `TableView` + `DatePicker` + `TextField`. |
+| **Riwayat Penjualan** | Nomor, tanggal, total, dan jumlah unit per transaksi. | Saring tanggal atau nomor, lalu buka struk. | `TableView` + `DatePicker` + `TextField`. |
 | **Detail / Struk** | Nomor/waktu, item snapshot, kuantitas, total, uang diterima, kembalian. | Tutup dialog. | `Dialog`/`Alert` dengan `GridPane` atau `TextArea` read-only. |
 | **Stok** | Form produk, jenis perubahan, jumlah, alasan, stok sebelum/sesudah, riwayat pergerakan. | Catat stok masuk/penyesuaian. | `ComboBox` produk/jenis + `TextField` jumlah + tombol; `TableView` riwayat. |
-| **Laporan** | Jumlah transaksi, total pendapatan, produk terjual, stok menipis dalam rentang tanggal. | Pilih rentang dan tampilkan ringkasan. | `DatePicker` awal/akhir + `Button` + `TableView`/label ringkasan. |
+| **Laporan** | Jumlah transaksi, total pendapatan, dan unit terjual sesuai periode, serta stok menipis saat ini. | Pilih tanggal awal dan akhir, lalu tampilkan laporan. | `DatePicker` awal/akhir + `Button` + `TableView`/label ringkasan. |
 
 ## Pemetaan tuntutan JavaFX
 
